@@ -25,6 +25,23 @@ export default class RedeemableCodes implements Saveable {
 
     constructor() {
         this.codeList = [
+            new RedeemableCode('dev', GameHelper.hash('dev'), false, async () => {
+                // Give the player 10k of each currency
+                App.game.wallet.gainMoney(10000);
+                App.game.wallet.gainDungeonTokens(10000);
+                App.game.wallet.gainQuestPoints(10000);
+                App.game.wallet.gainFarmPoints(10000);
+
+                Notifier.notify({
+                    title: 'Code activated!',
+                    message: 'You gained currency!',
+                    type: NotificationConstants.NotificationOption.success,
+                    timeout: 1e4,
+                });
+
+                // return true to mark redeemed (or return false to not mark)
+                return false;
+            }, /* optional requirement e.g. new MaxRegionRequirement(Region.johto) */),
             new RedeemableCode('farming-quick-start', -83143881, false, async () => {
                 // Give the player 10k farming points, 100 Cheri berries
                 App.game.wallet.gainFarmPoints(10000);
