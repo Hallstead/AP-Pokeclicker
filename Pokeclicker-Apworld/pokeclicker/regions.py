@@ -31,11 +31,11 @@ regions_list = [
     RegionData("Sevii Islands 123", [], ["Volcano Badge"]),
     RegionData("Indigo Plateau", ["Kanto Champion"], ["Boulder Badge", "Cascade Badge", "Thunder Badge", "Rainbow Badge", "Marsh Badge", "Soul Badge", "Volcano Badge", "Earth Badge"]),
     RegionData("Kanto Champion", ["Johto"], ["Kanto Elite Champion Badge"]),
-    RegionData("Johto", ["Johto Pokemon", "Indigo Plateau Johto"]),
+    RegionData("Johto", ["Johto Pokemon", "Indigo Plateau Johto"], ["Johto"]),
     RegionData("Johto Pokemon", []),
     RegionData("Indigo Plateau Johto", ["Johto Champion"], ["Zephyr Badge", "Hive Badge", "Plain Badge", "Fog Badge", "Storm Badge", "Mineral Badge", "Glacier Badge", "Rising Badge"]),
     RegionData("Johto Champion", ["Hoenn"], ["Johto Elite Champion Badge"]),
-    RegionData("Hoenn", ["Hoenn Pokemon"]),
+    RegionData("Hoenn", ["Hoenn Pokemon"], ["Hoenn"]),
     RegionData("Hoenn Pokemon", []),
 ]
 
