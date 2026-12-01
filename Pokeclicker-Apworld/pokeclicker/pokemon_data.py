@@ -60,43 +60,19 @@ POKEMON_RULES = {
     'Bulbasaur (Clone)': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto') & make_rule('new_island', True),
+            [('has_seasonal_events',), ('roamer', 'Kanto'), ('new_island', True)],
         ],
     },
     'Spooky Bulbasaur': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_1'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_22'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_2'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_3'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_4'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_24'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_25'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_5'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_6'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_11'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_9'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_10'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_8'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_7'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_12'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_13'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_14'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_15'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_16'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_17'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_18'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_19'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_20'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_21'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_23'),
+            [('has_seasonal_events',), ('any_kanto_route',)],
         ],
     },
     'Bulbasaur (Rose)': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('flower_paradise', True, 16000000),
+            [('has_seasonal_events',), ('flower_paradise', True, 16000000)],
         ],
     },
     'Ivysaur': {
@@ -120,7 +96,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Ivysaur (Clone)') & make_rule('region_safari', 'Kalos'),
+            [Has('Ivysaur (Clone)'), ('region_safari', 'Kalos')],
         ],
     },
     'Spooky Ivysaur': {
@@ -132,7 +108,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Spooky Ivysaur') & make_rule('region_safari', 'Kalos'),
+            [Has('Spooky Ivysaur'), ('region_safari', 'Kalos')],
         ],
     },
     'Ivysaur (Rose)': {
@@ -144,7 +120,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Ivysaur (Rose)') & make_rule('region_safari', 'Kalos'),
+            [Has('Ivysaur (Rose)'), ('region_safari', 'Kalos')],
         ],
     },
     'Venusaur': {
@@ -156,7 +132,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Venusaur') & make_rule('region_safari', 'Kalos'),
+            [Has('Venusaur'), ('region_safari', 'Kalos')],
         ],
     },
     'Mega Venusaur': {
@@ -171,7 +147,7 @@ POKEMON_RULES = {
     'Gigantamax Venusaur': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Venusaur') | make_rule('lair_of_giants3')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Venusaur') | ('lair_of_giants3',))],
         ],
     },
     'Venusaur (Clone)': {
@@ -183,7 +159,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Venusaur (Clone)') & make_rule('region_safari', 'Kalos'),
+            [Has('Venusaur (Clone)'), ('region_safari', 'Kalos')],
         ],
     },
     'Spooky Venusaur': {
@@ -195,7 +171,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Spooky Venusaur') & make_rule('region_safari', 'Kalos'),
+            [Has('Spooky Venusaur'), ('region_safari', 'Kalos')],
         ],
     },
     'Venusaur (Rose)': {
@@ -207,7 +183,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Venusaur (Rose)') & make_rule('region_safari', 'Kalos'),
+            [Has('Venusaur (Rose)'), ('region_safari', 'Kalos')],
         ],
     },
     'Charmander': {
@@ -224,7 +200,7 @@ POKEMON_RULES = {
     'Charmander (Clone)': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto') & make_rule('new_island', True),
+            [('has_seasonal_events',), ('roamer', 'Kanto'), ('new_island', True)],
         ],
     },
     'Charmeleon': {
@@ -248,7 +224,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Charmeleon (Clone)') & make_rule('region_safari', 'Kalos'),
+            [Has('Charmeleon (Clone)'), ('region_safari', 'Kalos')],
         ],
     },
     'Charizard': {
@@ -260,7 +236,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Charizard') & make_rule('region_safari', 'Kalos'),
+            [Has('Charizard'), ('region_safari', 'Kalos')],
         ],
     },
     'Mega Charizard X': {
@@ -286,7 +262,7 @@ POKEMON_RULES = {
     'Gigantamax Charizard': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Charizard') | make_rule('lair_of_giants4')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Charizard') | ('lair_of_giants4',))],
         ],
     },
     'Charizard (Clone)': {
@@ -298,7 +274,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Charizard (Clone)') & make_rule('region_safari', 'Kalos'),
+            [Has('Charizard (Clone)'), ('region_safari', 'Kalos')],
         ],
     },
     'Squirtle': {
@@ -313,7 +289,7 @@ POKEMON_RULES = {
     'Squirtle (Clone)': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto') & make_rule('new_island', True),
+            [('has_seasonal_events',), ('roamer', 'Kanto'), ('new_island', True)],
         ],
     },
     'Squad Leader Squirtle': {
@@ -326,7 +302,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Squad Leader Squirtle') & make_rule('kanto_route_11'),
+            [Has('Squad Leader Squirtle'), ('kanto_route_11',)],
         ],
     },
     'Wartortle': {
@@ -350,7 +326,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Wartortle (Clone)') & make_rule('region_safari', 'Kalos'),
+            [Has('Wartortle (Clone)'), ('region_safari', 'Kalos')],
         ],
     },
     'Blastoise': {
@@ -362,7 +338,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Blastoise') & make_rule('region_safari', 'Kalos'),
+            [Has('Blastoise'), ('region_safari', 'Kalos')],
         ],
     },
     'Mega Blastoise': {
@@ -377,7 +353,7 @@ POKEMON_RULES = {
     'Gigantamax Blastoise': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Blastoise') | make_rule('lair_of_giants5')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Blastoise') | ('lair_of_giants5',))],
         ],
     },
     'Blastoise (Clone)': {
@@ -389,7 +365,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Blastoise (Clone)') & make_rule('region_safari', 'Kalos'),
+            [Has('Blastoise (Clone)'), ('region_safari', 'Kalos')],
         ],
     },
     'Caterpie': {
@@ -485,13 +461,13 @@ POKEMON_RULES = {
             'cipher_key_lair',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Gigantamax Butterfree': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Butterfree') | make_rule('lair_of_giants6')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Butterfree') | ('lair_of_giants6',))],
         ],
     },
     'Valencian Butterfree': {
@@ -505,13 +481,13 @@ POKEMON_RULES = {
     'Pink Butterfree': {
         native_region: 'Kanto',
         special: [
-            Has('Orange Elite Champion Badge') & make_rule('roamer', 'Kanto - Sevii Islands'),
+            [Has('Orange Elite Champion Badge'), ('roamer', 'Kanto - Sevii Islands')],
         ],
     },
     'Ash\'s Butterfree': {
         native_region: 'Kanto',
         special: [
-            Has('Orange Elite Champion Badge') & make_rule('roamer', 'Kanto - Sevii Islands'),
+            [Has('Orange Elite Champion Badge'), ('roamer', 'Kanto - Sevii Islands')],
         ],
     },
     'Weedle': {
@@ -678,11 +654,11 @@ POKEMON_RULES = {
             {
                 prev: 'Pinkan Pidgey',
                 level: 18,
-                questline: 'Team Rocket\'s Pinkan Theme Park',
+                questline: 'team_rockets_pinkan_theme_park',
             },
         ],
         special: [
-            Has('Pinkan Pidgeotto') & make_rule('pinkan_plains'),
+            [Has('Pinkan Pidgeotto'), ('pinkan_plains',)],
         ],
     },
     'Pidgeot': {
@@ -838,7 +814,7 @@ POKEMON_RULES = {
     'Totem Raticate': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_welcome_to_paradise_cousin') & make_rule('verdant_cavern', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_welcome_to_paradise_cousin',), ('verdant_cavern', True, 82543791)],
         ],
     },
     'Valencian Raticate': {
@@ -894,7 +870,7 @@ POKEMON_RULES = {
     'Red Spearow': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto'),
+            [('has_seasonal_events',), ('roamer', 'Kanto')],
         ],
     },
     'Fearow': {
@@ -1007,10 +983,10 @@ POKEMON_RULES = {
         starter: ['Kanto'],
         farm_wandering: ['Wacan Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Pikachu (Original Cap)': {
@@ -1046,89 +1022,56 @@ POKEMON_RULES = {
     'Pikachu (Alola Cap)': {
         native_region: 'Kanto',
         special: [
-            Has('Champion Stamp Badge') & make_rule('pikachu_valley', True, 59764020),
+            [Has('Champion Stamp Badge'), ('pikachu_valley', True, 59764020)],
         ],
     },
     'Pikachu (World Cap)': {
         native_region: 'Kanto',
         special: [
-            Has('Galar Elite Champion Badge') & make_rule('pikachu_valley', True, 59764020),
+            [Has('Galar Elite Champion Badge'), ('pikachu_valley', True, 59764020)],
         ],
     },
     'Pikachu (Partner Cap)': {
         native_region: 'Kanto',
         special: [
-            make_rule('pikachu_valley', False) & make_rule('ash_ketchum_alola'),
+            [('pikachu_valley', False), ('ash_ketchum_alola',)],
         ],
     },
     'Gigantamax Pikachu': {
         native_region: 'Kanto',
         special: [
-            make_rule('max_lair'),
+            [('max_lair',)],
         ],
     },
     'Flying Pikachu': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto'),
+            [('has_seasonal_events',), ('roamer', 'Kanto')],
         ],
     },
     'Surfing Pikachu': {
         native_region: 'Kanto',
         discord: ['Kanto'],
         special: [
-            Has('Surfing Pikachu') & make_rule('kanto_route_19'),
+            [Has('Surfing Pikachu'), ('kanto_route_19',)],
         ],
     },
     'Pikachu (Gengar)': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_101'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_102'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_103'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_104'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_105'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_106'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_107'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_108'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_109'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_110'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_111'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_112'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_113'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_114'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_115'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_116'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_117'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_118'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_119'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_120'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_121'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_122'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_123'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_124'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_125'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_126'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_127'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_128'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_129'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_130'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_131'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_132'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_133'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_134'),
+            [('has_seasonal_events',), ('any_hoenn_route',)],
         ],
     },
     'Let\'s Go Pikachu': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto'),
+            [('has_seasonal_events',), ('roamer', 'Kanto')],
         ],
     },
     'Pinkan Pikachu': {
         native_region: 'Kanto',
         special: [
-            make_rule('pinkan_mountain', False) & make_rule('ash_ketchum_pinkan'),
+            [('pinkan_mountain', False), ('ash_ketchum_pinkan',)],
         ],
     },
     'Detective Pikachu': {
@@ -1141,7 +1084,7 @@ POKEMON_RULES = {
             'ash_ketchum_new_island',
         ],
         special: [
-            Has('Pikachu (Clone)') & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto'),
+            [Has('Pikachu (Clone)'), ('has_seasonal_events',), ('roamer', 'Kanto')],
         ],
     },
     'Pikachu (Easter)': {
@@ -1149,7 +1092,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'viridian_forest',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('viridian_forest', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('viridian_forest', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -1164,7 +1107,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'digletts_cave',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('digletts_cave', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('digletts_cave', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -1179,7 +1122,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'pokemon_tower',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('pokemon_tower', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('pokemon_tower', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -1194,7 +1137,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'power_plant',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('power_plant', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('power_plant', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -1209,7 +1152,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'seafoam_islands',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('seafoam_islands', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('seafoam_islands', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -1224,7 +1167,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'victory_road',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('victory_road', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('victory_road', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -1258,8 +1201,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Alolan Raichu': {
@@ -1278,7 +1221,7 @@ POKEMON_RULES = {
             {
                 prev: 'Detective Pikachu',
                 item: 'Thunder Stone',
-                questline: 'Detective Pikachu',
+                questline: 'detective_pikachu',
             },
         ],
         quest_rewards: [
@@ -1339,8 +1282,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Alolan Sandslash': {
@@ -1364,9 +1307,9 @@ POKEMON_RULES = {
         },
         safari: ['Kanto'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Pinkan Nidoran(F)': {
@@ -1406,7 +1349,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Nidoran(M)': {
@@ -1422,8 +1365,8 @@ POKEMON_RULES = {
         },
         safari: ['Kanto'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Pinkan Nidoran(M)': {
@@ -1462,7 +1405,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Pinkan Nidoking': {
@@ -1495,10 +1438,10 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Roseli Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Clefable': {
@@ -1522,9 +1465,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Vulpix': {
@@ -1551,15 +1494,15 @@ POKEMON_RULES = {
             'pyrite_building',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Alolan Vulpix': {
@@ -1580,7 +1523,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Alolan Ninetales': {
@@ -1627,12 +1570,12 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Zubat': {
@@ -1811,10 +1754,10 @@ POKEMON_RULES = {
         ],
         egg: 'Grass Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Pinkan Oddish': {
@@ -1853,9 +1796,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Vileplume': {
@@ -1867,9 +1810,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Valencian Vileplume': {
@@ -2019,7 +1962,7 @@ POKEMON_RULES = {
             'inlet_grotto',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Alolan Diglett': {
@@ -2063,9 +2006,9 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Alolan Dugtrio': {
@@ -2115,7 +2058,7 @@ POKEMON_RULES = {
     'Gigantamax Meowth': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Meowth') | make_rule('lair_of_giants2')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Meowth') | ('lair_of_giants2',))],
         ],
     },
     'Alolan Meowth': {
@@ -2142,7 +2085,7 @@ POKEMON_RULES = {
         native_region: 'Kanto',
         special: [
             # below level omited. Fix client code!
-            Has('Phanpy') & make_rule('johto_route_42'),
+            [Has('Phanpy'), ('johto_route_42',)],
         ],
     },
     'Persian': {
@@ -2296,8 +2239,8 @@ POKEMON_RULES = {
             'citadark_isle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
         ],
     },
     'Mankey': {
@@ -2384,15 +2327,15 @@ POKEMON_RULES = {
             'cipher_key_lair',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Hisuian Growlithe': {
@@ -2415,7 +2358,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Hisuian Arcanine': {
@@ -2504,7 +2447,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Pinkan Poliwhirl': {
@@ -2576,8 +2519,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Alakazam': {
@@ -2594,8 +2537,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
         ],
     },
     'Mega Alakazam': {
@@ -2640,9 +2583,9 @@ POKEMON_RULES = {
         ],
         egg: 'Fighting Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Machoke': {
@@ -2680,10 +2623,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Machamp': {
@@ -2700,13 +2643,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Gigantamax Machamp': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Machamp') | make_rule('lair_of_giants7')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Machamp') | ('lair_of_giants7',))],
         ],
     },
     'Bellsprout': {
@@ -2944,14 +2887,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Geodude': {
@@ -3190,7 +3133,7 @@ POKEMON_RULES = {
             'glimwood_tangle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Rapidash': {
@@ -3227,7 +3170,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Slowpoke': {
@@ -3369,9 +3312,9 @@ POKEMON_RULES = {
             'cipher_key_lair',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Farfetch\'d': {
@@ -3401,7 +3344,7 @@ POKEMON_RULES = {
         },
         egg: 'Fighting Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Doduo': {
@@ -3528,7 +3471,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Alolan Muk') & make_rule('region_safari', 'Kalos'),
+            [Has('Alolan Muk'), ('region_safari', 'Kalos')],
         ],
     },
     'Shellder': {
@@ -3560,7 +3503,7 @@ POKEMON_RULES = {
             'cipher_key_lair',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
         ],
     },
     'Cloyster': {
@@ -3582,8 +3525,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
         ],
     },
     'Gastly': {
@@ -3623,35 +3566,11 @@ POKEMON_RULES = {
         egg: 'Mystery Egg',
         farm_wandering: ['Kasib Berry'],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_1'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_22'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_2'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_3'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_4'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_24'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_25'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_5'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_6'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_11'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_9'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_10'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_8'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_7'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_12'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_13'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_14'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_15'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_16'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_17'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_18'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_19'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_20'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_21'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('kanto_route_23'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_seasonal_events',), ('any_kanto_route',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Haunter': {
@@ -3695,9 +3614,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Gengar': {
@@ -3714,7 +3633,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Mega Gengar': {
@@ -3729,7 +3648,7 @@ POKEMON_RULES = {
     'Gigantamax Gengar': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Gengar') | make_rule('lair_of_giants8')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Gengar') | ('lair_of_giants8',))],
         ],
     },
     'Onix': {
@@ -3759,9 +3678,9 @@ POKEMON_RULES = {
             ('ten_carat_hill', 59489105),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
         ],
     },
     'Crystal Onix': {
@@ -3847,10 +3766,10 @@ POKEMON_RULES = {
             'whirl_islands',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Kingler': {
@@ -3886,17 +3805,17 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Gigantamax Kingler': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Kingler') | make_rule('lair_of_giants9')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Kingler') | ('lair_of_giants9',))],
         ],
     },
     'Voltorb': {
@@ -3987,14 +3906,14 @@ POKEMON_RULES = {
         ],
         safari: ['Kanto', 'Sinnoh'],
         special: [
-            make_rule('exeggutor_island_hill', False) & make_rule('emissary_of_light2'),
+            [('exeggutor_island_hill', False), ('emissary_of_light2',)],
         ],
     },
     'Exeggcute (Single)': {
         native_region: 'Kanto',
         special: [
-            Has('Exeggcute') & make_rule('region_safari', 'Kanto'),
-            Has('Exeggcute') & make_rule('region_safari', 'Kalos'),
+            [Has('Exeggcute'), ('region_safari', 'Kanto')],
+            [Has('Exeggcute'), ('region_safari', 'Kalos')],
         ],
     },
     'Exeggutor': {
@@ -4010,8 +3929,8 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
         ],
     },
     'Alolan Exeggutor': {
@@ -4027,8 +3946,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('exeggutor_island_hill', False),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('exeggutor_island_hill', True, 78865330),
+            [('has_seasonal_events',), ('exeggutor_island_hill', False)],
+            [('has_seasonal_events',), ('exeggutor_island_hill', True, 78865330)],
         ],
     },
     'Pinkan Exeggutor': {
@@ -4054,7 +3973,7 @@ POKEMON_RULES = {
         ],
         safari: ['Kanto'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Marowak': {
@@ -4082,7 +4001,7 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Alolan Marowak': {
@@ -4102,7 +4021,7 @@ POKEMON_RULES = {
     'Totem Marowak': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_symbiotic_relations') & make_rule('wela_volcano_park', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_symbiotic_relations',), ('wela_volcano_park', True, 82543791)],
         ],
     },
     'Hitmonlee': {
@@ -4179,7 +4098,7 @@ POKEMON_RULES = {
             'dusty_bowl',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
         ],
     },
     'Weezing': {
@@ -4218,7 +4137,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Pinkan Weezing': {
@@ -4251,10 +4170,10 @@ POKEMON_RULES = {
         safari: ['Kanto'],
         farm_wandering: ['Charti Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Pinkan Rhyhorn': {
@@ -4293,11 +4212,11 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Pinkan Rhydon': {
@@ -4332,18 +4251,18 @@ POKEMON_RULES = {
             'citadark_isle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Charity Chansey': {
@@ -4390,8 +4309,8 @@ POKEMON_RULES = {
             'citadark_isle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('a_beautiful_world3') & make_rule('glittering_cave', True, 63749659),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('a_beautiful_world3',), ('glittering_cave', True, 63749659)],
         ],
     },
     'Mega Kangaskhan': {
@@ -4407,7 +4326,7 @@ POKEMON_RULES = {
         native_region: 'Kanto',
         breeding: ['Kangaskhan', 'Mega Kangaskhan'],
         special: [
-            Has('Baby Kangaskhan') & make_rule('region_safari', 'Kalos'),
+            [Has('Baby Kangaskhan'), ('region_safari', 'Kalos')],
         ],
     },
     'Horsea': {
@@ -4480,7 +4399,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
         ],
     },
     'Goldeen': {
@@ -4565,12 +4484,12 @@ POKEMON_RULES = {
         ],
         safari: ['Kanto'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Staryu': {
@@ -4609,8 +4528,8 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
         ],
     },
     'Mr. Mime': {
@@ -4655,7 +4574,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Scyther': {
@@ -4707,38 +4626,14 @@ POKEMON_RULES = {
             ('celadon_city', 'questPoint'),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Santa Jynx': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_1'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_22'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_2'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_3'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_4'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_24'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_25'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_5'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_6'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_11'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_9'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_10'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_8'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_7'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_12'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_13'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_14'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_15'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_16'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_17'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_18'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_19'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_20'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_21'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('santa_jynx1') & make_rule('kanto_route_23'),
+            [('has_seasonal_events',), ('santa_jynx1',), ('any_kanto_route',)],
         ],
     },
     'Electabuzz': {
@@ -4770,12 +4665,12 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Pinkan Electabuzz': {
@@ -4807,14 +4702,14 @@ POKEMON_RULES = {
             'citadark_isle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Pinsir': {
@@ -4839,9 +4734,9 @@ POKEMON_RULES = {
             'citadark_isle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
-            make_rule('emissary_of_light2') & make_rule('exeggutor_island_hill', True, 78865330),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
+            [('emissary_of_light2',), ('exeggutor_island_hill', True, 78865330)],
         ],
     },
     'Mega Pinsir': {
@@ -5067,7 +4962,7 @@ POKEMON_RULES = {
     'Magikarp Skelly': {
         native_region: 'Kanto',
         special: [
-            Has('Quick League Badge') & make_rule('region_safari', 'Alola'),
+            [Has('Quick League Badge'), ('region_safari', 'Alola')],
         ],
     },
     'Magikarp Calico (Orange, White)': {
@@ -5093,7 +4988,7 @@ POKEMON_RULES = {
     'Magikarp Calico (White, Orange)': {
         native_region: 'Kanto',
         special: [
-            make_rule('region_safari', 'Alola') & make_rule('magikarp_jump_karpen'),
+            [('region_safari', 'Alola'), ('magikarp_jump_karpen',)],
         ],
     },
     'Magikarp Calico (Orange, Gold)': {
@@ -5151,7 +5046,7 @@ POKEMON_RULES = {
     'Magikarp Pink Dapples': {
         native_region: 'Kanto',
         special: [
-            Has('Fast League Badge') & make_rule('region_safari', 'Alola'),
+            [Has('Fast League Badge'), ('region_safari', 'Alola')],
         ],
     },
     'Magikarp Grey Bubbles': {
@@ -5166,7 +5061,7 @@ POKEMON_RULES = {
     'Magikarp Grey Diamonds': {
         native_region: 'Kanto',
         special: [
-            make_rule('region_safari', 'Alola') & make_rule('magikarp_jump_karpress3'),
+            [('region_safari', 'Alola'), ('magikarp_jump_karpress3',)],
         ],
     },
     'Magikarp Grey Patches': {
@@ -5181,19 +5076,19 @@ POKEMON_RULES = {
     'Magikarp Purple Bubbles': {
         native_region: 'Kanto',
         special: [
-            Has('Heal League Badge') & make_rule('region_safari', 'Alola'),
+            [Has('Heal League Badge'), ('region_safari', 'Alola')],
         ],
     },
     'Magikarp Purple Diamonds': {
         native_region: 'Kanto',
         special: [
-            Has('Luxury League Badge') & make_rule('roamer', 'Alola - Magikarp Jump'),
+            [Has('Luxury League Badge'), ('roamer', 'Alola - Magikarp Jump')],
         ],
     },
     'Magikarp Purple Patches': {
         native_region: 'Kanto',
         special: [
-            make_rule('region_safari', 'Alola') & make_rule('magikarp_jump_karpella3'),
+            [('region_safari', 'Alola'), ('magikarp_jump_karpella3',)],
         ],
     },
     'Magikarp Apricot Tiger': {
@@ -5215,13 +5110,13 @@ POKEMON_RULES = {
     'Magikarp Apricot Stripes': {
         native_region: 'Kanto',
         special: [
-            Has('Heal League Badge') & make_rule('roamer', 'Alola - Magikarp Jump'),
+            [Has('Heal League Badge'), ('roamer', 'Alola - Magikarp Jump')],
         ],
     },
     'Magikarp Brown Tiger': {
         native_region: 'Kanto',
         special: [
-            Has('Ultra League Badge') & make_rule('region_safari', 'Alola'),
+            [Has('Ultra League Badge'), ('region_safari', 'Alola')],
         ],
     },
     'Magikarp Brown Zebra': {
@@ -5241,7 +5136,7 @@ POKEMON_RULES = {
     'Magikarp Orange Forehead': {
         native_region: 'Kanto',
         special: [
-            Has('E4 League Badge') & make_rule('region_safari', 'Alola'),
+            [Has('E4 League Badge'), ('region_safari', 'Alola')],
         ],
     },
     'Magikarp Orange Mask': {
@@ -5263,7 +5158,7 @@ POKEMON_RULES = {
     'Magikarp Black Mask': {
         native_region: 'Kanto',
         special: [
-            make_rule('region_safari', 'Alola') & make_rule('magikarp_jump_tykarp2'),
+            [('region_safari', 'Alola'), ('magikarp_jump_tykarp2',)],
         ],
     },
     'Magikarp Blue Raindrops': {
@@ -5278,13 +5173,13 @@ POKEMON_RULES = {
             'completed_dr_splashs_research_project',
         ],
         special: [
-            make_rule('region_safari', 'Alola') & make_rule('completed_dr_splashs_research_project'),
+            [('region_safari', 'Alola'), ('completed_dr_splashs_research_project',)],
         ],
     },
     'Magikarp Violet Raindrops': {
         native_region: 'Kanto',
         special: [
-            Has('Master League Badge') & make_rule('roamer', 'Alola - Magikarp Jump'),
+            [Has('Master League Badge'), ('roamer', 'Alola - Magikarp Jump')],
         ],
     },
     'Magikarp Saucy Violet': {
@@ -5379,9 +5274,9 @@ POKEMON_RULES = {
         ],
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
         ],
     },
     'Mega Gyarados': {
@@ -5416,18 +5311,18 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            Has('Fog Badge') & make_rule('union_cave', True, 450000),
-            make_rule('silph_co') & make_rule('blue5'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [Has('Fog Badge'), ('union_cave', True, 450000)],
+            [('silph_co',), ('blue5',)],
         ],
     },
     'Gigantamax Lapras': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Lapras') | make_rule('lair_of_giants10')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Lapras') | ('lair_of_giants10',))],
         ],
     },
     'Ditto': {
@@ -5460,7 +5355,7 @@ POKEMON_RULES = {
     'Ditto (Magikarp)': {
         native_region: 'Kanto',
         special: [
-            make_rule('region_safari', 'Alola') & HasGroupUnique('Magikarp', 6),
+            [('region_safari', 'Alola'), HasGroupUnique('Magikarp', 6)],
         ],
     },
     'Eevee': {
@@ -5485,21 +5380,21 @@ POKEMON_RULES = {
             'completed_bills_grandpa_treasure_hunt',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Gigantamax Eevee': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Eevee') | make_rule('lair_of_giants2')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Eevee') | ('lair_of_giants2',))],
         ],
     },
     'Let\'s Go Eevee': {
         native_region: 'Kanto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto'),
+            [('has_seasonal_events',), ('roamer', 'Kanto')],
         ],
     },
     'Vaporeon': {
@@ -5511,8 +5406,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Jolteon': {
@@ -5524,8 +5419,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Flareon': {
@@ -5537,8 +5432,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Porygon': {
@@ -5553,8 +5448,8 @@ POKEMON_RULES = {
             ('cinnabar_island', ['Helix Fossil']),
         ],
         special: [
-            Has('Omanyte') & make_rule('giants_foot'),
-            Has('Omanyte') & make_rule('roaring_sea_caves', False),
+            [Has('Omanyte'), ('giants_foot',)],
+            [Has('Omanyte'), ('roaring_sea_caves', False)],
         ],
     },
     'Omastar': {
@@ -5569,7 +5464,7 @@ POKEMON_RULES = {
             ('cinnabar_island', ['Helix Fossil']),
         ],
         special: [
-            Has('Omastar') & make_rule('roaring_sea_caves', True, 160924440),
+            [Has('Omastar'), ('roaring_sea_caves', True, 160924440)],
         ],
     },
     'Kabuto': {
@@ -5578,8 +5473,8 @@ POKEMON_RULES = {
             ('cinnabar_island', ['Dome Fossil']),
         ],
         special: [
-            Has('Kabuto') & make_rule('giants_foot'),
-            Has('Kabuto') & make_rule('roaring_sea_caves', False),
+            [Has('Kabuto'), ('giants_foot',)],
+            [Has('Kabuto'), ('roaring_sea_caves', False)],
         ],
     },
     'Kabutops': {
@@ -5594,7 +5489,7 @@ POKEMON_RULES = {
             ('cinnabar_island', ['Dome Fossil']),
         ],
         special: [
-            Has('Kabutops') & make_rule('roaring_sea_caves', True, 160924440),
+            [Has('Kabutops'), ('roaring_sea_caves', True, 160924440)],
         ],
     },
     'Aerodactyl': {
@@ -5603,8 +5498,8 @@ POKEMON_RULES = {
             ('cinnabar_island', ['Old Amber']),
         ],
         special: [
-            Has('Aerodactyl') & make_rule('giants_bed'),
-            Has('Aerodactyl') & make_rule('rock_peak_ruins', False),
+            [Has('Aerodactyl'), ('giants_bed',)],
+            [Has('Aerodactyl'), ('rock_peak_ruins', False)],
         ],
     },
     'Mega Aerodactyl': {
@@ -5643,15 +5538,15 @@ POKEMON_RULES = {
             'snorlax_route16',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Gigantamax Snorlax': {
         native_region: 'Kanto',
         special: [
-            (Has('Gigantamax Snorlax') | make_rule('lair_of_giants11')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Snorlax') | ('lair_of_giants11',))],
         ],
     },
     'Santa Snorlax': {
@@ -5663,27 +5558,27 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kanto - Sevii Islands'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Johto'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Hoenn'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Hoenn - Orre'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Sinnoh'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Unova'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kalos'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Alola'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Alola - Magikarp Jump'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Galar - South'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Galar - Isle of Armor'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Galar - Crown Tundra'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Hisui'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Paldea'),
+            [('has_seasonal_events',), ('roamer', 'Kanto')],
+            [('has_seasonal_events',), ('roamer', 'Kanto - Sevii Islands')],
+            [('has_seasonal_events',), ('roamer', 'Johto')],
+            [('has_seasonal_events',), ('roamer', 'Hoenn')],
+            [('has_seasonal_events',), ('roamer', 'Hoenn - Orre')],
+            [('has_seasonal_events',), ('roamer', 'Sinnoh')],
+            [('has_seasonal_events',), ('roamer', 'Unova')],
+            [('has_seasonal_events',), ('roamer', 'Kalos')],
+            [('has_seasonal_events',), ('roamer', 'Alola')],
+            [('has_seasonal_events',), ('roamer', 'Alola - Magikarp Jump')],
+            [('has_seasonal_events',), ('roamer', 'Galar - South')],
+            [('has_seasonal_events',), ('roamer', 'Galar - Isle of Armor')],
+            [('has_seasonal_events',), ('roamer', 'Galar - Crown Tundra')],
+            [('has_seasonal_events',), ('roamer', 'Hisui')],
+            [('has_seasonal_events',), ('roamer', 'Paldea')],
         ],
     },
     'Snorlax (Snowman)': {
         native_region: 'Kanto',
         special: [
-            make_rule('seafoam_islands', False) & make_rule('has_script', "Infinite Seasonal Events Script"),
+            [('has_seasonal_events',), ('seafoam_islands', False)],
         ],
     },
     'Articuno': {
@@ -5695,13 +5590,13 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('roamer', 'Kalos') & make_rule('sea_spirits_den', True),
+            [('roamer', 'Kalos'), ('sea_spirits_den', True)],
         ],
     },
     'Galarian Articuno': {
         native_region: 'Galar',
         special: [
-            make_rule('roamer', 'Galar - Crown Tundra') & make_rule('the_birds_of_the_dyna_tree5'),
+            [('roamer', 'Galar - Crown Tundra'), ('the_birds_of_the_dyna_tree5',)],
         ],
     },
     'Zapdos': {
@@ -5713,13 +5608,13 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('roamer', 'Kalos') & make_rule('sea_spirits_den', True),
+            [('roamer', 'Kalos'), ('sea_spirits_den', True)],
         ],
     },
     'Galarian Zapdos': {
         native_region: 'Galar',
         special: [
-            make_rule('roamer', 'Galar - South') & make_rule('the_birds_of_the_dyna_tree5'),
+            [('roamer', 'Galar - South'), ('the_birds_of_the_dyna_tree5',)],
         ],
     },
     'Moltres': {
@@ -5731,13 +5626,13 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('roamer', 'Kalos') & make_rule('sea_spirits_den', True),
+            [('roamer', 'Kalos'), ('sea_spirits_den', True)],
         ],
     },
     'Galarian Moltres': {
         native_region: 'Galar',
         special: [
-            make_rule('roamer', 'Galar - Isle of Armor') & make_rule('the_birds_of_the_dyna_tree5'),
+            [('roamer', 'Galar - Isle of Armor'), ('the_birds_of_the_dyna_tree5',)],
         ],
     },
     'Dratini': {
@@ -5757,7 +5652,7 @@ POKEMON_RULES = {
         egg: 'Dragon Egg',
         farm_wandering: ['Haban Berry'],
         special: [
-            Has('Dratini') & make_rule('region_safari', 'Kanto'),
+            [Has('Dratini'), ('region_safari', 'Kanto')],
         ],
     },
     'Dragonair': {
@@ -5780,9 +5675,9 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            Has('Dragonair') & make_rule('poni_meadow', False),
-            Has('Dragonair') & make_rule('region_safari', 'Kanto'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [Has('Dragonair'), ('poni_meadow', False)],
+            [Has('Dragonair'), ('region_safari', 'Kanto')],
         ],
     },
     'Dragonite': {
@@ -5801,7 +5696,7 @@ POKEMON_RULES = {
             'gateon_port_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Mewtwo': {
@@ -5876,7 +5771,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Meganium') & make_rule('region_safari', 'Kalos'),
+            [Has('Meganium'), ('region_safari', 'Kalos')],
         ],
     },
     'Cyndaquil': {
@@ -5912,7 +5807,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Typhlosion') & make_rule('region_safari', 'Kalos'),
+            [Has('Typhlosion'), ('region_safari', 'Kalos')],
         ],
     },
     'Hisuian Typhlosion': {
@@ -5956,7 +5851,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Feraligatr') & make_rule('region_safari', 'Kalos'),
+            [Has('Feraligatr'), ('region_safari', 'Kalos')],
         ],
     },
     'Sentret': {
@@ -6025,7 +5920,7 @@ POKEMON_RULES = {
         ],
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
         ],
     },
     'Noctowl': {
@@ -6059,9 +5954,9 @@ POKEMON_RULES = {
             'pyrite_town_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Ledyba': {
@@ -6214,13 +6109,13 @@ POKEMON_RULES = {
         },
         egg: 'Electric Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Lanturn': {
@@ -6244,14 +6139,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Pichu': {
@@ -6270,13 +6165,13 @@ POKEMON_RULES = {
         ],
         breeding: ['Pikachu', 'Raichu', 'Alolan Raichu'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Spiky-eared Pichu': {
         native_region: 'Johto',
         special: [
-            make_rule('ilex_forest', False) & make_rule('unfinished_business7'),
+            [('ilex_forest', False), ('unfinished_business7',)],
         ],
     },
     'Cleffa': {
@@ -6323,36 +6218,14 @@ POKEMON_RULES = {
         ],
         breeding: ['Togetic', 'Togekiss'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
         ],
     },
     'Spooky Togepi': {
         native_region: 'Johto',
         breeding: ['Spooky Togetic', 'Spooky Togekiss'],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_29'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_30'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_31'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_32'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_33'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_34'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_35'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_36'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_37'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_38'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_39'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_40'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_41'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_42'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_43'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_44'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_45'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_46'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_47'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_48'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_26'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_27'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_28'),
+            [('has_seasonal_events',), ('any_johto_route',)],
         ],
     },
     'Togepi (Flowering Crown)': {
@@ -6360,7 +6233,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'ruins_of_alph',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('ruins_of_alph', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('ruins_of_alph', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -6375,7 +6248,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'slowpoke_well',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('slowpoke_well', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('slowpoke_well', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -6390,7 +6263,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'ilex_forest',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('ilex_forest', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('ilex_forest', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -6405,7 +6278,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'tin_tower',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('tin_tower', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('tin_tower', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -6420,7 +6293,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'whirl_islands',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('whirl_islands', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('whirl_islands', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -6435,7 +6308,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'ice_path',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('ice_path', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('ice_path', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -6467,7 +6340,7 @@ POKEMON_RULES = {
             'under_colosseum',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Spooky Togetic': {
@@ -6499,13 +6372,13 @@ POKEMON_RULES = {
             'phenac_city_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Xatu': {
@@ -6517,10 +6390,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Mareep': {
@@ -6592,7 +6465,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Marill': {
@@ -6632,10 +6505,10 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('brooklet_hill', False),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('brooklet_hill', False)],
         ],
     },
     'Azumarill': {
@@ -6658,10 +6531,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Sudowoodo': {
@@ -6692,10 +6565,10 @@ POKEMON_RULES = {
             'sudowoodo',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Sudowoodo (Golden)': {
@@ -6721,7 +6594,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Hoppip': {
@@ -6827,7 +6700,7 @@ POKEMON_RULES = {
         ],
         egg: 'Grass Egg',
         special: [
-            Has('Sunkern') & Has('Johto Elite Champion Badge') & make_rule('kanto_route_24'),
+            [Has('Sunkern'), Has('Johto Elite Champion Badge'), ('kanto_route_24',)],
         ],
     },
     'Sunflora': {
@@ -6885,9 +6758,9 @@ POKEMON_RULES = {
         egg: 'Water Egg',
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
         ],
     },
     'Paldean Wooper': {
@@ -6927,11 +6800,11 @@ POKEMON_RULES = {
             'pyrite_town_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Espeon': {
@@ -6944,8 +6817,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Umbreon': {
@@ -6958,8 +6831,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Murkrow': {
@@ -7029,29 +6902,7 @@ POKEMON_RULES = {
             'pyrite_town_battles',
         ],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_29'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_30'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_31'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_32'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_33'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_34'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_35'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_36'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_37'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_38'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_39'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_40'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_41'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_42'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_43'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_44'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_45'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_46'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_47'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_48'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_26'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_27'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('johto_route_28'),
+            [('has_seasonal_events',), ('any_johto_route',)],
         ],
     },
     'Unown (A)': {
@@ -7322,10 +7173,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Girafarig': {
@@ -7556,8 +7407,8 @@ POKEMON_RULES = {
             'phenac_stadium',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Mega Scizor': {
@@ -7585,10 +7436,10 @@ POKEMON_RULES = {
         ],
         dream_orbs: ['Pink'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Shuckle (Corked)': {
@@ -7628,8 +7479,8 @@ POKEMON_RULES = {
             'realgam_tower_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Mega Heracross': {
@@ -7668,15 +7519,15 @@ POKEMON_RULES = {
             'the_under',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Hisuian Sneasel': {
@@ -7752,9 +7603,9 @@ POKEMON_RULES = {
             'pyrite_town_battles',
         ],
         special: [
-            Has('Slugma') & Has('Johto Elite Champion Badge') & make_rule('kanto_route_16'),
-            Has('Slugma') & Has('Johto Elite Champion Badge') & make_rule('kanto_route_17'),
-            Has('Slugma') & Has('Johto Elite Champion Badge') & make_rule('kanto_route_18'),
+            [Has('Slugma'), Has('Johto Elite Champion Badge'), ('kanto_route_16',)],
+            [Has('Slugma'), Has('Johto Elite Champion Badge'), ('kanto_route_17',)],
+            [Has('Slugma'), Has('Johto Elite Champion Badge'), ('kanto_route_18',)],
         ],
     },
     'Magcargo': {
@@ -7794,10 +7645,10 @@ POKEMON_RULES = {
             'phenac_city_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
         ],
     },
     'Piloswine': {
@@ -7825,10 +7676,10 @@ POKEMON_RULES = {
             'the_under',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
         ],
     },
     'Corsola': {
@@ -7928,8 +7779,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
         ],
     },
     'Delibird': {
@@ -7955,17 +7806,17 @@ POKEMON_RULES = {
             'realgam_tower_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Mantine': {
@@ -8014,7 +7865,7 @@ POKEMON_RULES = {
             'snagem_hideout',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Houndour': {
@@ -8035,7 +7886,7 @@ POKEMON_RULES = {
             'cipher_lab',
         ],
         special: [
-            Has('Houndour') & Has('Johto Elite Champion Badge') & make_rule('kanto_route_7'),
+            [Has('Houndour'), Has('Johto Elite Champion Badge'), ('kanto_route_7',)],
         ],
     },
     'Houndoom': {
@@ -8079,7 +7930,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
         ],
     },
     'Phanpy': {
@@ -8149,7 +8000,7 @@ POKEMON_RULES = {
     'Reindeer Stantler': {
         native_region: 'Johto',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Johto'),
+            [('has_seasonal_events',), ('roamer', 'Johto')],
         ],
     },
     'Smeargle': {
@@ -8182,11 +8033,11 @@ POKEMON_RULES = {
         egg: 'Fighting Egg',
         breeding: ['Hitmonlee', 'Hitmonchan', 'Hitmontop'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('mt_mortar', True, 420000),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('mt_mortar', True, 420000)],
         ],
     },
     'Hitmontop': {
@@ -8201,7 +8052,7 @@ POKEMON_RULES = {
             'relic_cave',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Smoochum': {
@@ -8214,8 +8065,8 @@ POKEMON_RULES = {
         dream_orbs: ['Blue'],
         breeding: ['Jynx'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Elekid': {
@@ -8234,12 +8085,12 @@ POKEMON_RULES = {
         egg: 'Electric Egg',
         breeding: ['Electabuzz', 'Electivire'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Magby': {
@@ -8251,14 +8102,14 @@ POKEMON_RULES = {
         egg: 'Fire Egg',
         breeding: ['Magmar', 'Magmortar'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Miltank': {
@@ -8297,18 +8148,18 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Blessing Blissey': {
@@ -8326,8 +8177,8 @@ POKEMON_RULES = {
             'cipher_lab',
         ],
         special: [
-            make_rule('roamer', 'Kanto - Sevii Islands') & make_rule('completed_celios_errand'),
-            make_rule('roamer', 'Johto') & make_rule('the_legendary_beasts3'),
+            [('roamer', 'Kanto - Sevii Islands'), ('completed_celios_errand',)],
+            [('roamer', 'Johto'), ('the_legendary_beasts3',)],
         ],
     },
     'Entei': {
@@ -8336,8 +8187,8 @@ POKEMON_RULES = {
             'mt_battle',
         ],
         special: [
-            make_rule('roamer', 'Kanto - Sevii Islands') & make_rule('completed_celios_errand'),
-            make_rule('roamer', 'Johto') & make_rule('the_legendary_beasts3'),
+            [('roamer', 'Kanto - Sevii Islands'), ('completed_celios_errand',)],
+            [('roamer', 'Johto'), ('the_legendary_beasts3',)],
         ],
     },
     'Suicune': {
@@ -8349,7 +8200,7 @@ POKEMON_RULES = {
             'suicune6',
         ],
         special: [
-            Has('Suicune') & make_rule('roamer', 'Kanto - Sevii Islands') & make_rule('completed_celios_errand'),
+            [Has('Suicune'), ('roamer', 'Kanto - Sevii Islands'), ('completed_celios_errand',)],
         ],
     },
     'Larvitar': {
@@ -8369,7 +8220,7 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Shuca Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Pupitar': {
@@ -8390,7 +8241,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Tyranitar': {
@@ -8424,7 +8275,7 @@ POKEMON_RULES = {
             ('sea_spirits_den', 92375000),
         ],
         special: [
-            make_rule('whirl_guardian9') & make_rule('whirl_islands', True, 1410000),
+            [('whirl_guardian9',), ('whirl_islands', True, 1410000)],
         ],
     },
     'XD001': {
@@ -8436,26 +8287,26 @@ POKEMON_RULES = {
     'Ho-Oh': {
         native_region: 'Johto',
         special: [
-            make_rule('rainbow_guardian1') & make_rule('tin_tower', True, 1410000),
-            make_rule('roamer', 'Hoenn - Orre') & make_rule('completed_shadows_in_the_desert'),
+            [('rainbow_guardian1',), ('tin_tower', True, 1410000)],
+            [('roamer', 'Hoenn - Orre'), ('completed_shadows_in_the_desert',)],
         ],
     },
     'Celebi': {
         native_region: 'Johto',
         special: [
-            make_rule('unfinished_business12') & make_rule('ilex_forest', True, 800000),
+            [('unfinished_business12',), ('ilex_forest', True, 800000)],
         ],
     },
     'Flowering Celebi': {
         native_region: 'Johto',
         special: [
-            make_rule('glimwood_tangle', False) & make_rule('secrets_of_the_jungle13'),
+            [('glimwood_tangle', False), ('secrets_of_the_jungle13',)],
         ],
     },
     'Grinch Celebi': {
         native_region: 'Johto',
         special: [
-            Has('Johto Elite Champion Badge') & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('ilex_forest', True, 1600000),
+            [Has('Johto Elite Champion Badge'), ('has_seasonal_events',), ('ilex_forest', True, 1600000)],
         ],
     },
     'Treecko': {
@@ -8513,7 +8364,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'petalburg_woods',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('petalburg_woods', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('petalburg_woods', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -8528,7 +8379,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'rusturf_tunnel',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('rusturf_tunnel', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('rusturf_tunnel', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -8543,7 +8394,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'meteor_falls',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('meteor_falls', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('meteor_falls', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -8558,7 +8409,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'new_mauville',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('new_mauville', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('new_mauville', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -8573,7 +8424,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'sky_pillar',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('sky_pillar', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('sky_pillar', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -8588,7 +8439,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'sealed_chamber',
-                rule: make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_egg_hunt') & make_rule('sealed_chamber', True, 2700000),
+                rule: [('has_seasonal_events',), ('completed_egg_hunt',), ('sealed_chamber', True, 2700000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -8659,7 +8510,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('brooklet_hill', False),
+            [('brooklet_hill', False)],
         ],
     },
     'Swampert': {
@@ -8747,7 +8598,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Linoone': {
@@ -8779,9 +8630,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Wurmple': {
@@ -8803,7 +8654,7 @@ POKEMON_RULES = {
             'heartwood',
         ],
         special: [
-            Has('Wurmple') & make_rule('region_safari', 'Johto'),
+            [Has('Wurmple'), ('region_safari', 'Johto')],
         ],
     },
     'Silcoon': {
@@ -8827,7 +8678,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Silcoon') & make_rule('region_safari', 'Johto'),
+            [Has('Silcoon'), ('region_safari', 'Johto')],
         ],
     },
     'Beautifly': {
@@ -8854,7 +8705,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Beautifly') & make_rule('region_safari', 'Johto'),
+            [Has('Beautifly'), ('region_safari', 'Johto')],
         ],
     },
     'Cascoon': {
@@ -8878,7 +8729,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Cascoon') & make_rule('region_safari', 'Johto'),
+            [Has('Cascoon'), ('region_safari', 'Johto')],
         ],
     },
     'Dustox': {
@@ -8905,7 +8756,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Dustox') & make_rule('region_safari', 'Johto'),
+            [Has('Dustox'), ('region_safari', 'Johto')],
         ],
     },
     'Lotad': {
@@ -8919,9 +8770,9 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
         ],
     },
     'Lombre': {
@@ -8950,9 +8801,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Ludicolo': {
@@ -8964,7 +8815,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
         ],
     },
     'Seedot': {
@@ -8985,8 +8836,8 @@ POKEMON_RULES = {
             'cipher_lab',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
         ],
     },
     'Nuzleaf': {
@@ -9005,10 +8856,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Shiftry': {
@@ -9023,7 +8874,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
         ],
     },
     'Taillow': {
@@ -9121,10 +8972,10 @@ POKEMON_RULES = {
             'minas_houseboat',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Pelipper': {
@@ -9191,25 +9042,25 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
-            make_rule('exeggutor_island_hill', False) & make_rule('emissary_of_light2'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
+            [('exeggutor_island_hill', False), ('emissary_of_light2',)],
         ],
     },
     'Ralts': {
@@ -9237,13 +9088,13 @@ POKEMON_RULES = {
         ],
         dream_orbs: ['Orange'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
         ],
     },
     'Kirlia': {
@@ -9267,8 +9118,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
         ],
     },
     'Gardevoir': {
@@ -9291,11 +9142,11 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Mega Gardevoir': {
@@ -9326,7 +9177,7 @@ POKEMON_RULES = {
             'brooklet_hill',
         ],
         special: [
-            Has('Surskit') & make_rule('region_safari', 'Johto'),
+            [Has('Surskit'), ('region_safari', 'Johto')],
         ],
     },
     'Masquerain': {
@@ -9348,7 +9199,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Masquerain') & make_rule('region_safari', 'Johto'),
+            [Has('Masquerain'), ('region_safari', 'Johto')],
         ],
     },
     'Shroomish': {
@@ -9384,7 +9235,7 @@ POKEMON_RULES = {
             'hall_of_origin',
         ],
         special: [
-            make_rule('petalburg_woods', True, 860000),
+            [('petalburg_woods', True, 860000)],
         ],
     },
     'Vigoroth': {
@@ -9428,9 +9279,9 @@ POKEMON_RULES = {
         },
         farm_wandering: ['Tanga Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            Has('Nincada') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [Has('Nincada'), ('region_safari', 'Johto')],
         ],
     },
     'Ninjask': {
@@ -9447,7 +9298,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Shedinja': {
@@ -9646,8 +9497,8 @@ POKEMON_RULES = {
             'pyrite_building',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('a_beautiful_world3') & make_rule('glittering_cave', True, 61285398),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('a_beautiful_world3',), ('glittering_cave', True, 61285398)],
         ],
     },
     'Mega Mawile': {
@@ -9785,15 +9636,15 @@ POKEMON_RULES = {
         },
         egg: 'Electric Egg',
         special: [
-            Has('Electrike') & make_rule('hoenn_route_110'),
-            Has('Electrike') & make_rule('hoenn_route_118'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [Has('Electrike'), ('hoenn_route_110',)],
+            [Has('Electrike'), ('hoenn_route_118',)],
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Manectric': {
@@ -9813,11 +9664,11 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            Has('Manectric') & make_rule('hoenn_route_118'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [Has('Manectric'), ('hoenn_route_118',)],
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Mega Manectric': {
@@ -9926,12 +9777,12 @@ POKEMON_RULES = {
             'phenac_city_battles',
         ],
         special: [
-            Has('Roselia') & make_rule('hoenn_route_117'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [Has('Roselia'), ('hoenn_route_117',)],
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Gulpin': {
@@ -10159,9 +10010,9 @@ POKEMON_RULES = {
             ('fiery_path', 1200000),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Spoink': {
@@ -10220,7 +10071,7 @@ POKEMON_RULES = {
         ],
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Vibrava': {
@@ -10250,7 +10101,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Cacnea': {
@@ -10303,14 +10154,14 @@ POKEMON_RULES = {
         ],
         dream_orbs: ['Pink'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
         ],
     },
     'Altaria': {
@@ -10340,11 +10191,11 @@ POKEMON_RULES = {
             'citadark_isle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
         ],
     },
     'Zangoose': {
@@ -10464,7 +10315,7 @@ POKEMON_RULES = {
         ],
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Whiscash': {
@@ -10504,8 +10355,8 @@ POKEMON_RULES = {
         ],
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
         ],
     },
     'Corphish': {
@@ -10525,8 +10376,8 @@ POKEMON_RULES = {
             'galar_mine_no_2',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Crawdaunt': {
@@ -10538,12 +10389,12 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Baltoy': {
@@ -10562,16 +10413,16 @@ POKEMON_RULES = {
             'cipher_lab',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Claydol': {
@@ -10591,12 +10442,12 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
         ],
     },
     'Lileep': {
@@ -10605,8 +10456,8 @@ POKEMON_RULES = {
             ('rustboro_city', ['Root Fossil']),
         ],
         special: [
-            Has('Lileep') & make_rule('giants_bed'),
-            Has('Lileep') & make_rule('giants_foot'),
+            [Has('Lileep'), ('giants_bed',)],
+            [Has('Lileep'), ('giants_foot',)],
         ],
     },
     'Cradily': {
@@ -10630,7 +10481,7 @@ POKEMON_RULES = {
             ('rustboro_city', ['Claw Fossil']),
         ],
         special: [
-            Has('Anorith') & make_rule('ballimere_lake'),
+            [Has('Anorith'), ('ballimere_lake',)],
         ],
     },
     'Armaldo': {
@@ -10645,7 +10496,7 @@ POKEMON_RULES = {
             ('rustboro_city', ['Claw Fossil']),
         ],
         special: [
-            Has('Armaldo') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [Has('Armaldo'), ('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Feebas': {
@@ -10665,8 +10516,8 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Milotic': {
@@ -10678,33 +10529,33 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Castform': {
         native_region: 'Hoenn',
         special: [
-            make_rule('weather_institute', True, 1820000),
+            [('weather_institute', True, 1820000)],
         ],
     },
     'Castform (Sunny)': {
         native_region: 'Hoenn',
         special: [
-            Has('Castform') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('weather_institute', True, 1820000),
+            [Has('Castform'), ('has_script', 'Simple Weather Changer Script'), ('weather_institute', True, 1820000)],
         ],
     },
     'Castform (Rainy)': {
         native_region: 'Hoenn',
         special: [
-            Has('Castform') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('weather_institute', True, 1820000),
+            [Has('Castform'), ('has_script', 'Simple Weather Changer Script'), ('weather_institute', True, 1820000)],
         ],
     },
     'Castform (Snowy)': {
         native_region: 'Hoenn',
         special: [
-            Has('Castform') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('weather_institute', True, 1820000),
+            [Has('Castform'), ('has_script', 'Simple Weather Changer Script'), ('weather_institute', True, 1820000)],
         ],
     },
     'Kecleon': {
@@ -10741,40 +10592,7 @@ POKEMON_RULES = {
             ('mt_pyre', 1880000),
         ],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_101'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_102'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_103'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_104'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_105'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_106'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_107'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_108'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_109'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_110'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_111'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_112'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_113'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_114'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_115'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_116'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_117'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_118'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_119'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_120'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_121'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_122'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_123'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_124'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_125'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_126'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_127'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_128'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_129'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_130'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_131'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_132'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_133'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_134'),
+            [('has_seasonal_events',), ('any_hoenn_route',)],
         ],
     },
     'Banette': {
@@ -10836,43 +10654,10 @@ POKEMON_RULES = {
             'pyrite_building',
         ],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_101'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_102'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_103'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_104'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_105'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_106'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_107'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_108'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_109'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_110'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_111'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_112'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_113'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_114'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_115'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_116'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_117'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_118'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_119'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_120'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_121'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_122'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_123'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_124'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_125'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_126'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_127'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_128'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_129'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_130'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_131'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_132'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_133'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('hoenn_route_134'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_seasonal_events',), ('any_hoenn_route',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Dusclops': {
@@ -10900,8 +10685,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Tropius': {
@@ -10919,7 +10704,7 @@ POKEMON_RULES = {
             'realgam_colosseum',
         ],
         special: [
-            make_rule('emissary_of_light2') & make_rule('exeggutor_island_hill', True, 78865330),
+            [('emissary_of_light2',), ('exeggutor_island_hill', True, 78865330)],
         ],
     },
     'Chimecho': {
@@ -10972,14 +10757,14 @@ POKEMON_RULES = {
             'realgam_colosseum',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
         ],
     },
     'Mega Absol': {
@@ -11030,19 +10815,19 @@ POKEMON_RULES = {
             'phenac_city_battles',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Glalie': {
@@ -11078,14 +10863,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
-            make_rule('icy_boulder') & make_rule('shoal_cave', True, 61614300),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
+            [('icy_boulder',), ('shoal_cave', True, 61614300)],
         ],
     },
     'Mega Glalie': {
@@ -11153,7 +10938,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
         ],
     },
     'Clamperl': {
@@ -11250,7 +11035,7 @@ POKEMON_RULES = {
         egg: 'Dragon Egg',
         farm_wandering: ['Haban Berry'],
         special: [
-            Has('Bagon') & make_rule('meteor_falls', False),
+            [Has('Bagon'), ('meteor_falls', False)],
         ],
     },
     'Shelgon': {
@@ -11284,7 +11069,7 @@ POKEMON_RULES = {
             'citadark_isle_dome',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
         ],
     },
     'Mega Salamence': {
@@ -11361,22 +11146,22 @@ POKEMON_RULES = {
     'Regirock': {
         native_region: 'Hoenn',
         special: [
-            make_rule('the_three_golems8') & make_rule('sealed_chamber', True, 4500000),
-            make_rule('the_ancient_golems4') & make_rule('rock_peak_ruins', True, 157539200),
+            [('the_three_golems8',), ('sealed_chamber', True, 4500000)],
+            [('the_ancient_golems4',), ('rock_peak_ruins', True, 157539200)],
         ],
     },
     'Regice': {
         native_region: 'Hoenn',
         special: [
-            make_rule('the_three_golems8') & make_rule('sealed_chamber', True, 4500000),
-            make_rule('the_ancient_golems4') & make_rule('iceberg_ruins', True, 157539200),
+            [('the_three_golems8',), ('sealed_chamber', True, 4500000)],
+            [('the_ancient_golems4',), ('iceberg_ruins', True, 157539200)],
         ],
     },
     'Registeel': {
         native_region: 'Hoenn',
         special: [
-            make_rule('the_three_golems8') & make_rule('sealed_chamber', True, 4500000),
-            make_rule('the_ancient_golems4') & make_rule('iron_ruins', True, 157539200),
+            [('the_three_golems8',), ('sealed_chamber', True, 4500000)],
+            [('the_ancient_golems4',), ('iron_ruins', True, 157539200)],
         ],
     },
     'Latias': {
@@ -11388,7 +11173,7 @@ POKEMON_RULES = {
             'latias',
         ],
         special: [
-            make_rule('roamer', 'Hoenn') & make_rule('the_eon_duo3'),
+            [('roamer', 'Hoenn'), ('the_eon_duo3',)],
         ],
     },
     'Mega Latias': {
@@ -11409,7 +11194,7 @@ POKEMON_RULES = {
             'latios',
         ],
         special: [
-            make_rule('roamer', 'Hoenn') & make_rule('the_eon_duo3'),
+            [('roamer', 'Hoenn'), ('the_eon_duo3',)],
         ],
     },
     'Mega Latios': {
@@ -11424,7 +11209,7 @@ POKEMON_RULES = {
     'Kyogre': {
         native_region: 'Hoenn',
         special: [
-            Has('Hoenn Elite Champion Badge') & make_rule('the_weather_trio5') & make_rule('cave_of_origin', True, 4700000),
+            [Has('Hoenn Elite Champion Badge'), ('the_weather_trio5',), ('cave_of_origin', True, 4700000)],
         ],
     },
     'Primal Kyogre': {
@@ -11436,13 +11221,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('completed_primal_reversion') & make_rule('cave_of_origin', True, 95743340),
+            [('has_script', 'Simple Weather Changer Script'), ('completed_primal_reversion',), ('cave_of_origin', True, 95743340)],
         ],
     },
     'Groudon': {
         native_region: 'Hoenn',
         special: [
-            Has('Hoenn Elite Champion Badge') & make_rule('the_weather_trio5') & make_rule('cave_of_origin', True, 4700000),
+            [Has('Hoenn Elite Champion Badge'), ('the_weather_trio5',), ('cave_of_origin', True, 4700000)],
         ],
     },
     'Primal Groudon': {
@@ -11454,19 +11239,19 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('completed_primal_reversion') & make_rule('cave_of_origin', True, 95743340),
+            [('has_script', 'Simple Weather Changer Script'), ('completed_primal_reversion',), ('cave_of_origin', True, 95743340)],
         ],
     },
     'Meta Groudon': {
         native_region: 'Hoenn',
         special: [
-            make_rule('a_meta_discovery3') & make_rule('mt_chimney_crater', True, 1820000),
+            [('a_meta_discovery3',), ('mt_chimney_crater', True, 1820000)],
         ],
     },
     'Rayquaza': {
         native_region: 'Hoenn',
         special: [
-            make_rule('the_weather_trio5') & make_rule('sky_pillar', True, 5824002),
+            [('the_weather_trio5',), ('sky_pillar', True, 5824002)],
         ],
     },
     'Mega Rayquaza': {
@@ -11482,7 +11267,7 @@ POKEMON_RULES = {
         native_region: 'Hoenn',
         farm_wandering: ['Starf Berry'],
         special: [
-            make_rule('roamer', 'Hoenn') & make_rule('wish_maker8'),
+            [('roamer', 'Hoenn'), ('wish_maker8',)],
         ],
     },
     'Deoxys': {
@@ -11491,35 +11276,35 @@ POKEMON_RULES = {
             ('near_space', 95743340),
         ],
         special: [
-            make_rule('battle_frontier', 100) & make_rule('mystery_of_deoxys2'),
+            [('battle_frontier', 100), ('mystery_of_deoxys2',)],
         ],
     },
     'Deoxys (Attack)': {
         native_region: 'Hoenn',
         special: [
-            Has('Deoxys (Attack)') & make_rule('near_space', True, 95743340),
-            Has('Deoxys') & make_rule('battle_frontier', 151),
+            [Has('Deoxys (Attack)'), ('near_space', True, 95743340)],
+            [Has('Deoxys'), ('battle_frontier', 151)],
         ],
     },
     'Deoxys (Defense)': {
         native_region: 'Hoenn',
         special: [
-            Has('Deoxys (Defense)') & make_rule('near_space', True, 95743340),
-            Has('Deoxys') & make_rule('battle_frontier', 251),
+            [Has('Deoxys (Defense)'), ('near_space', True, 95743340)],
+            [Has('Deoxys'), ('battle_frontier', 251)],
         ],
     },
     'Deoxys (Speed)': {
         native_region: 'Hoenn',
         special: [
-            Has('Deoxys (Speed)') & make_rule('near_space', True, 95743340),
-            Has('Deoxys') & make_rule('battle_frontier', 386),
+            [Has('Deoxys (Speed)'), ('near_space', True, 95743340)],
+            [Has('Deoxys'), ('battle_frontier', 386)],
         ],
     },
     'Deoxys (Green Core)': {
         native_region: 'Hoenn',
         special: [
-            Has('Deoxys (Green Core)') & make_rule('near_space', True, 95743340),
-            Has('Deoxys (Green Core)') & make_rule('battle_frontier') & make_rule('destiny_deoxys8'),
+            [Has('Deoxys (Green Core)'), ('near_space', True, 95743340)],
+            [Has('Deoxys (Green Core)'), ('battle_frontier',), ('destiny_deoxys8',)],
         ],
     },
     'Deoxys (Clone)': {
@@ -11800,7 +11585,7 @@ POKEMON_RULES = {
             'eterna_forest',
         ],
         special: [
-            Has('Kricketot') & make_rule('region_safari', 'Johto'),
+            [Has('Kricketot'), ('region_safari', 'Johto')],
         ],
     },
     'Kricketune': {
@@ -11822,7 +11607,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Kricketune') & make_rule('region_safari', 'Johto'),
+            [Has('Kricketune'), ('region_safari', 'Johto')],
         ],
     },
     'Shinx': {
@@ -11843,10 +11628,10 @@ POKEMON_RULES = {
         ],
         egg: 'Electric Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Luxio': {
@@ -11873,10 +11658,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Luxray': {
@@ -11903,10 +11688,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Budew': {
@@ -11929,11 +11714,11 @@ POKEMON_RULES = {
         egg: 'Grass Egg',
         breeding: ['Roselia', 'Roserade'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Roserade': {
@@ -11953,7 +11738,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Cranidos': {
@@ -12243,8 +12028,8 @@ POKEMON_RULES = {
             ('pal_park', 'questPoint'),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            Has('Combee') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [Has('Combee'), ('region_safari', 'Johto')],
         ],
     },
     'Vespiquen': {
@@ -12266,9 +12051,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            Has('Vespiquen') & make_rule('lostlorn_forest', False),
-            Has('Vespiquen') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [Has('Vespiquen'), ('lostlorn_forest', False)],
+            [Has('Vespiquen'), ('region_safari', 'Johto')],
         ],
     },
     'Pachirisu': {
@@ -12399,7 +12184,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Cherrim (Overcast)') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('unova_route_12'),
+            [Has('Cherrim (Overcast)'), ('has_script', 'Simple Weather Changer Script'), ('unova_route_12',)],
         ],
     },
     'Cherrim (Sunshine)': {
@@ -12412,7 +12197,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Cherrim (Sunshine)') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('unova_route_12'),
+            [Has('Cherrim (Sunshine)'), ('has_script', 'Simple Weather Changer Script'), ('unova_route_12',)],
         ],
     },
     'Shellos (West)': {
@@ -12444,10 +12229,10 @@ POKEMON_RULES = {
             'galar_mine_no_2',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Gastrodon (West)': {
@@ -12499,7 +12284,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('exeggutor_island_hill', False) & make_rule('emissary_of_light2'),
+            [('exeggutor_island_hill', False), ('emissary_of_light2',)],
         ],
     },
     'Ambipom': {
@@ -12557,17 +12342,17 @@ POKEMON_RULES = {
         farm_wandering: ['Kasib Berry'],
         dream_orbs: ['Green'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
-            make_rule('valley_windworks', True, 3803000),
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
+            [('valley_windworks', True, 3803000)],
         ],
     },
     'Drifblim': {
@@ -12605,13 +12390,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Buneary': {
@@ -12648,9 +12433,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
         ],
     },
     'Mega Lopunny': {
@@ -12682,8 +12467,8 @@ POKEMON_RULES = {
     'Mismagius (Illusion)': {
         native_region: 'Sinnoh',
         special: [
-            Has('Mismagius') & make_rule('battle_frontier', 2000),
-            Has('Mismagius (Illusion)') & make_rule('region_safari', 'Kalos'),
+            [Has('Mismagius'), ('battle_frontier', 2000)],
+            [Has('Mismagius (Illusion)'), ('region_safari', 'Kalos')],
         ],
     },
     'Honchkrow': {
@@ -12773,9 +12558,9 @@ POKEMON_RULES = {
         egg: 'Mystery Egg',
         farm_wandering: ['Colbur Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Skuntank': {
@@ -12797,9 +12582,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Bronzor': {
@@ -12836,11 +12621,11 @@ POKEMON_RULES = {
         farm_wandering: ['Babiri Berry'],
         dream_orbs: ['Green'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
         ],
     },
     'Bronzong': {
@@ -12874,13 +12659,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Bonsly': {
@@ -12902,9 +12687,9 @@ POKEMON_RULES = {
         farm_wandering: ['Charti Berry'],
         breeding: ['Sudowoodo'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('roamer', 'Hoenn - Orre') & make_rule('completed_gale_of_darkness'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('roamer', 'Hoenn - Orre'), ('completed_gale_of_darkness',)],
         ],
     },
     'Mime Jr.': {
@@ -12930,7 +12715,7 @@ POKEMON_RULES = {
         ],
         breeding: ['Mr. Mime', 'Galarian Mr. Mime', 'Mr. Rime'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
         ],
     },
     'Happiny': {
@@ -12965,7 +12750,7 @@ POKEMON_RULES = {
         native_region: 'Sinnoh',
         breeding: ['Charity Chansey', 'Blessing Blissey'],
         special: [
-            Has('Handout Happiny') & make_rule('region_safari', 'Kalos'),
+            [Has('Handout Happiny'), ('region_safari', 'Kalos')],
         ],
     },
     'Chatot': {
@@ -12993,7 +12778,7 @@ POKEMON_RULES = {
             ('solaceon_town', ['Odd Keystone']),
         ],
         special: [
-            Has('Spiritomb') & make_rule('ballimere_lake'),
+            [Has('Spiritomb'), ('ballimere_lake',)],
         ],
     },
     'Gible': {
@@ -13013,7 +12798,7 @@ POKEMON_RULES = {
         egg: 'Dragon Egg',
         farm_wandering: ['Haban Berry'],
         special: [
-            Has('Gible') & make_rule('wayward_cave', False),
+            [Has('Gible'), ('wayward_cave', False)],
         ],
     },
     'Gabite': {
@@ -13039,7 +12824,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            Has('Gabite') & make_rule('victory_road_sinnoh', False),
+            [Has('Gabite'), ('victory_road_sinnoh', False)],
         ],
     },
     'Garchomp': {
@@ -13065,7 +12850,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
         ],
     },
     'Mega Garchomp': {
@@ -13092,7 +12877,7 @@ POKEMON_RULES = {
         farm_wandering: ['Chilan Berry'],
         breeding: ['Snorlax', 'Gigantamax Snorlax'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
         ],
     },
     'Elf Munchlax': {
@@ -13123,7 +12908,7 @@ POKEMON_RULES = {
         dream_orbs: ['Pink'],
         breeding: ['Lucario', 'Mega Lucario'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Lucario': {
@@ -13149,7 +12934,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
         ],
     },
     'Mega Lucario': {
@@ -13195,8 +12980,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Skorupi': {
@@ -13218,8 +13003,8 @@ POKEMON_RULES = {
         safari: ['Sinnoh'],
         farm_wandering: ['Kebia Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Drapion': {
@@ -13239,12 +13024,12 @@ POKEMON_RULES = {
         ],
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Croagunk': {
@@ -13269,11 +13054,11 @@ POKEMON_RULES = {
         egg: 'Fighting Egg',
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Toxicroak': {
@@ -13296,8 +13081,8 @@ POKEMON_RULES = {
         ],
         safari: ['Sinnoh'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Carnivine': {
@@ -13402,10 +13187,10 @@ POKEMON_RULES = {
         },
         breeding: ['Mantine'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Snover': {
@@ -13430,16 +13215,16 @@ POKEMON_RULES = {
         egg: 'Grass Egg',
         farm_wandering: ['Yache Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Snover (Berry)': {
@@ -13469,14 +13254,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('a_beautiful_world17') & make_rule('frost_cavern', True, 85376500),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('a_beautiful_world17',), ('frost_cavern', True, 85376500)],
         ],
     },
     'Mega Abomasnow': {
@@ -13506,10 +13291,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Magnezone': {
@@ -13530,10 +13315,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('p2_laboratory', True, 58000000),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('p2_laboratory', True, 58000000)],
         ],
     },
     'Lickilicky': {
@@ -13553,7 +13338,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
         ],
     },
     'Rhyperior': {
@@ -13568,7 +13353,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Tangrowth': {
@@ -13585,8 +13370,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('ghetsis2') & make_rule('giant_chasm', True, 30000000),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('ghetsis2',), ('giant_chasm', True, 30000000)],
         ],
     },
     'Electivire': {
@@ -13606,10 +13391,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Magmortar': {
@@ -13621,11 +13406,11 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Togekiss': {
@@ -13669,8 +13454,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Yanmega') & make_rule('pinwheel_forest', False),
-            Has('Yanmega') & make_rule('region_safari', 'Johto'),
+            [Has('Yanmega'), ('pinwheel_forest', False)],
+            [Has('Yanmega'), ('region_safari', 'Johto')],
         ],
     },
     'Leafeon': {
@@ -13688,8 +13473,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Glaceon': {
@@ -13707,8 +13492,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Gliscor': {
@@ -13739,8 +13524,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('ghetsis2') & make_rule('giant_chasm', True, 32000000),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('ghetsis2',), ('giant_chasm', True, 32000000)],
         ],
     },
     'Porygon-Z': {
@@ -13764,8 +13549,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Mega Gallade': {
@@ -13833,10 +13618,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Rotom': {
@@ -13857,8 +13642,8 @@ POKEMON_RULES = {
         ],
         dream_orbs: ['Orange'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
         ],
     },
     'Rotom (Heat)': {
@@ -13867,8 +13652,8 @@ POKEMON_RULES = {
             'lost_hotel',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            Has('Rotom') & make_rule('team_galactic_eterna_building', True, 4300000),
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [Has('Rotom'), ('team_galactic_eterna_building', True, 4300000)],
         ],
     },
     'Rotom (Wash)': {
@@ -13877,8 +13662,8 @@ POKEMON_RULES = {
             'lost_hotel',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            Has('Rotom') & make_rule('team_galactic_eterna_building', True, 4300000),
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [Has('Rotom'), ('team_galactic_eterna_building', True, 4300000)],
         ],
     },
     'Rotom (Frost)': {
@@ -13887,8 +13672,8 @@ POKEMON_RULES = {
             'lost_hotel',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            Has('Rotom') & make_rule('team_galactic_eterna_building', True, 4300000),
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [Has('Rotom'), ('team_galactic_eterna_building', True, 4300000)],
         ],
     },
     'Rotom (Fan)': {
@@ -13897,8 +13682,8 @@ POKEMON_RULES = {
             'lost_hotel',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            Has('Rotom') & make_rule('team_galactic_eterna_building', True, 4300000),
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [Has('Rotom'), ('team_galactic_eterna_building', True, 4300000)],
         ],
     },
     'Rotom (Mow)': {
@@ -13907,16 +13692,16 @@ POKEMON_RULES = {
             'lost_hotel',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            Has('Rotom') & make_rule('team_galactic_eterna_building', True, 4300000),
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [Has('Rotom'), ('team_galactic_eterna_building', True, 4300000)],
         ],
     },
     'Rotom (Discord)': {
         native_region: 'Sinnoh',
         special: [
-            Has('Rotom (Discord)') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            Has('Rotom') & Has('Rotom (Discord)') & make_rule('team_galactic_eterna_building', True, 4300000),
-            make_rule('lost_hotel', False) & Has('Rotom (Discord)'),
+            [Has('Rotom (Discord)'), ('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [Has('Rotom'), Has('Rotom (Discord)'), ('team_galactic_eterna_building', True, 4300000)],
+            [Has('Rotom (Discord)'), ('lost_hotel', False)],
         ],
     },
     'Uxie': {
@@ -13925,10 +13710,10 @@ POKEMON_RULES = {
             ('cave_of_being', 35000000),
         ],
         special: [
-            make_rule('completed_a_new_world') & make_rule('lake_acuity', True, 10070000),
+            [('completed_a_new_world',), ('lake_acuity', True, 10070000)],
             {
                 dungeon: 'ancient_lake_acuity',
-                rule: make_rule('ancient_lake_acuity', True, 10000000),
+                rule: [('ancient_lake_acuity', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -13947,7 +13732,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'ancient_lake_verity',
-                rule: make_rule('ancient_lake_verity', True, 10000000),
+                rule: [('ancient_lake_verity', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -13956,7 +13741,7 @@ POKEMON_RULES = {
                     },
                 ],
             },
-            make_rule('roamer', 'Sinnoh') & make_rule('distortion_world', True),
+            [('roamer', 'Sinnoh'), ('distortion_world', True)],
         ],
     },
     'Azelf': {
@@ -13965,10 +13750,10 @@ POKEMON_RULES = {
             ('cave_of_being', 35000000),
         ],
         special: [
-            make_rule('completed_a_new_world') & make_rule('lake_valor', True, 10060000),
+            [('completed_a_new_world',), ('lake_valor', True, 10060000)],
             {
                 dungeon: 'ancient_lake_valor',
-                rule: make_rule('ancient_lake_valor', True, 10000000),
+                rule: [('ancient_lake_valor', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -13982,7 +13767,7 @@ POKEMON_RULES = {
     'Dialga': {
         native_region: 'Sinnoh',
         special: [
-            Has('Sinnoh Elite Champion Badge') & make_rule('spear_pillar', True, 11880000),
+            [Has('Sinnoh Elite Champion Badge'), ('spear_pillar', True, 11880000)],
         ],
     },
     'Dialga (Origin)': {
@@ -13990,7 +13775,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'temple_of_sinnoh',
-                rule: make_rule('temple_of_sinnoh', True, 11880000),
+                rule: [('temple_of_sinnoh', True, 11880000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -14004,7 +13789,7 @@ POKEMON_RULES = {
     'Palkia': {
         native_region: 'Sinnoh',
         special: [
-            Has('Sinnoh Elite Champion Badge') & make_rule('spear_pillar', True, 11880000),
+            [Has('Sinnoh Elite Champion Badge'), ('spear_pillar', True, 11880000)],
         ],
     },
     'Palkia (Origin)': {
@@ -14012,7 +13797,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'temple_of_sinnoh',
-                rule: make_rule('temple_of_sinnoh', True, 11880000),
+                rule: [('temple_of_sinnoh', True, 11880000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -14029,10 +13814,10 @@ POKEMON_RULES = {
             ('stark_mountain', 11000000),
         ],
         special: [
-            Has('Unova Elite Champion Badge') & make_rule('reversal_mountain', True, 30000000),
+            [Has('Unova Elite Champion Badge'), ('reversal_mountain', True, 30000000)],
             {
                 dungeon: 'firespit_island',
-                rule: make_rule('firespit_island', True, 10000000),
+                rule: [('firespit_island', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -14055,7 +13840,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'ancient_snowpoint_temple',
-                rule: make_rule('ancient_snowpoint_temple', True, 10000000),
+                rule: [('ancient_snowpoint_temple', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -14069,7 +13854,7 @@ POKEMON_RULES = {
     'Giratina (Altered)': {
         native_region: 'Sinnoh',
         special: [
-            make_rule('zeros_ambition13') & make_rule('distortion_world', True, 11880000),
+            [('zeros_ambition13',), ('distortion_world', True, 11880000)],
         ],
     },
     'Giratina (Origin)': {
@@ -14090,7 +13875,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'fullmoon_island',
-                rule: make_rule('fullmoon_island', True, 11000000),
+                rule: [('fullmoon_island', True, 11000000)],
                 requirements: [
                     {
                         type: 'CustomRequirement',
@@ -14102,7 +13887,7 @@ POKEMON_RULES = {
                     },
                 ],
             },
-            make_rule('roamer', 'Sinnoh') & make_rule('fullmoon_island', True),
+            [('roamer', 'Sinnoh'), ('fullmoon_island', True)],
         ],
     },
     'Phione': {
@@ -14122,7 +13907,7 @@ POKEMON_RULES = {
             'manaphy_egg_protectors',
         ],
         special: [
-            make_rule('roamer', 'Sinnoh') & make_rule('completed_recover_the_precious_egg'),
+            [('roamer', 'Sinnoh'), ('completed_recover_the_precious_egg',)],
         ],
     },
     'Darkrai': {
@@ -14130,7 +13915,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'newmoon_island',
-                rule: make_rule('newmoon_island', True, 11000000),
+                rule: [('newmoon_island', True, 11000000)],
                 requirements: [
                     {
                         type: 'CustomRequirement',
@@ -14144,7 +13929,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'clamberclaw_cliffs',
-                rule: make_rule('clamberclaw_cliffs', True, 10000000),
+                rule: [('clamberclaw_cliffs', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -14153,7 +13938,7 @@ POKEMON_RULES = {
                     },
                 ],
             },
-            make_rule('roamer', 'Sinnoh') & make_rule('newmoon_island', True),
+            [('roamer', 'Sinnoh'), ('newmoon_island', True)],
         ],
     },
     'Shaymin (Land)': {
@@ -14164,7 +13949,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'floaro_gardens',
-                rule: make_rule('floaro_gardens', True, 10000000),
+                rule: [('floaro_gardens', True, 10000000)],
                 requirements: [
                     {
                         type: 'DevelopmentRequirement',
@@ -14185,7 +13970,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Shaymin (Sky)') & make_rule('flower_paradise', True, 11000000),
+            [Has('Shaymin (Sky)'), ('flower_paradise', True, 11000000)],
         ],
     },
     'Arceus (Normal)': {
@@ -14215,7 +14000,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Servine') & make_rule('region_safari', 'Kalos'),
+            [Has('Servine'), ('region_safari', 'Kalos')],
         ],
     },
     'Serperior': {
@@ -14227,7 +14012,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('emissary_of_light2') & make_rule('exeggutor_island_hill', True, 78865330),
+            [('emissary_of_light2',), ('exeggutor_island_hill', True, 78865330)],
         ],
     },
     'Tepig': {
@@ -14245,7 +14030,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Pignite') & make_rule('region_safari', 'Kalos'),
+            [Has('Pignite'), ('region_safari', 'Kalos')],
         ],
     },
     'Emboar': {
@@ -14277,7 +14062,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Dewott') & make_rule('region_safari', 'Kalos'),
+            [Has('Dewott'), ('region_safari', 'Kalos')],
         ],
     },
     'Samurott': {
@@ -14373,7 +14158,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Stoutland': {
@@ -14385,8 +14170,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('p2_laboratory', True, 58000000),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('p2_laboratory', True, 58000000)],
         ],
     },
     'Purrloin': {
@@ -14402,10 +14187,10 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Liepard': {
@@ -14432,10 +14217,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Pansage': {
@@ -14495,14 +14280,14 @@ POKEMON_RULES = {
         ],
         dream_orbs: ['Pink'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Musharna': {
@@ -14514,8 +14299,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
         ],
     },
     'Pidove': {
@@ -14532,8 +14317,8 @@ POKEMON_RULES = {
             'liberty_garden',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Tranquill': {
@@ -14560,7 +14345,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
         ],
     },
     'Unfezant': {
@@ -14583,16 +14368,16 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Blitzle': {
         native_region: 'Unova',
         egg: 'Electric Egg',
         special: [
-            Has('Blitzle') & make_rule('unova_route_3'),
+            [Has('Blitzle'), ('unova_route_3',)],
         ],
     },
     'Zebstrika': {
@@ -14604,8 +14389,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Zebstrika') & make_rule('unova_route_7'),
-            Has('Zebstrika') & make_rule('unova_route_3'),
+            [Has('Zebstrika'), ('unova_route_7',)],
+            [Has('Zebstrika'), ('unova_route_3',)],
         ],
     },
     'Roggenrola': {
@@ -14649,8 +14434,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Gigalith': {
@@ -14690,7 +14475,7 @@ POKEMON_RULES = {
         ],
         safari: ['Kalos'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Swoobat': {
@@ -14706,8 +14491,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Drilbur': {
@@ -14722,10 +14507,10 @@ POKEMON_RULES = {
         ],
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Excadrill': {
@@ -14748,8 +14533,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Audino': {
@@ -14775,12 +14560,12 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Chilan Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
-            make_rule('ghetsis2') & make_rule('giant_chasm', True, 32000000),
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
+            [('ghetsis2',), ('giant_chasm', True, 32000000)],
         ],
     },
     'Mega Audino': {
@@ -14822,9 +14607,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Conkeldurr': {
@@ -14841,9 +14626,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Tympole': {
@@ -14858,11 +14643,11 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Palpitoad': {
@@ -14884,13 +14669,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Seismitoad': {
@@ -14911,13 +14696,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Throh': {
@@ -14931,14 +14716,14 @@ POKEMON_RULES = {
         },
         egg: 'Fighting Egg',
         special: [
-            Has('Throh') & make_rule('unova_route_23'),
-            Has('Throh') & make_rule('unova_route_15'),
-            Has('Throh') & make_rule('unova_route_18'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            Has('Throh') & make_rule('victory_road_unova', False),
-            Has('Throh') & make_rule('pinwheel_forest', False),
+            [Has('Throh'), ('unova_route_23',)],
+            [Has('Throh'), ('unova_route_15',)],
+            [Has('Throh'), ('unova_route_18',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [Has('Throh'), ('victory_road_unova', False)],
+            [Has('Throh'), ('pinwheel_forest', False)],
         ],
     },
     'Sawk': {
@@ -14952,14 +14737,14 @@ POKEMON_RULES = {
         },
         egg: 'Fighting Egg',
         special: [
-            Has('Sawk') & make_rule('unova_route_23'),
-            Has('Sawk') & make_rule('unova_route_15'),
-            Has('Sawk') & make_rule('unova_route_18'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            Has('Sawk') & make_rule('victory_road_unova', False),
-            Has('Sawk') & make_rule('pinwheel_forest', False),
+            [Has('Sawk'), ('unova_route_23',)],
+            [Has('Sawk'), ('unova_route_15',)],
+            [Has('Sawk'), ('unova_route_18',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [Has('Sawk'), ('victory_road_unova', False)],
+            [Has('Sawk'), ('pinwheel_forest', False)],
         ],
     },
     'Sewaddle': {
@@ -14975,7 +14760,7 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            Has('Sewaddle') & make_rule('region_safari', 'Johto'),
+            [Has('Sewaddle'), ('region_safari', 'Johto')],
         ],
     },
     'Swadloon': {
@@ -14995,7 +14780,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Swadloon') & make_rule('region_safari', 'Johto'),
+            [Has('Swadloon'), ('region_safari', 'Johto')],
         ],
     },
     'Leavanny': {
@@ -15010,7 +14795,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Leavanny') & make_rule('region_safari', 'Johto'),
+            [Has('Leavanny'), ('region_safari', 'Johto')],
         ],
     },
     'Venipede': {
@@ -15026,7 +14811,7 @@ POKEMON_RULES = {
             'lostlorn_forest',
         ],
         special: [
-            Has('Venipede') & make_rule('region_safari', 'Johto'),
+            [Has('Venipede'), ('region_safari', 'Johto')],
         ],
     },
     'Whirlipede': {
@@ -15041,7 +14826,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Whirlipede') & make_rule('region_safari', 'Johto'),
+            [Has('Whirlipede'), ('region_safari', 'Johto')],
         ],
     },
     'Scolipede': {
@@ -15056,8 +14841,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            Has('Scolipede') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [Has('Scolipede'), ('region_safari', 'Johto')],
         ],
     },
     'Cottonee': {
@@ -15079,8 +14864,8 @@ POKEMON_RULES = {
             'poni_meadow',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Whimsicott': {
@@ -15092,7 +14877,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Petilil': {
@@ -15127,9 +14912,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Hisuian Lilligant': {
@@ -15263,7 +15048,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Krookodile': {
@@ -15278,7 +15063,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Darumaka': {
@@ -15304,7 +15089,7 @@ POKEMON_RULES = {
             'iceberg_ruins',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Darmanitan': {
@@ -15334,7 +15119,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Galarian Darmanitan (Zen)': {
@@ -15357,9 +15142,9 @@ POKEMON_RULES = {
         egg: 'Grass Egg',
         safari: ['Kalos'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Dwebble': {
@@ -15375,16 +15160,16 @@ POKEMON_RULES = {
             'courageous_cavern',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            Has('Dwebble') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [Has('Dwebble'), ('region_safari', 'Johto')],
         ],
     },
     'Crustle': {
@@ -15409,12 +15194,12 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Scraggy': {
@@ -15434,12 +15219,12 @@ POKEMON_RULES = {
         egg: 'Fighting Egg',
         farm_wandering: ['Chople Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Scrafty': {
@@ -15460,8 +15245,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Sigilyph': {
@@ -15479,7 +15264,7 @@ POKEMON_RULES = {
         ],
         dream_orbs: ['Green'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Yamask': {
@@ -15514,7 +15299,7 @@ POKEMON_RULES = {
             ('nacrene_city', ['Cover Fossil']),
         ],
         special: [
-            Has('Tirtouga') & make_rule('frigid_sea'),
+            [Has('Tirtouga'), ('frigid_sea',)],
         ],
     },
     'Carracosta': {
@@ -15529,7 +15314,7 @@ POKEMON_RULES = {
             ('nacrene_city', ['Cover Fossil']),
         ],
         special: [
-            Has('Carracosta') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
+            [Has('Carracosta'), ('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
         ],
     },
     'Archen': {
@@ -15538,7 +15323,7 @@ POKEMON_RULES = {
             ('nacrene_city', ['Plume Fossil']),
         ],
         special: [
-            Has('Archen') & make_rule('giants_foot'),
+            [Has('Archen'), ('giants_foot',)],
         ],
     },
     'Archeops': {
@@ -15553,7 +15338,7 @@ POKEMON_RULES = {
             ('nacrene_city', ['Plume Fossil']),
         ],
         special: [
-            Has('Archeops') & make_rule('path_to_the_peak'),
+            [Has('Archeops'), ('path_to_the_peak',)],
         ],
     },
     'Trubbish': {
@@ -15592,14 +15377,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Gigantamax Garbodor': {
         native_region: 'Unova',
         special: [
-            (Has('Gigantamax Garbodor') | make_rule('lair_of_giants12')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Garbodor') | ('lair_of_giants12',))],
         ],
     },
     'Zorua': {
@@ -15612,9 +15397,9 @@ POKEMON_RULES = {
             ('driftveil_city', 'questPoint'),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Hisuian Zorua': {
@@ -15645,9 +15430,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('lostlorn_forest', False) & make_rule('lostlorn_forest', True),
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('lostlorn_forest', False), ('lostlorn_forest', True)],
         ],
     },
     'Hisuian Zoroark': {
@@ -15676,8 +15461,8 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
         ],
     },
     'Cinccino': {
@@ -15689,7 +15474,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Gothita': {
@@ -15702,9 +15487,9 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Gothorita': {
@@ -15725,8 +15510,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Gothitelle': {
@@ -15738,9 +15523,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Solosis': {
@@ -15755,9 +15540,9 @@ POKEMON_RULES = {
             'reflection_cave',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Duosion': {
@@ -15775,8 +15560,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Reuniclus': {
@@ -15791,9 +15576,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
     },
     'Ducklett': {
@@ -15831,25 +15616,25 @@ POKEMON_RULES = {
         ],
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Vanillish': {
@@ -15872,17 +15657,17 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Vanilluxe': {
@@ -15905,16 +15690,16 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Deerling (Spring)': {
@@ -16037,12 +15822,12 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Escavalier': {
@@ -16054,8 +15839,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Foongus': {
@@ -16098,7 +15883,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Frillish': {
@@ -16122,10 +15907,10 @@ POKEMON_RULES = {
             'p2_laboratory',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Jellicent': {
@@ -16147,18 +15932,18 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Alomomola': {
@@ -16187,14 +15972,14 @@ POKEMON_RULES = {
         ],
         egg: 'Electric Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Galvantula': {
@@ -16215,14 +16000,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Ferroseed': {
@@ -16238,8 +16023,8 @@ POKEMON_RULES = {
             'lakeside_cave',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Ferrothorn': {
@@ -16272,11 +16057,11 @@ POKEMON_RULES = {
             'chargestone_cave',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
         ],
     },
     'Klang': {
@@ -16297,7 +16082,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Klinklang': {
@@ -16309,9 +16094,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('p2_laboratory', True, 58000000),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('p2_laboratory', True, 58000000)],
         ],
     },
     'Tynamo': {
@@ -16361,8 +16146,8 @@ POKEMON_RULES = {
             'celestial_tower',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
         ],
     },
     'Beheeyem': {
@@ -16377,8 +16162,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Litwick': {
@@ -16391,8 +16176,8 @@ POKEMON_RULES = {
             ('hauoli_cemetery', 28968625),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
         ],
     },
     'Lampent': {
@@ -16404,9 +16189,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Chandelure': {
@@ -16418,8 +16203,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Axew': {
@@ -16435,8 +16220,8 @@ POKEMON_RULES = {
             ('connecting_cave', 59867590),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Fraxure': {
@@ -16460,8 +16245,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Cubchoo': {
@@ -16477,10 +16262,10 @@ POKEMON_RULES = {
             'frost_cavern',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Beartic': {
@@ -16504,10 +16289,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Cryogonal': {
@@ -16522,15 +16307,15 @@ POKEMON_RULES = {
             ('twist_mountain', 48000000),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Shelmet': {
@@ -16550,13 +16335,13 @@ POKEMON_RULES = {
             'moor_of_icirrus',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Accelgor': {
@@ -16568,8 +16353,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Stunfisk': {
@@ -16630,7 +16415,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Druddigon': {
@@ -16648,9 +16433,9 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Haban Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
         ],
     },
     'Golett': {
@@ -16667,12 +16452,12 @@ POKEMON_RULES = {
             'dragonspiral_tower',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Golurk': {
@@ -16698,8 +16483,8 @@ POKEMON_RULES = {
         ],
         safari: ['Kalos'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Pawniard': {
@@ -16717,14 +16502,14 @@ POKEMON_RULES = {
             'area_zero',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Bisharp': {
@@ -16747,9 +16532,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Bouffalant': {
@@ -16776,7 +16561,7 @@ POKEMON_RULES = {
             'ancient_lake_acuity',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
         ],
     },
     'Braviary': {
@@ -16796,8 +16581,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Hisuian Braviary': {
@@ -16834,8 +16619,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Heatmor': {
@@ -16850,11 +16635,11 @@ POKEMON_RULES = {
             ('twist_mountain', 48000000),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
         ],
     },
     'Durant': {
@@ -16873,12 +16658,12 @@ POKEMON_RULES = {
             ('twist_mountain', 48000000),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            Has('Durant') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [Has('Durant'), ('region_safari', 'Johto')],
         ],
     },
     'Deino': {
@@ -16891,8 +16676,8 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            Has('Deino') & make_rule('victory_road_unova', False),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [Has('Deino'), ('victory_road_unova', False)],
         ],
     },
     'Zweilous': {
@@ -16909,8 +16694,8 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            Has('Zweilous') & make_rule('victory_road_unova', False),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [Has('Zweilous'), ('victory_road_unova', False)],
         ],
     },
     'Hydreigon': {
@@ -16930,8 +16715,8 @@ POKEMON_RULES = {
         native_region: 'Unova',
         breeding: ['Volcarona'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Volcarona': {
@@ -16946,35 +16731,35 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('relic_passage', True) & make_rule('relic_castle', True, 21000000),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('relic_passage', True), ('relic_castle', True, 21000000)],
         ],
     },
     'Cobalion': {
         native_region: 'Unova',
         special: [
-            make_rule('swords_of_justice21') & make_rule('mistralton_cave', True, 25000000),
+            [('swords_of_justice21',), ('mistralton_cave', True, 25000000)],
         ],
     },
     'Terrakion': {
         native_region: 'Unova',
         special: [
-            make_rule('swords_of_justice21') & make_rule('victory_road_unova', True, 45000000),
+            [('swords_of_justice21',), ('victory_road_unova', True, 45000000)],
         ],
     },
     'Virizion': {
         native_region: 'Unova',
         special: [
-            make_rule('swords_of_justice21') & make_rule('pinwheel_forest', True, 48000000),
+            [('swords_of_justice21',), ('pinwheel_forest', True, 48000000)],
         ],
     },
     'Tornadus': {
         native_region: 'Unova',
         special: [
-            Has('Legend Badge') & make_rule('roamer', 'Unova'),
-            make_rule('roamer', 'Hisui') & make_rule('incarnate_forces_of_hisui1'),
+            [Has('Legend Badge'), ('roamer', 'Unova')],
+            [('roamer', 'Hisui'), ('incarnate_forces_of_hisui1',)],
         ],
     },
     'Tornadus (Therian)': {
@@ -16984,8 +16769,8 @@ POKEMON_RULES = {
     'Thundurus': {
         native_region: 'Unova',
         special: [
-            Has('Legend Badge') & make_rule('roamer', 'Unova'),
-            make_rule('roamer', 'Hisui') & make_rule('incarnate_forces_of_hisui1'),
+            [Has('Legend Badge'), ('roamer', 'Unova')],
+            [('roamer', 'Hisui'), ('incarnate_forces_of_hisui1',)],
         ],
     },
     'Thundurus (Therian)': {
@@ -17010,7 +16795,7 @@ POKEMON_RULES = {
             ('abundant_shrine', 42000000),
         ],
         special: [
-            make_rule('roamer', 'Hisui') & make_rule('incarnate_forces_of_hisui1'),
+            [('roamer', 'Hisui'), ('incarnate_forces_of_hisui1',)],
         ],
     },
     'Landorus (Therian)': {
@@ -17020,7 +16805,7 @@ POKEMON_RULES = {
     'Kyurem': {
         native_region: 'Unova',
         special: [
-            Has('Unova Elite Champion Badge') & make_rule('completed_hollow_truth_and_ideals') & make_rule('completed_swords_of_justice') & make_rule('giant_chasm', True, 35000000),
+            [Has('Unova Elite Champion Badge'), ('completed_hollow_truth_and_ideals',), ('completed_swords_of_justice',), ('giant_chasm', True, 35000000)],
         ],
     },
     'Kyurem (White)': {
@@ -17044,7 +16829,7 @@ POKEMON_RULES = {
     'Keldeo': {
         native_region: 'Unova',
         special: [
-            make_rule('completed_swords_of_justice') & make_rule('moor_of_icirrus', True, 50000000),
+            [('completed_swords_of_justice',), ('moor_of_icirrus', True, 50000000)],
         ],
     },
     'Keldeo (Resolute)': {
@@ -17056,7 +16841,7 @@ POKEMON_RULES = {
     'Meloetta (Aria)': {
         native_region: 'Unova',
         special: [
-            Has('Unova Elite Champion Badge') & make_rule('roamer', 'Unova'),
+            [Has('Unova Elite Champion Badge'), ('roamer', 'Unova')],
         ],
     },
     'Meloetta (Pirouette)': {
@@ -17068,7 +16853,7 @@ POKEMON_RULES = {
     'Genesect': {
         native_region: 'Unova',
         special: [
-            make_rule('the_legend_awakened7') & make_rule('p2_laboratory', True, 62000000),
+            [('the_legend_awakened7',), ('p2_laboratory', True, 62000000)],
         ],
     },
     'Genesect (Burn)': {
@@ -17083,7 +16868,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'p2_laboratory',
-                rule: Has('Genesect (Burn)') & make_rule('p2_laboratory', True, 62000000),
+                rule: [Has('Genesect (Burn)'), ('p2_laboratory', True, 62000000)],
                 requirements: [
                     {
                         type: 'MoonCyclePhaseRequirement',
@@ -17107,7 +16892,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'p2_laboratory',
-                rule: Has('Genesect (Chill)') & make_rule('p2_laboratory', True, 62000000),
+                rule: [Has('Genesect (Chill)'), ('p2_laboratory', True, 62000000)],
                 requirements: [
                     {
                         type: 'MoonCyclePhaseRequirement',
@@ -17131,7 +16916,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'p2_laboratory',
-                rule: Has('Genesect (Douse)') & make_rule('p2_laboratory', True, 62000000),
+                rule: [Has('Genesect (Douse)'), ('p2_laboratory', True, 62000000)],
                 requirements: [
                     {
                         type: 'MoonCyclePhaseRequirement',
@@ -17155,7 +16940,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'p2_laboratory',
-                rule: Has('Genesect (Shock)') & make_rule('p2_laboratory', True, 62000000),
+                rule: [Has('Genesect (Shock)'), ('p2_laboratory', True, 62000000)],
                 requirements: [
                     {
                         type: 'MoonCyclePhaseRequirement',
@@ -17170,7 +16955,7 @@ POKEMON_RULES = {
     'Genesect (High-Speed)': {
         native_region: 'Unova',
         special: [
-            make_rule('roamer', 'Unova') & make_rule('completed_the_legend_awakened'),
+            [('roamer', 'Unova'), ('completed_the_legend_awakened',)],
         ],
     },
     'Genesect (High-Speed Burn)': {
@@ -17185,7 +16970,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'liberty_garden',
-                rule: Has('Genesect (High-Speed Burn)') & make_rule('liberty_garden', True, 62000000),
+                rule: [Has('Genesect (High-Speed Burn)'), ('liberty_garden', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17200,7 +16985,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'relic_castle',
-                rule: Has('Genesect (High-Speed Burn)') & make_rule('relic_castle', True, 62000000),
+                rule: [Has('Genesect (High-Speed Burn)'), ('relic_castle', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17215,7 +17000,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'celestial_tower',
-                rule: Has('Genesect (High-Speed Burn)') & make_rule('celestial_tower', True, 62000000),
+                rule: [Has('Genesect (High-Speed Burn)'), ('celestial_tower', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17230,7 +17015,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'twist_mountain',
-                rule: Has('Genesect (High-Speed Burn)') & make_rule('twist_mountain', True, 62000000),
+                rule: [Has('Genesect (High-Speed Burn)'), ('twist_mountain', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17257,7 +17042,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'mistralton_cave',
-                rule: Has('Genesect (High-Speed Chill)') & make_rule('mistralton_cave', True, 62000000),
+                rule: [Has('Genesect (High-Speed Chill)'), ('mistralton_cave', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17272,7 +17057,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'giant_chasm',
-                rule: Has('Genesect (High-Speed Chill)') & make_rule('giant_chasm', True, 62000000),
+                rule: [Has('Genesect (High-Speed Chill)'), ('giant_chasm', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17287,7 +17072,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'twist_mountain',
-                rule: Has('Genesect (High-Speed Chill)') & make_rule('twist_mountain', True, 62000000),
+                rule: [Has('Genesect (High-Speed Chill)'), ('twist_mountain', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17302,7 +17087,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'dreamyard',
-                rule: Has('Genesect (High-Speed Chill)') & make_rule('dreamyard', True, 62000000),
+                rule: [Has('Genesect (High-Speed Chill)'), ('dreamyard', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17329,7 +17114,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'floccesy_ranch',
-                rule: Has('Genesect (High-Speed Douse)') & make_rule('floccesy_ranch', True, 62000000),
+                rule: [Has('Genesect (High-Speed Douse)'), ('floccesy_ranch', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17344,7 +17129,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'castelia_sewers',
-                rule: Has('Genesect (High-Speed Douse)') & make_rule('castelia_sewers', True, 62000000),
+                rule: [Has('Genesect (High-Speed Douse)'), ('castelia_sewers', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17359,7 +17144,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'seaside_cave',
-                rule: Has('Genesect (High-Speed Douse)') & make_rule('seaside_cave', True, 62000000),
+                rule: [Has('Genesect (High-Speed Douse)'), ('seaside_cave', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17374,7 +17159,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'pinwheel_forest',
-                rule: Has('Genesect (High-Speed Douse)') & make_rule('pinwheel_forest', True, 62000000),
+                rule: [Has('Genesect (High-Speed Douse)'), ('pinwheel_forest', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17401,7 +17186,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'castelia_sewers',
-                rule: Has('Genesect (High-Speed Shock)') & make_rule('castelia_sewers', True, 62000000),
+                rule: [Has('Genesect (High-Speed Shock)'), ('castelia_sewers', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17416,7 +17201,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'chargestone_cave',
-                rule: Has('Genesect (High-Speed Shock)') & make_rule('chargestone_cave', True, 62000000),
+                rule: [Has('Genesect (High-Speed Shock)'), ('chargestone_cave', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17431,7 +17216,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'reversal_mountain',
-                rule: Has('Genesect (High-Speed Shock)') & make_rule('reversal_mountain', True, 62000000),
+                rule: [Has('Genesect (High-Speed Shock)'), ('reversal_mountain', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17446,7 +17231,7 @@ POKEMON_RULES = {
             },
             {
                 dungeon: 'dragonspiral_tower',
-                rule: Has('Genesect (High-Speed Shock)') & make_rule('dragonspiral_tower', True, 62000000),
+                rule: [Has('Genesect (High-Speed Shock)'), ('dragonspiral_tower', True, 62000000)],
                 requirements: [
                     {
                         type: 'PokemonDefeatedSelectNRequirement',
@@ -17476,7 +17261,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Quilladin') & make_rule('region_safari', 'Kalos'),
+            [Has('Quilladin'), ('region_safari', 'Kalos')],
         ],
     },
     'Chesnaught': {
@@ -17488,7 +17273,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('emissary_of_light2') & make_rule('exeggutor_island_hill', True, 78865330),
+            [('emissary_of_light2',), ('exeggutor_island_hill', True, 78865330)],
         ],
     },
     'Fennekin': {
@@ -17506,7 +17291,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Braixen') & make_rule('region_safari', 'Kalos'),
+            [Has('Braixen'), ('region_safari', 'Kalos')],
         ],
     },
     'Delphox': {
@@ -17538,7 +17323,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Frogadier') & make_rule('region_safari', 'Kalos'),
+            [Has('Frogadier'), ('region_safari', 'Kalos')],
         ],
     },
     'Greninja': {
@@ -17558,7 +17343,7 @@ POKEMON_RULES = {
     'Ash-Greninja': {
         native_region: 'Kalos',
         special: [
-            make_rule('roamer', 'Kalos') & make_rule('ash_ketchum_kalos'),
+            [('roamer', 'Kalos'), ('ash_ketchum_kalos',)],
         ],
     },
     'Bunnelby': {
@@ -17574,10 +17359,10 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
         ],
     },
     'Diggersby': {
@@ -17596,12 +17381,12 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Fletchling': {
@@ -17622,9 +17407,9 @@ POKEMON_RULES = {
             'wela_volcano_park',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Fletchinder': {
@@ -17636,15 +17421,15 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('workout_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stepping_stone_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('workout_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stepping_stone_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Talonflame': {
@@ -17664,9 +17449,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Scatterbug': {
@@ -17683,7 +17468,7 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            Has('Scatterbug') & make_rule('region_safari', 'Johto'),
+            [Has('Scatterbug'), ('region_safari', 'Johto')],
         ],
     },
     'Spewpa': {
@@ -17701,7 +17486,7 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Pecha Berry', 'Persim Berry', 'Nanab Berry', 'Mago Berry', 'Qualot Berry', 'Magost Berry', 'Watmel Berry', 'Pinkan Berry', 'Roseli Berry', 'Petaya Berry'],
         special: [
-            Has('Spewpa') & make_rule('region_safari', 'Johto'),
+            [Has('Spewpa'), ('region_safari', 'Johto')],
         ],
     },
     'Vivillon (Meadow)': {
@@ -17713,128 +17498,128 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kalos'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Alola'),
+            [('has_seasonal_events',), ('roamer', 'Kalos')],
+            [('has_seasonal_events',), ('roamer', 'Alola')],
         ],
     },
     'Vivillon (Icy Snow)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Icy Snow)') | make_rule('the_great_vivillon_hunt32')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('frost_cavern', True, 96662023),
+            [('has_seasonal_events',), ('frost_cavern', True, 96662023), (Has('Vivillon (Icy Snow)') | ('the_great_vivillon_hunt32',))],
         ],
     },
     'Vivillon (Polar)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Polar)') | make_rule('the_great_vivillon_hunt22')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('sky_pillar', True, 96662023),
+            [('has_seasonal_events',), ('sky_pillar', True, 96662023), (Has('Vivillon (Polar)') | ('the_great_vivillon_hunt22',))],
         ],
     },
     'Vivillon (Tundra)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Tundra)') | make_rule('the_great_vivillon_hunt8')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('poke_ball_factory', True, 96662023),
+            [('has_seasonal_events',), ('poke_ball_factory', True, 96662023), (Has('Vivillon (Tundra)') | ('the_great_vivillon_hunt8',))],
         ],
     },
     'Vivillon (Continental)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Continental)') | make_rule('the_great_vivillon_hunt18')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('new_mauville', True, 96662023),
+            [('has_seasonal_events',), ('new_mauville', True, 96662023), (Has('Vivillon (Continental)') | ('the_great_vivillon_hunt18',))],
         ],
     },
     'Vivillon (Garden)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Garden)') | make_rule('the_great_vivillon_hunt26')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('flower_paradise', True, 96662023),
+            [('has_seasonal_events',), ('flower_paradise', True, 96662023), (Has('Vivillon (Garden)') | ('the_great_vivillon_hunt26',))],
         ],
     },
     'Vivillon (Elegant)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Elegant)') | make_rule('the_great_vivillon_hunt14')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('lost_hotel', True, 96662023),
+            [('has_seasonal_events',), ('lost_hotel', True, 96662023), (Has('Vivillon (Elegant)') | ('the_great_vivillon_hunt14',))],
         ],
     },
     'Vivillon (Modern)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Modern)') | make_rule('the_great_vivillon_hunt2')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('cerulean_cave', True, 96662023),
+            [('has_seasonal_events',), ('cerulean_cave', True, 96662023), (Has('Vivillon (Modern)') | ('the_great_vivillon_hunt2',))],
         ],
     },
     'Vivillon (Marine)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Marine)') | make_rule('the_great_vivillon_hunt0')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('lake_valor', True, 96662023),
-            (Has('Vivillon (Marine)') | make_rule('the_great_vivillon_hunt0')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('lake_verity', True, 96662023),
-            (Has('Vivillon (Marine)') | make_rule('the_great_vivillon_hunt0')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('lake_acuity', True, 96662023),
+            [('has_seasonal_events',), ('lake_valor', True, 96662023), (Has('Vivillon (Marine)') | ('the_great_vivillon_hunt0',))],
+            [('has_seasonal_events',), ('lake_verity', True, 96662023), (Has('Vivillon (Marine)') | ('the_great_vivillon_hunt0',))],
+            [('has_seasonal_events',), ('lake_acuity', True, 96662023), (Has('Vivillon (Marine)') | ('the_great_vivillon_hunt0',))],
         ],
     },
     'Vivillon (Archipelago)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Archipelago)') | make_rule('the_great_vivillon_hunt12')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('sprout_tower', True, 96662023),
+            [('has_seasonal_events',), ('sprout_tower', True, 96662023), (Has('Vivillon (Archipelago)') | ('the_great_vivillon_hunt12',))],
         ],
     },
     'Vivillon (High Plains)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (High Plains)') | make_rule('the_great_vivillon_hunt28')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('mt_moon', True, 96662023),
+            [('has_seasonal_events',), ('mt_moon', True, 96662023), (Has('Vivillon (High Plains)') | ('the_great_vivillon_hunt28',))],
         ],
     },
     'Vivillon (Sandstorm)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Sandstorm)') | make_rule('the_great_vivillon_hunt24')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('relic_castle', True, 96662023),
+            [('has_seasonal_events',), ('relic_castle', True, 96662023), (Has('Vivillon (Sandstorm)') | ('the_great_vivillon_hunt24',))],
         ],
     },
     'Vivillon (River)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (River)') | make_rule('the_great_vivillon_hunt20')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('eterna_forest', True, 96662023),
+            [('has_seasonal_events',), ('eterna_forest', True, 96662023), (Has('Vivillon (River)') | ('the_great_vivillon_hunt20',))],
         ],
     },
     'Vivillon (Monsoon)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Monsoon)') | make_rule('the_great_vivillon_hunt6')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('dark_cave', True, 96662023),
+            [('has_seasonal_events',), ('dark_cave', True, 96662023), (Has('Vivillon (Monsoon)') | ('the_great_vivillon_hunt6',))],
         ],
     },
     'Vivillon (Savanna)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Savanna)') | make_rule('the_great_vivillon_hunt30')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('dragonspiral_tower', True, 96662023),
+            [('has_seasonal_events',), ('dragonspiral_tower', True, 96662023), (Has('Vivillon (Savanna)') | ('the_great_vivillon_hunt30',))],
         ],
     },
     'Vivillon (Sun)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Sun)') | make_rule('the_great_vivillon_hunt10')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('mt_chimney_crater', True, 96662023),
+            [('has_seasonal_events',), ('mt_chimney_crater', True, 96662023), (Has('Vivillon (Sun)') | ('the_great_vivillon_hunt10',))],
         ],
     },
     'Vivillon (Ocean)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Ocean)') | make_rule('the_great_vivillon_hunt16')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('dreamyard', True, 96662023),
+            [('has_seasonal_events',), ('dreamyard', True, 96662023), (Has('Vivillon (Ocean)') | ('the_great_vivillon_hunt16',))],
         ],
     },
     'Vivillon (Jungle)': {
         native_region: 'Kalos',
         special: [
-            (Has('Vivillon (Jungle)') | make_rule('the_great_vivillon_hunt4')) & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('has_script', 'Infinite Seasonal Events Script') & make_rule('moor_of_icirrus', True, 96662023),
+            [('has_seasonal_events',), ('moor_of_icirrus', True, 96662023), (Has('Vivillon (Jungle)') | ('the_great_vivillon_hunt4',))],
         ],
     },
     'Vivillon (Poké Ball)': {
         native_region: 'Kalos',
         special: [
-            Has('Vivillon (Poké Ball)') & make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('completed_child_of_the_stars') & make_rule('thrifty_megamart', True, 96662023),
-            make_rule('battle_frontier', 666) & make_rule('the_great_vivillon_hunt34'),
+            [Has('Vivillon (Poké Ball)'), ('has_seasonal_events',), ('completed_child_of_the_stars',), ('thrifty_megamart', True, 96662023)],
+            [('battle_frontier', 666), ('the_great_vivillon_hunt34',)],
         ],
     },
     'Vivillon (Fancy)': {
         native_region: 'Kalos',
         special: [
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Kalos'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Galar - South'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Galar - Isle of Armor'),
-            make_rule('has_script', "Infinite Seasonal Events Script") & make_rule('roamer', 'Galar - Crown Tundra'),
+            [('has_seasonal_events',), ('roamer', 'Kalos')],
+            [('has_seasonal_events',), ('roamer', 'Galar - South')],
+            [('has_seasonal_events',), ('roamer', 'Galar - Isle of Armor')],
+            [('has_seasonal_events',), ('roamer', 'Galar - Crown Tundra')],
         ],
     },
     'Litleo': {
@@ -17979,8 +17764,8 @@ POKEMON_RULES = {
     'Floette (Eternal)': {
         native_region: 'Kalos',
         special: [
-            make_rule('lumiose_city') & make_rule('completed_a_beautiful_world'),
-            Has('Floette (Eternal)') & make_rule('region_safari', 'Kalos'),
+            [('lumiose_city',), ('completed_a_beautiful_world',)],
+            [Has('Floette (Eternal)'), ('region_safari', 'Kalos')],
         ],
     },
     'Florges (Red)': {
@@ -18048,7 +17833,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Gogoat') & make_rule('region_safari', 'Kalos'),
+            [Has('Gogoat'), ('region_safari', 'Kalos')],
         ],
     },
     'Pancham': {
@@ -18064,8 +17849,8 @@ POKEMON_RULES = {
         },
         egg: 'Fighting Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
         ],
     },
     'Pangoro': {
@@ -18077,10 +17862,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Furfrou': {
@@ -18154,8 +17939,8 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Meowstic': {
@@ -18185,7 +17970,7 @@ POKEMON_RULES = {
         },
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Doublade': {
@@ -18200,8 +17985,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Aegislash (Shield)': {
@@ -18213,14 +17998,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Aegislash (Blade)': {
         native_region: 'Kalos',
         special: [
-            Has('Aegislash (Blade)') & make_rule('shalour_city') & make_rule('princess_diancie4'),
-            Has('Aegislash (Blade)') & make_rule('region_safari', 'Kalos'),
+            [Has('Aegislash (Blade)'), ('shalour_city',), ('princess_diancie4',)],
+            [Has('Aegislash (Blade)'), ('region_safari', 'Kalos')],
         ],
     },
     'Spritzee': {
@@ -18236,8 +18021,8 @@ POKEMON_RULES = {
             'glimwood_tangle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Aromatisse': {
@@ -18262,8 +18047,8 @@ POKEMON_RULES = {
             'glimwood_tangle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Slurpuff': {
@@ -18293,12 +18078,12 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Inkay (Pikachu)': {
@@ -18316,11 +18101,11 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Binacle': {
@@ -18330,8 +18115,8 @@ POKEMON_RULES = {
             'galar_mine_no_2',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
         ],
     },
     'Barbaracle': {
@@ -18352,7 +18137,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Skrelp': {
@@ -18432,7 +18217,7 @@ POKEMON_RULES = {
         ],
         egg: 'Electric Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Heliolisk': {
@@ -18450,7 +18235,7 @@ POKEMON_RULES = {
             ('ambrette_town', ['Jaw Fossil']),
         ],
         special: [
-            Has('Tyrunt') & make_rule('ballimere_lake'),
+            [Has('Tyrunt'), ('ballimere_lake',)],
         ],
     },
     'Tyrantrum': {
@@ -18466,7 +18251,7 @@ POKEMON_RULES = {
             ('ambrette_town', ['Jaw Fossil']),
         ],
         special: [
-            Has('Tyrantrum') & make_rule('ballimere_lake'),
+            [Has('Tyrantrum'), ('ballimere_lake',)],
         ],
     },
     'Amaura': {
@@ -18475,9 +18260,9 @@ POKEMON_RULES = {
             ('ambrette_town', ['Sail Fossil']),
         ],
         special: [
-            Has('Amaura') & make_rule('slippery_slope'),
-            Has('Amaura') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            Has('Amaura') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [Has('Amaura'), ('slippery_slope',)],
+            [Has('Amaura'), ('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [Has('Amaura'), ('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Aurorus': {
@@ -18493,8 +18278,8 @@ POKEMON_RULES = {
             ('ambrette_town', ['Sail Fossil']),
         ],
         special: [
-            Has('Aurorus') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
-            Has('Aurorus') & make_rule('iceberg_ruins', False),
+            [Has('Aurorus'), ('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
+            [Has('Aurorus'), ('iceberg_ruins', False)],
         ],
     },
     'Sylveon': {
@@ -18506,8 +18291,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
         ],
     },
     'Hawlucha': {
@@ -18567,9 +18352,9 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Sliggoo': {
@@ -18587,7 +18372,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Hisuian Sliggoo': {
@@ -18621,7 +18406,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            Has('Goodra') & make_rule('region_safari', 'Kalos'),
+            [Has('Goodra'), ('region_safari', 'Kalos')],
         ],
     },
     'Hisuian Goodra': {
@@ -18665,11 +18450,11 @@ POKEMON_RULES = {
         ],
         egg: 'Grass Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Trevenant': {
@@ -18689,9 +18474,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Pumpkaboo (Average)': {
@@ -18704,7 +18489,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Pumpkaboo (Small)': {
@@ -18717,7 +18502,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Pumpkaboo (Large)': {
@@ -18730,7 +18515,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Pumpkaboo (Super Size)': {
@@ -18743,7 +18528,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Gourgeist (Average)': {
@@ -18822,9 +18607,9 @@ POKEMON_RULES = {
             'icepeak_cavern',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
         ],
     },
     'Avalugg': {
@@ -18841,8 +18626,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
         ],
     },
     'Hisuian Avalugg': {
@@ -18884,15 +18669,15 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Xerneas': {
         native_region: 'Kalos',
         special: [
-            make_rule('a_beautiful_world31') & make_rule('team_flare_secret_hq', True, 93659460),
+            [('a_beautiful_world31',), ('team_flare_secret_hq', True, 93659460)],
         ],
     },
     'Xerneas (Active)': {
@@ -18905,13 +18690,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Xerneas (Active)') & make_rule('region_safari', 'Kalos'),
+            [Has('Xerneas (Active)'), ('region_safari', 'Kalos')],
         ],
     },
     'Yveltal': {
         native_region: 'Kalos',
         special: [
-            make_rule('a_beautiful_world31') & make_rule('team_flare_secret_hq', True, 93659450),
+            [('a_beautiful_world31',), ('team_flare_secret_hq', True, 93659450)],
         ],
     },
     'Zygarde': {
@@ -18920,13 +18705,13 @@ POKEMON_RULES = {
             ('resolution_cave', 88406970),
         ],
         special: [
-            Has('Kalos Elite Champion Badge') & make_rule('terminus_cave', True, 92485360),
+            [Has('Kalos Elite Champion Badge'), ('terminus_cave', True, 92485360)],
         ],
     },
     'Diancie': {
         native_region: 'Kalos',
         special: [
-            make_rule('princess_diancie7') & make_rule('reflection_cave', True, 69694200),
+            [('princess_diancie7',), ('reflection_cave', True, 69694200)],
         ],
     },
     'Mega Diancie': {
@@ -18942,7 +18727,7 @@ POKEMON_RULES = {
         native_region: 'Kalos',
         farm_wandering: ['Micle Berry'],
         special: [
-            Has('Kalos Elite Champion Badge') & make_rule('roamer', 'Kalos'),
+            [Has('Kalos Elite Champion Badge'), ('roamer', 'Kalos')],
         ],
     },
     'Hoopa (Unbound)': {
@@ -18951,13 +18736,13 @@ POKEMON_RULES = {
             'hoopa6',
         ],
         special: [
-            Has('Hoopa (Unbound)') & make_rule('region_safari', 'Kalos'),
+            [Has('Hoopa (Unbound)'), ('region_safari', 'Kalos')],
         ],
     },
     'Volcanion': {
         native_region: 'Kalos',
         special: [
-            Has('Kalos Elite Champion Badge') & make_rule('kalos_power_plant', True, 83945700),
+            [Has('Kalos Elite Champion Badge'), ('kalos_power_plant', True, 83945700)],
         ],
     },
     'Rowlet': {
@@ -18975,7 +18760,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Dartrix') & make_rule('region_safari', 'Kalos'),
+            [Has('Dartrix'), ('region_safari', 'Kalos')],
         ],
     },
     'Decidueye': {
@@ -18987,7 +18772,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Decidueye') & make_rule('region_safari', 'Kalos'),
+            [Has('Decidueye'), ('region_safari', 'Kalos')],
         ],
     },
     'Hisuian Decidueye': {
@@ -19015,7 +18800,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Torracat') & make_rule('region_safari', 'Kalos'),
+            [Has('Torracat'), ('region_safari', 'Kalos')],
         ],
     },
     'Incineroar': {
@@ -19027,7 +18812,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Incineroar') & make_rule('region_safari', 'Kalos'),
+            [Has('Incineroar'), ('region_safari', 'Kalos')],
         ],
     },
     'Popplio': {
@@ -19045,7 +18830,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Brionne') & make_rule('region_safari', 'Kalos'),
+            [Has('Brionne'), ('region_safari', 'Kalos')],
         ],
     },
     'Primarina': {
@@ -19057,7 +18842,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Primarina') & make_rule('region_safari', 'Kalos'),
+            [Has('Primarina'), ('region_safari', 'Kalos')],
         ],
     },
     'Pikipek': {
@@ -19156,7 +18941,7 @@ POKEMON_RULES = {
     'Totem Gumshoos': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_welcome_to_paradise_cousin') & make_rule('verdant_cavern', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_welcome_to_paradise_cousin',), ('verdant_cavern', True, 82543791)],
         ],
     },
     'Grubbin': {
@@ -19174,11 +18959,11 @@ POKEMON_RULES = {
             'hokulani_observatory',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
-            Has('Grubbin') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
+            [Has('Grubbin'), ('region_safari', 'Johto')],
         ],
     },
     'Charjabug': {
@@ -19193,9 +18978,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            Has('Charjabug') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [Has('Charjabug'), ('region_safari', 'Johto')],
         ],
     },
     'Vikavolt': {
@@ -19216,15 +19001,15 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            Has('Vikavolt') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [Has('Vikavolt'), ('region_safari', 'Johto')],
         ],
     },
     'Totem Vikavolt': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_child_of_the_stars') & make_rule('hokulani_observatory', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_child_of_the_stars',), ('hokulani_observatory', True, 82543791)],
         ],
     },
     'Crabrawler': {
@@ -19242,7 +19027,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Crabominable') & make_rule('region_safari', 'Kalos'),
+            [Has('Crabominable'), ('region_safari', 'Kalos')],
         ],
     },
     'Oricorio (Baile)': {
@@ -19295,10 +19080,10 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            Has('Cutiefly') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [Has('Cutiefly'), ('region_safari', 'Johto')],
         ],
     },
     'Ribombee': {
@@ -19317,15 +19102,15 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Totem Ribombee': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_eater_of_light') & make_rule('minas_houseboat', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_eater_of_light',), ('minas_houseboat', True, 82543791)],
         ],
     },
     'Rockruff': {
@@ -19342,9 +19127,9 @@ POKEMON_RULES = {
         egg: 'Mystery Egg',
         farm_wandering: ['Charti Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Lycanroc (Midday)': {
@@ -19361,7 +19146,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Lycanroc (Midnight)': {
@@ -19378,7 +19163,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Lycanroc (Dusk)': {
@@ -19396,7 +19181,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Lycanroc (Dusk)') & make_rule('region_safari', 'Kalos'),
+            [Has('Lycanroc (Dusk)'), ('region_safari', 'Kalos')],
         ],
     },
     'Wishiwashi (Solo)': {
@@ -19441,7 +19226,7 @@ POKEMON_RULES = {
     'Totem Wishiwashi': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_symbiotic_relations') & make_rule('brooklet_hill', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_symbiotic_relations',), ('brooklet_hill', True, 82543791)],
         ],
     },
     'Mareanie': {
@@ -19475,9 +19260,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Mudbray': {
@@ -19495,14 +19280,14 @@ POKEMON_RULES = {
         ],
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('south_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
         ],
     },
     'Mudsdale': {
@@ -19519,11 +19304,11 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
         ],
     },
     'Dewpider': {
@@ -19537,15 +19322,15 @@ POKEMON_RULES = {
             'brooklet_hill',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            Has('Dewpider') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [Has('Dewpider'), ('region_safari', 'Johto')],
         ],
     },
     'Araquanid': {
@@ -19563,21 +19348,21 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            Has('Araquanid') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [Has('Araquanid'), ('region_safari', 'Johto')],
         ],
     },
     'Totem Araquanid': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_symbiotic_relations') & make_rule('brooklet_hill', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_symbiotic_relations',), ('brooklet_hill', True, 82543791)],
         ],
     },
     'Fomantis': {
@@ -19592,11 +19377,11 @@ POKEMON_RULES = {
         ],
         egg: 'Grass Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Lurantis': {
@@ -19612,23 +19397,23 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
         ],
     },
     'Totem Lurantis': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_symbiotic_relations') & make_rule('lush_jungle', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_symbiotic_relations',), ('lush_jungle', True, 82543791)],
         ],
     },
     'Morelull': {
         native_region: 'Alola',
         egg: 'Grass Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            Has('Morelull') & make_rule('brooklet_hill', False),
-            Has('Morelull') & make_rule('lush_jungle', False),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [Has('Morelull'), ('brooklet_hill', False)],
+            [Has('Morelull'), ('lush_jungle', False)],
         ],
     },
     'Shiinotic': {
@@ -19646,8 +19431,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Shiinotic') & make_rule('alola_route_11'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [Has('Shiinotic'), ('alola_route_11',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Salandit': {
@@ -19664,9 +19449,9 @@ POKEMON_RULES = {
         egg: 'Fire Egg',
         farm_wandering: ['Kebia Berry'],
         special: [
-            Has('Salandit') & make_rule('alola_route_8'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [Has('Salandit'), ('alola_route_8',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Salazzle': {
@@ -19681,13 +19466,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Totem Salazzle': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_symbiotic_relations') & make_rule('wela_volcano_park', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_symbiotic_relations',), ('wela_volcano_park', True, 82543791)],
         ],
     },
     'Stufful': {
@@ -19702,11 +19487,11 @@ POKEMON_RULES = {
         },
         egg: 'Fighting Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_seat'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('north_lake_miloch'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
+            [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Bewear': {
@@ -19726,8 +19511,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Bounsweet': {
@@ -19743,11 +19528,11 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('rolling_fields'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('dappled_grove'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('east_lake_axewell'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('watchtower_ruins'),
+            [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
+            [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
+            [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
+            [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
     'Steenee': {
@@ -19762,7 +19547,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
         ],
     },
     'Tsareena': {
@@ -19774,7 +19559,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
         ],
     },
     'Comfey': {
@@ -19788,13 +19573,13 @@ POKEMON_RULES = {
             'ruins_of_hope',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('insular_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('honeycalm_island'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('insular_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('honeycalm_island',)],
         ],
     },
     'Oranguru': {
@@ -19828,13 +19613,13 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         special: [
-            Has('Wimpod') & make_rule('alola_route_8'),
-            Has('Wimpod') & make_rule('poni_breaker_coast'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            Has('Wimpod') & make_rule('region_safari', 'Johto'),
+            [Has('Wimpod'), ('alola_route_8',)],
+            [Has('Wimpod'), ('poni_breaker_coast',)],
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [Has('Wimpod'), ('region_safari', 'Johto')],
         ],
     },
     'Golisopod': {
@@ -19852,11 +19637,11 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            Has('Golisopod') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [Has('Golisopod'), ('region_safari', 'Johto')],
         ],
     },
     'Sandygast': {
@@ -19877,7 +19662,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Pyukumuku': {
@@ -20018,7 +19803,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            Has('Cosmoem') & make_rule('lake_of_the_sunne_and_moone', True, 82177450),
+            [Has('Cosmoem'), ('lake_of_the_sunne_and_moone', True, 82177450)],
         ],
     },
     'Minior (Red Core)': {
@@ -20045,7 +19830,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            Has('Solgaleo') & Has('Necrozma') & make_rule('lake_of_the_sunne_and_moone', True, 82177450),
+            [Has('Solgaleo'), Has('Necrozma'), ('lake_of_the_sunne_and_moone', True, 82177450)],
         ],
     },
     'Minior (Green Core)': {
@@ -20080,7 +19865,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            Has('Lunala') & Has('Necrozma') & make_rule('lake_of_the_sunne_and_moone', True, 82177450),
+            [Has('Lunala'), Has('Necrozma'), ('lake_of_the_sunne_and_moone', True, 82177450)],
         ],
     },
     'Komala': {
@@ -20095,7 +19880,7 @@ POKEMON_RULES = {
         native_region: 'Alola',
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Togedemaru': {
@@ -20111,13 +19896,13 @@ POKEMON_RULES = {
         egg: 'Electric Egg',
         farm_wandering: ['Wacan Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Totem Togedemaru': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_child_of_the_stars') & make_rule('hokulani_observatory', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_child_of_the_stars',), ('hokulani_observatory', True, 82543791)],
         ],
     },
     'Mimikyu': {
@@ -20126,23 +19911,23 @@ POKEMON_RULES = {
             ('thrifty_megamart', 73527110),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Totem Mimikyu': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_child_of_the_stars') & make_rule('thrifty_megamart', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_child_of_the_stars',), ('thrifty_megamart', True, 82543791)],
         ],
     },
     'Bruxish': {
@@ -20162,7 +19947,7 @@ POKEMON_RULES = {
         egg: 'Dragon Egg',
         farm_wandering: ['Haban Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Dhelmise': {
@@ -20189,10 +19974,10 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Hakamo-o': {
@@ -20208,7 +19993,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Kommo-o': {
@@ -20227,7 +20012,7 @@ POKEMON_RULES = {
     'Totem Kommo-o': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('completed_emissary_of_light') & make_rule('vast_poni_canyon', True, 82543791),
+            [Has('Champion Stamp Badge'), ('completed_emissary_of_light',), ('vast_poni_canyon', True, 82543791)],
         ],
     },
     'Tapu Koko': {
@@ -20269,7 +20054,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Cosmoem') & make_rule('lake_of_the_sunne_and_moone', True, 82177450),
+            [Has('Cosmoem'), ('lake_of_the_sunne_and_moone', True, 82177450)],
         ],
     },
     'Solgaleo': {
@@ -20284,7 +20069,7 @@ POKEMON_RULES = {
             'lillie',
         ],
         special: [
-            Has('Solgaleo') & Has('Necrozma') & make_rule('lake_of_the_sunne_and_moone', True, 90673816),
+            [Has('Solgaleo'), Has('Necrozma'), ('lake_of_the_sunne_and_moone', True, 90673816)],
         ],
     },
     'Solgaleo (Radiant Sun)': {
@@ -20308,7 +20093,7 @@ POKEMON_RULES = {
             'lillie',
         ],
         special: [
-            Has('Lunala') & Has('Necrozma') & make_rule('lake_of_the_sunne_and_moone', True, 90673816),
+            [Has('Lunala'), Has('Necrozma'), ('lake_of_the_sunne_and_moone', True, 90673816)],
         ],
     },
     'Lunala (Full Moon)': {
@@ -20323,41 +20108,41 @@ POKEMON_RULES = {
     'Nihilego': {
         native_region: 'Alola',
         special: [
-            make_rule('wela_volcano_park', False) & make_rule('ultra_beast_hunt3'),
-            make_rule('digletts_tunnel', False) & make_rule('ultra_beast_hunt3'),
+            [('wela_volcano_park', False), ('ultra_beast_hunt3',)],
+            [('digletts_tunnel', False), ('ultra_beast_hunt3',)],
         ],
     },
     'Buzzwole': {
         native_region: 'Alola',
         special: [
-            make_rule('melemele_meadow', False) & make_rule('ultra_beast_hunt5'),
+            [('melemele_meadow', False), ('ultra_beast_hunt5',)],
         ],
     },
     'Pheromosa': {
         native_region: 'Alola',
         special: [
-            make_rule('verdant_cavern', False) & make_rule('ultra_beast_hunt5'),
+            [('verdant_cavern', False), ('ultra_beast_hunt5',)],
         ],
     },
     'Xurkitree': {
         native_region: 'Alola',
         special: [
-            make_rule('lush_jungle', False) & make_rule('ultra_beast_hunt9'),
-            make_rule('memorial_hill', False) & make_rule('ultra_beast_hunt9'),
+            [('lush_jungle', False), ('ultra_beast_hunt9',)],
+            [('memorial_hill', False), ('ultra_beast_hunt9',)],
         ],
     },
     'Celesteela': {
         native_region: 'Alola',
         special: [
-            make_rule('haina_desert') & make_rule('ultra_beast_hunt11'),
-            make_rule('malie_garden', False) & make_rule('ultra_beast_hunt11'),
+            [('haina_desert',), ('ultra_beast_hunt11',)],
+            [('malie_garden', False), ('ultra_beast_hunt11',)],
         ],
     },
     'Kartana': {
         native_region: 'Alola',
         special: [
-            make_rule('alola_route_17') & make_rule('ultra_beast_hunt11'),
-            make_rule('malie_garden', False) & make_rule('ultra_beast_hunt11'),
+            [('alola_route_17',), ('ultra_beast_hunt11',)],
+            [('malie_garden', False), ('ultra_beast_hunt11',)],
         ],
     },
     'Guzzlord': {
@@ -20371,7 +20156,7 @@ POKEMON_RULES = {
         special: [
             {
                 dungeon: 'ten_carat_hill',
-                rule: make_rule('ten_carat_hill', False) & make_rule('completed_ultra_beast_hunt'),
+                rule: [('ten_carat_hill', False), ('completed_ultra_beast_hunt',)],
                 requirements: [
                     {
                         type: 'StatisticRequirement',
@@ -20383,7 +20168,7 @@ POKEMON_RULES = {
                     },
                 ],
             },
-            Has('Champion Stamp Badge') & make_rule('eater_of_light5') & make_rule('mount_lanakila', True, 83527125),
+            [Has('Champion Stamp Badge'), ('eater_of_light5',), ('mount_lanakila', True, 83527125)],
         ],
     },
     'Necrozma (Dusk Mane)': {
@@ -20420,7 +20205,7 @@ POKEMON_RULES = {
     'Magearna': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('roamer', 'Alola'),
+            [Has('Champion Stamp Badge'), ('roamer', 'Alola')],
         ],
     },
     'Magearna (Original Color)': {
@@ -20439,13 +20224,13 @@ POKEMON_RULES = {
                     },
                 ],
             },
-            Has('Magearna (Original Color)') & make_rule('region_safari', 'Kalos'),
+            [Has('Magearna (Original Color)'), ('region_safari', 'Kalos')],
         ],
     },
     'Marshadow': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('roamer', 'Alola'),
+            [Has('Champion Stamp Badge'), ('roamer', 'Alola')],
         ],
     },
     'Marshadow (Zenith)': {
@@ -20472,30 +20257,30 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Naganadel') & make_rule('region_safari', 'Kalos'),
+            [Has('Naganadel'), ('region_safari', 'Kalos')],
         ],
     },
     'Stakataka': {
         native_region: 'Alola',
         special: [
-            make_rule('poni_grove') & make_rule('ultra_beast_hunt15'),
+            [('poni_grove',), ('ultra_beast_hunt15',)],
         ],
     },
     'Blacephalon': {
         native_region: 'Alola',
         special: [
-            make_rule('poni_grove') & make_rule('ultra_beast_hunt15'),
+            [('poni_grove',), ('ultra_beast_hunt15',)],
         ],
     },
     'Zeraora': {
         native_region: 'Alola',
         special: [
-            Has('Champion Stamp Badge') & make_rule('roamer', 'Alola'),
+            [Has('Champion Stamp Badge'), ('roamer', 'Alola')],
         ],
     },
     'Meltan': {
         special: [
-            make_rule('any_alola_route') & make_rule('lets_go_meltan9'),
+            [('any_alola_route',), ('lets_go_meltan9',)],
         ],
     },
     'Melmetal': {
@@ -20503,12 +20288,12 @@ POKEMON_RULES = {
             'completed_lets_go_meltan',
         ],
         special: [
-            Has('Melmetal') & make_rule('region_safari', 'Kalos'),
+            [Has('Melmetal'), ('region_safari', 'Kalos')],
         ],
     },
     'Gigantamax Melmetal': {
         special: [
-            (Has('Gigantamax Melmetal') | make_rule('lair_of_giants13')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Melmetal') | ('lair_of_giants13',))],
         ],
     },
     'Grookey': {
@@ -20526,7 +20311,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Thwackey') & make_rule('region_safari', 'Kalos'),
+            [Has('Thwackey'), ('region_safari', 'Kalos')],
         ],
     },
     'Rillaboom': {
@@ -20538,13 +20323,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Rillaboom') & make_rule('region_safari', 'Kalos'),
+            [Has('Rillaboom'), ('region_safari', 'Kalos')],
         ],
     },
     'Gigantamax Rillaboom': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Rillaboom') | make_rule('lair_of_giants14')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Rillaboom') | ('lair_of_giants14',))],
         ],
     },
     'Scorbunny': {
@@ -20562,7 +20347,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Raboot') & make_rule('region_safari', 'Kalos'),
+            [Has('Raboot'), ('region_safari', 'Kalos')],
         ],
     },
     'Cinderace': {
@@ -20574,13 +20359,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Cinderace') & make_rule('region_safari', 'Kalos'),
+            [Has('Cinderace'), ('region_safari', 'Kalos')],
         ],
     },
     'Gigantamax Cinderace': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Cinderace') | make_rule('lair_of_giants15')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Cinderace') | ('lair_of_giants15',))],
         ],
     },
     'Sobble': {
@@ -20598,7 +20383,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Drizzile') & make_rule('region_safari', 'Kalos'),
+            [Has('Drizzile'), ('region_safari', 'Kalos')],
         ],
     },
     'Inteleon': {
@@ -20610,13 +20395,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Inteleon') & make_rule('region_safari', 'Kalos'),
+            [Has('Inteleon'), ('region_safari', 'Kalos')],
         ],
     },
     'Gigantamax Inteleon': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Inteleon') | make_rule('lair_of_giants16')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Inteleon') | ('lair_of_giants16',))],
         ],
     },
     'Skwovet': {
@@ -20698,7 +20483,7 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
         ],
     },
     'Corvisquire': {
@@ -20718,7 +20503,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Corviknight': {
@@ -20747,13 +20532,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Gigantamax Corviknight': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Corviknight') | make_rule('lair_of_giants17')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Corviknight') | ('lair_of_giants17',))],
         ],
     },
     'Blipbug': {
@@ -20776,7 +20561,7 @@ POKEMON_RULES = {
         },
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            Has('Blipbug') & make_rule('region_safari', 'Johto'),
+            [Has('Blipbug'), ('region_safari', 'Johto')],
         ],
     },
     'Dottler': {
@@ -20793,10 +20578,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            Has('Dottler') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [Has('Dottler'), ('region_safari', 'Johto')],
         ],
     },
     'Orbeetle': {
@@ -20817,14 +20602,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            Has('Orbeetle') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [Has('Orbeetle'), ('region_safari', 'Johto')],
         ],
     },
     'Gigantamax Orbeetle': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Orbeetle') | make_rule('lair_of_giants18')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Orbeetle') | ('lair_of_giants18',))],
         ],
     },
     'Nickit': {
@@ -20837,8 +20622,8 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Thievul': {
@@ -20857,9 +20642,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
         ],
     },
     'Gossifleur': {
@@ -20873,8 +20658,8 @@ POKEMON_RULES = {
         egg: 'Grass Egg',
         farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Eldegoss': {
@@ -20892,9 +20677,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Wooloo': {
@@ -20906,12 +20691,12 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Dubwool': {
@@ -20931,13 +20716,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Chewtle': {
@@ -20962,8 +20747,8 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Drednaw': {
@@ -20991,16 +20776,16 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('fields_of_honor'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('soothing_wetlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
+            [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Gigantamax Drednaw': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Drednaw') | make_rule('lair_of_giants19')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Drednaw') | ('lair_of_giants19',))],
         ],
     },
     'Yamper': {
@@ -21013,10 +20798,10 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Boltund': {
@@ -21034,8 +20819,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Rolycoly': {
@@ -21051,7 +20836,7 @@ POKEMON_RULES = {
         ],
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
+            [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
         ],
     },
     'Carkol': {
@@ -21072,10 +20857,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Coalossal': {
@@ -21098,14 +20883,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Gigantamax Coalossal': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Coalossal') | make_rule('lair_of_giants20')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Coalossal') | ('lair_of_giants20',))],
         ],
     },
     'Applin': {
@@ -21133,8 +20918,8 @@ POKEMON_RULES = {
         egg: 'Grass Egg',
         farm_wandering: ['Haban Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Exposed Applin': {
@@ -21158,7 +20943,7 @@ POKEMON_RULES = {
     'Gigantamax Flapple': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Flapple') | make_rule('lair_of_giants21')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Flapple') | ('lair_of_giants21',))],
         ],
     },
     'Appletun': {
@@ -21178,7 +20963,7 @@ POKEMON_RULES = {
     'Gigantamax Appletun': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Appletun') | make_rule('lair_of_giants22')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Appletun') | ('lair_of_giants22',))],
         ],
     },
     'Silicobra': {
@@ -21189,10 +20974,10 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_road'),
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_road',)],
         ],
     },
     'Sandaconda': {
@@ -21209,50 +20994,50 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('potbottom_desert'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('potbottom_desert',)],
         ],
     },
     'Gigantamax Sandaconda': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Sandaconda') | make_rule('lair_of_giants23')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Sandaconda') | ('lair_of_giants23',))],
         ],
     },
     'Cramorant': {
         native_region: 'Galar',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('galar_route_9'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('circhester_bay'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('galar_route_9',)],
+            [('has_script', 'Simple Weather Changer Script'), ('circhester_bay',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Cramorant (Gulping)': {
         native_region: 'Galar',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('galar_route_9'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('circhester_bay'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('galar_route_9',)],
+            [('has_script', 'Simple Weather Changer Script'), ('circhester_bay',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Cramorant (Gorging)': {
         native_region: 'Galar',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('axews_eye'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('galar_route_9'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('circhester_bay'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('forest_of_focus'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('axews_eye',)],
+            [('has_script', 'Simple Weather Changer Script'), ('galar_route_9',)],
+            [('has_script', 'Simple Weather Changer Script'), ('circhester_bay',)],
+            [('has_script', 'Simple Weather Changer Script'), ('forest_of_focus',)],
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Arrokuda': {
@@ -21288,8 +21073,8 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('challenge_beach'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('training_lowlands'),
+            [('has_script', 'Simple Weather Changer Script'), ('challenge_beach',)],
+            [('has_script', 'Simple Weather Changer Script'), ('training_lowlands',)],
         ],
     },
     'Toxel': {
@@ -21298,12 +21083,12 @@ POKEMON_RULES = {
         farm_wandering: ['Kebia Berry'],
         breeding: ['Toxtricity (Amped)', 'Toxtricity (Low Key)', 'Gigantamax Toxtricity'],
         special: [
-            Has('Toxel') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('motostoke_riverbank'),
-            Has('Toxel') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            Has('Toxel') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            Has('Toxel') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_cap'),
-            Has('Toxel') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            Has('Toxel') & make_rule('galar_route_7'),
+            [Has('Toxel'), ('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
+            [Has('Toxel'), ('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [Has('Toxel'), ('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [Has('Toxel'), ('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
+            [Has('Toxel'), ('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [Has('Toxel'), ('galar_route_7',)],
         ],
     },
     'Toxtricity (Amped)': {
@@ -21333,7 +21118,7 @@ POKEMON_RULES = {
     'Gigantamax Toxtricity': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Toxtricity') | make_rule('lair_of_giants24')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Toxtricity') | ('lair_of_giants24',))],
         ],
     },
     'Sizzlipede': {
@@ -21346,8 +21131,8 @@ POKEMON_RULES = {
         egg: 'Fire Egg',
         farm_wandering: ['Tanga Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            Has('Sizzlipede') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [Has('Sizzlipede'), ('region_safari', 'Johto')],
         ],
     },
     'Centiskorch': {
@@ -21359,24 +21144,24 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Gigantamax Centiskorch': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Centiskorch') | make_rule('lair_of_giants25')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Centiskorch') | ('lair_of_giants25',))],
         ],
     },
     'Clobbopus': {
         native_region: 'Galar',
         egg: 'Fighting Egg',
         special: [
-            Has('Clobbopus') & make_rule('galar_route_9'),
-            Has('Clobbopus') & make_rule('circhester_bay'),
-            Has('Clobbopus') & make_rule('outer_spikemuth'),
-            Has('Clobbopus') & make_rule('loop_lagoon'),
-            Has('Clobbopus') & make_rule('courageous_cavern', False),
+            [Has('Clobbopus'), ('galar_route_9',)],
+            [Has('Clobbopus'), ('circhester_bay',)],
+            [Has('Clobbopus'), ('outer_spikemuth',)],
+            [Has('Clobbopus'), ('loop_lagoon',)],
+            [Has('Clobbopus'), ('courageous_cavern', False)],
         ],
     },
     'Grapploct': {
@@ -21388,10 +21173,10 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Grapploct') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('west_lake_axewell'),
-            Has('Grapploct') & make_rule('lake_of_outrage'),
-            Has('Grapploct') & make_rule('circhester_bay'),
-            Has('Grapploct') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('loop_lagoon'),
+            [Has('Grapploct'), ('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
+            [Has('Grapploct'), ('lake_of_outrage',)],
+            [Has('Grapploct'), ('circhester_bay',)],
+            [Has('Grapploct'), ('has_script', 'Simple Weather Changer Script'), ('loop_lagoon',)],
         ],
     },
     'Sinistea': {
@@ -21400,7 +21185,7 @@ POKEMON_RULES = {
             'glimwood_tangle',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Polteageist': {
@@ -21412,7 +21197,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
         ],
     },
     'Hatenna': {
@@ -21423,16 +21208,16 @@ POKEMON_RULES = {
             ],
         },
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Hattrem': {
@@ -21450,14 +21235,14 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Hatterene': {
@@ -21477,16 +21262,16 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frostpoint_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Gigantamax Hatterene': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Hatterene') | make_rule('lair_of_giants26')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Hatterene') | ('lair_of_giants26',))],
         ],
     },
     'Impidimp': {
@@ -21501,10 +21286,10 @@ POKEMON_RULES = {
         ],
         farm_wandering: ['Colbur Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('stony_wilderness'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('hammerlocke_hills'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
+            [('has_script', 'Simple Weather Changer Script'), ('hammerlocke_hills',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
         ],
     },
     'Morgrem': {
@@ -21519,9 +21304,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Grimmsnarl': {
@@ -21538,16 +21323,16 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
         ],
     },
     'Gigantamax Grimmsnarl': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Grimmsnarl') | make_rule('lair_of_giants27')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Grimmsnarl') | ('lair_of_giants27',))],
         ],
     },
     'Obstagoon': {
@@ -21566,9 +21351,9 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_bed'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_bed',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Perrserker': {
@@ -21590,7 +21375,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Cursola': {
@@ -21602,7 +21387,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Cursola') & make_rule('region_safari', 'Kalos'),
+            [Has('Cursola'), ('region_safari', 'Kalos')],
         ],
     },
     'Sirfetch\'d': {
@@ -21615,7 +21400,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Sirfetch\'d') & make_rule('region_safari', 'Kalos'),
+            [Has('Sirfetch\'d'), ('region_safari', 'Kalos')],
         ],
     },
     'Mr. Rime': {
@@ -21640,7 +21425,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Runerigus') & make_rule('region_safari', 'Kalos'),
+            [Has('Runerigus'), ('region_safari', 'Kalos')],
         ],
     },
     'Milcery': {
@@ -21652,8 +21437,8 @@ POKEMON_RULES = {
         },
         egg: 'Mystery Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_mirror'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
     },
     'Milcery (Cheesy)': {
@@ -22043,7 +21828,7 @@ POKEMON_RULES = {
     'Gigantamax Alcremie': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Alcremie') | make_rule('lair_of_giants28')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Alcremie') | ('lair_of_giants28',))],
         ],
     },
     'Falinks': {
@@ -22055,7 +21840,7 @@ POKEMON_RULES = {
         },
         egg: 'Fighting Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Pincurchin': {
@@ -22072,7 +21857,7 @@ POKEMON_RULES = {
         ],
         egg: 'Electric Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
         ],
     },
     'Snom': {
@@ -22086,11 +21871,11 @@ POKEMON_RULES = {
         },
         farm_wandering: ['Yache Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('slippery_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('snowslide_slope'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('path_to_the_peak'),
-            Has('Snom') & make_rule('region_safari', 'Johto'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
+            [('has_script', 'Simple Weather Changer Script'), ('path_to_the_peak',)],
+            [Has('Snom'), ('region_safari', 'Johto')],
         ],
     },
     'Frosmoth': {
@@ -22124,23 +21909,23 @@ POKEMON_RULES = {
             'split_decision_ruins',
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Eiscue (Ice Face)': {
         native_region: 'Galar',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('galar_route_10'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('galar_route_10',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
         ],
     },
     'Eiscue (Noice Face)': {
         native_region: 'Galar',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('galar_route_10'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('frigid_sea'),
+            [('has_script', 'Simple Weather Changer Script'), ('galar_route_10',)],
+            [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
         ],
     },
     'Indeedee (Male)': {
@@ -22149,7 +21934,7 @@ POKEMON_RULES = {
             ('glimwood_tangle', 118824240),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Indeedee (Female)': {
@@ -22158,7 +21943,7 @@ POKEMON_RULES = {
             ('glimwood_tangle', 118824240),
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Morpeko': {
@@ -22172,8 +21957,8 @@ POKEMON_RULES = {
         },
         egg: 'Electric Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('ballimere_lake'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
+            [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
     'Morpeko (Hangry)': {
@@ -22184,8 +21969,8 @@ POKEMON_RULES = {
         native_region: 'Galar',
         farm_wandering: ['Babiri Berry'],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('bridge_field'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('giants_foot'),
+            [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
+            [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
         ],
     },
     'Copperajah': {
@@ -22206,13 +21991,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Gigantamax Copperajah': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Copperajah') | make_rule('lair_of_giants29')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Copperajah') | ('lair_of_giants29',))],
         ],
     },
     'Dracozolt': {
@@ -22252,13 +22037,13 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Gigantamax Duraludon': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Duraludon') | make_rule('lair_of_giants30')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Duraludon') | ('lair_of_giants30',))],
         ],
     },
     'Dreepy': {
@@ -22268,7 +22053,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            Has('Dreepy') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [Has('Dreepy'), ('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Drakloak': {
@@ -22289,7 +22074,7 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            Has('Drakloak') & make_rule('has_script', "Simple Weather Changer Script") & make_rule('lake_of_outrage'),
+            [Has('Drakloak'), ('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
     },
     'Dragapult': {
@@ -22302,14 +22087,14 @@ POKEMON_RULES = {
         ],
         egg: 'Dragon Egg',
         special: [
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('old_cemetery'),
-            make_rule('has_script', "Simple Weather Changer Script") & make_rule('three_point_pass'),
+            [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
+            [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
         ],
     },
     'Zacian (Battle Hero)': {
         native_region: 'Galar',
         special: [
-            make_rule('sword_and_shield18') & make_rule('energy_plant', True, 169578810),
+            [('sword_and_shield18',), ('energy_plant', True, 169578810)],
         ],
     },
     'Zacian (Crowned Sword)': {
@@ -22322,13 +22107,13 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Zacian (Crowned Sword)') & make_rule('slumbering_weald_shrine', True, 169578810),
+            [Has('Zacian (Crowned Sword)'), ('slumbering_weald_shrine', True, 169578810)],
         ],
     },
     'Zamazenta (Battle Hero)': {
         native_region: 'Galar',
         special: [
-            make_rule('sword_and_shield18') & make_rule('energy_plant', True, 169578810),
+            [('sword_and_shield18',), ('energy_plant', True, 169578810)],
         ],
     },
     'Zamazenta (Crowned Shield)': {
@@ -22341,20 +22126,20 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Zamazenta (Crowned Shield)') & make_rule('slumbering_weald_shrine', True, 169578810),
+            [Has('Zamazenta (Crowned Shield)'), ('slumbering_weald_shrine', True, 169578810)],
         ],
     },
     'Eternatus': {
         native_region: 'Galar',
         special: [
-            make_rule('the_lair_of_giants36') & make_rule('energy_plant', True, 169578810),
-            Has('Eternatus') & make_rule('energy_plant') & make_rule('the_darkest_day'),
+            [('the_lair_of_giants36',), ('energy_plant', True, 169578810)],
+            [Has('Eternatus'), ('energy_plant',), ('the_darkest_day',)],
         ],
     },
     'Eternamax Eternatus': {
         native_region: 'Galar',
         special: [
-            make_rule('completed_the_lair_of_giants') & make_rule('max_lair', True, 176361964),
+            [('completed_the_lair_of_giants',), ('max_lair', True, 176361964)],
         ],
     },
     'Kubfu': {
@@ -22377,7 +22162,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Urshifu (Single Strike)') & make_rule('tower_of_darkness', True, 160924440),
+            [Has('Urshifu (Single Strike)'), ('tower_of_darkness', True, 160924440)],
         ],
     },
     'Urshifu (Rapid Strike)': {
@@ -22390,25 +22175,25 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            Has('Urshifu (Rapid Strike)') & make_rule('tower_of_waters', True, 160924440),
+            [Has('Urshifu (Rapid Strike)'), ('tower_of_waters', True, 160924440)],
         ],
     },
     'Gigantamax Urshifu (Single Strike)': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Urshifu (Single Strike)') | make_rule('lair_of_giants31')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Urshifu (Single Strike)') | ('lair_of_giants31',))],
         ],
     },
     'Gigantamax Urshifu (Rapid Strike)': {
         native_region: 'Galar',
         special: [
-            (Has('Gigantamax Urshifu (Rapid Strike)') | make_rule('lair_of_giants32')) & make_rule('max_lair'),
+            [('max_lair',), (Has('Gigantamax Urshifu (Rapid Strike)') | ('lair_of_giants32',))],
         ],
     },
     'Zarude': {
         native_region: 'Galar',
         special: [
-            make_rule('roamer', 'Galar - Isle of Armor') & make_rule('secrets_of_the_jungle1'),
+            [('roamer', 'Galar - Isle of Armor'), ('secrets_of_the_jungle1',)],
         ],
     },
     'Zarude (Dada)': {
@@ -22432,19 +22217,19 @@ POKEMON_RULES = {
     'Glastrier': {
         native_region: 'Galar',
         special: [
-            make_rule('roamer', 'Galar - Crown Tundra') & make_rule('the_crown_of_galar6'),
+            [('roamer', 'Galar - Crown Tundra'), ('the_crown_of_galar6',)],
         ],
     },
     'Spectrier': {
         native_region: 'Galar',
         special: [
-            make_rule('roamer', 'Galar - Crown Tundra') & make_rule('the_crown_of_galar6'),
+            [('roamer', 'Galar - Crown Tundra'), ('the_crown_of_galar6',)],
         ],
     },
     'Calyrex': {
         native_region: 'Galar',
         special: [
-            make_rule('the_crown_of_galar8') & make_rule('crown_shrine', True, 169578810),
+            [('the_crown_of_galar8',), ('crown_shrine', True, 169578810)],
         ],
     },
     'Ice Rider Calyrex': {
@@ -22538,7 +22323,7 @@ POKEMON_RULES = {
     'Enamorus': {
         native_region: 'Hisui',
         special: [
-            make_rule('roamer', 'Hisui') & make_rule('incarnate_forces_of_hisui3'),
+            [('roamer', 'Hisui'), ('incarnate_forces_of_hisui3',)],
         ],
     },
     'Enamorus (Therian)': {
@@ -23288,25 +23073,25 @@ POKEMON_RULES = {
     'Roaring Moon': {
         native_region: 'Paldea',
         special: [
-            make_rule('paradise_protection_protocol') & make_rule('area_zero', True, 161099869),
+            [('paradise_protection_protocol',), ('area_zero', True, 161099869)],
         ],
     },
     'Iron Valiant': {
         native_region: 'Paldea',
         special: [
-            make_rule('paradise_protection_protocol') & make_rule('area_zero', True, 161099869),
+            [('paradise_protection_protocol',), ('area_zero', True, 161099869)],
         ],
     },
     'Koraidon': {
         native_region: 'Paldea',
         special: [
-            make_rule('paradise_protection_protocol') & make_rule('area_zero_depths', True, 161099869),
+            [('paradise_protection_protocol',), ('area_zero_depths', True, 161099869)],
         ],
     },
     'Miraidon': {
         native_region: 'Paldea',
         special: [
-            make_rule('paradise_protection_protocol') & make_rule('area_zero_depths', True, 161099869),
+            [('paradise_protection_protocol',), ('area_zero_depths', True, 161099869)],
         ],
     },
     'Dipplin': {
