@@ -13,3 +13,4 @@ helper_tools/input.txt
 helper_tools/output.txt
 helper_tools/__pycache__/*
 Pokeclicker-Apworld/pokeclicker/test/__pycache__/*
+helper_tools/dungeon_output.txt
