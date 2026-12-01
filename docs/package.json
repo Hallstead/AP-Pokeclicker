@@ -1,8 +1,8 @@
 {
-  "name": "pokeclicker",
+  "name": "ap-pokeclicker",
   "version": "0.10.26",
-  "ap-version": "0.2.1",
-  "description": "PokéClicker repository",
+  "ap-version": "0.2.2",
+  "description": "AP PokéClicker repository",
   "main": "index.js",
   "scripts": {
     "start": "cross-env NODE_ENV=development gulp",

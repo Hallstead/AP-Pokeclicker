@@ -44,7 +44,7 @@ function initEvents() {
     const startDate = new Date(new Date().getFullYear(), -1);
     const endDate = new Date(new Date().getFullYear(), 10000);
 
-    App.game.specialEvents.newEvent('Ephenia\'s Gift',
+    App.game.specialEvents.newEvent('ephenias_gift', 'Ephenia\'s Gift',
         'Encounter Ribombee that roams across all regions.<br/>A special thanks for using my scripts!',
         startDate,
         () => {

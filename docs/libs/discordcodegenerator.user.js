@@ -18,152 +18,154 @@
 // @run-at        document-idle
 // ==/UserScript==
 
-var resCodes;
-var validPoke = [];
-var redeemableCodes = [];
+(function() {
+    var resCodes;
+    var validPoke = [];
+    var redeemableCodes = [];
 
-function initCodeGen() {
-    App.game.discord.codes.forEach(e => validPoke.push(e.name));
-    genCodes();
-    const saveTab = document.getElementById('codeEntry');
-    var fragment = new DocumentFragment();
-    for (let i = 0; i < validPoke.length; i++) {
-        var codeHTML = document.createElement("div");
-        codeHTML.id = `disc-wrap-${i}`;
-        codeHTML.innerHTML = `<button id="disc-${i}" class="btn btn-primary btn-block">${validPoke[i] + ` - ` + resCodes[i]}</button>`
-        fragment.appendChild(codeHTML)
-    }
-    const divider = document.createElement("hr");
-    divider.id = 'disc-divider';
-    fragment.appendChild(divider);
-    saveTab.prepend(fragment)
-    for (let ii = 0; ii < validPoke.length; ii++) {
-       document.getElementById('disc-'+ii).addEventListener('click', submitCode, false);
-    }
-    updateVisibility();
-    window.addEventListener('ap:flag-changed', updateVisibility);
-    if (window.APFlags.options.include_codes_as_items == true) {
-        document.getElementById('redeemable-code-form').style.display = "none";
-    }
-
-    // Redeemable code buttons are hidden if include_codes_as_items is true
-    if (window.APFlags.options.include_codes_as_items == true) {
-        App.game.redeemableCodes.codeList.forEach(code => redeemableCodes.push(code));
-        
-    }
-}
-
-function updateVisibility() {
-    let anyVisible = false;
-    for (let i = 0; i < validPoke.length; i++) {
-        const unlocked = window.APFlags?.[`discordCode${i}`] === true;
-        document.getElementById(`disc-wrap-${i}`).style.display = unlocked ? '' : 'none';
-        anyVisible = anyVisible || unlocked;
-    }
-    document.getElementById('disc-divider').style.display = anyVisible ? '' : 'none';
-}
-
-function submitCode() {
-    const codeInput = document.getElementById('redeemable-code-input');
-    codeInput.value = resCodes[+event.target.id.replace(/disc-/g, "")];
-    RedeemableCodeController.enterCode();
-    genCodes();
-    resetHTML();
-}
-
-function resetHTML() {
-    for (let i = 0; i < validPoke.length; i++) {
-        document.getElementById(`disc-` + i).innerHTML = validPoke[i] + ` - ` + resCodes[i];
-    }
-}
-
-function genCodes() {
-    resCodes = [];
-    App.game.discord.codes.forEach(e => e.claimed = false);
-    var discordID = Math.floor((Math.random() * 65536) + 1);
-    App.game.discord.ID(discordID);
-    for (const codeString of validPoke) {
-        let codeSeed = codeString.split('').reverse().map(l => l.charCodeAt(0)).reduce((s, b) => s * (b / 10), 1);
-        SeededRand.seed(discordID + codeSeed);
-        const arr = [];
-        for (let i = 0; i < 14; i++) {
-            let int;
-            while (int == undefined || int.length != 1) {
-                int = SeededRand.intBetween(0, 35).toString(36);
-            }
-            arr.push(int);
+    function initCodeGen() {
+        App.game.discord.codes.forEach(e => validPoke.push(e.name));
+        genCodes();
+        const saveTab = document.getElementById('codeEntry');
+        var fragment = new DocumentFragment();
+        for (let i = 0; i < validPoke.length; i++) {
+            var codeHTML = document.createElement("div");
+            codeHTML.id = `disc-wrap-${i}`;
+            codeHTML.innerHTML = `<button id="disc-${i}" class="btn btn-primary btn-block">${validPoke[i] + ` - ` + resCodes[i]}</button>`
+            fragment.appendChild(codeHTML)
+        }
+        const divider = document.createElement("hr");
+        divider.id = 'disc-divider';
+        fragment.appendChild(divider);
+        saveTab.prepend(fragment)
+        for (let ii = 0; ii < validPoke.length; ii++) {
+        document.getElementById('disc-'+ii).addEventListener('click', submitCode, false);
+        }
+        updateVisibility();
+        window.addEventListener('ap:flag-changed', updateVisibility);
+        if (window.APFlags.options.include_codes_as_items == true) {
+            document.getElementById('redeemable-code-form').style.display = "none";
         }
 
-        arr[4] = '-';
-        arr[9] = '-';
-        resCodes.push(arr.join('').toUpperCase());
-    }
-}
-
-function loadEpheniaScript(scriptName, initFunction, priorityFunction) {
-    function reportScriptError(scriptName, error) {
-        console.error(`Error while initializing '${scriptName}' userscript:\n${error}`);
-        Notifier.notify({
-            type: NotificationConstants.NotificationOption.warning,
-            title: scriptName,
-            message: `The '${scriptName}' userscript crashed while loading. Check for updates or disable the script, then restart the game.\n\nReport script issues to the script developer, not to the Pokéclicker team.`,
-            timeout: GameConstants.DAY,
-        });
-    }
-    const windowObject = (!App.isUsingClient && typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
-    // Inject handlers if they don't exist yet
-    if (windowObject.epheniaScriptInitializers === undefined) {
-        windowObject.epheniaScriptInitializers = {};
-        const oldInit = Preload.hideSplashScreen;
-        var hasInitialized = false;
-
-        // Initializes scripts once enough of the game has loaded
-        Preload.hideSplashScreen = function (...args) {
-            var result = oldInit.apply(this, args);
-            if (App.game && !hasInitialized) {
-                // Initialize all attached userscripts
-                Object.entries(windowObject.epheniaScriptInitializers).forEach(([scriptName, initFunction]) => {
-                    try {
-                        initFunction();
-                    } catch (e) {
-                        reportScriptError(scriptName, e);
-                    }
-                });
-                hasInitialized = true;
-            }
-            return result;
+        // Redeemable code buttons are hidden if include_codes_as_items is true
+        if (window.APFlags.options.include_codes_as_items == true) {
+            App.game.redeemableCodes.codeList.forEach(code => redeemableCodes.push(code));
+            
         }
     }
 
-    // Prevent issues with duplicate script names
-    if (windowObject.epheniaScriptInitializers[scriptName] !== undefined) {
-        console.warn(`Duplicate '${scriptName}' userscripts found!`);
-        Notifier.notify({
-            type: NotificationConstants.NotificationOption.warning,
-            title: scriptName,
-            message: `Duplicate '${scriptName}' userscripts detected. This could cause unpredictable behavior and is not recommended.`,
-            timeout: GameConstants.DAY,
-        });
-        let number = 2;
-        while (windowObject.epheniaScriptInitializers[`${scriptName} ${number}`] !== undefined) {
-            number++;
+    function updateVisibility() {
+        let anyVisible = false;
+        for (let i = 0; i < validPoke.length; i++) {
+            const unlocked = window.APFlags?.[`discordCode${i}`] === true;
+            document.getElementById(`disc-wrap-${i}`).style.display = unlocked ? '' : 'none';
+            anyVisible = anyVisible || unlocked;
         }
-        scriptName = `${scriptName} ${number}`;
+        document.getElementById('disc-divider').style.display = anyVisible ? '' : 'none';
     }
-    // Add initializer for this particular script
-    windowObject.epheniaScriptInitializers[scriptName] = initFunction;
-    // Run any functions that need to execute before the game starts
-    if (priorityFunction) {
-        $(document).ready(() => {
-            try {
-                priorityFunction();
-            } catch (e) {
-                reportScriptError(scriptName, e);
-                // Remove main initialization function  
-                windowObject.epheniaScriptInitializers[scriptName] = () => null;
-            }
-        });
-    }
-}
 
-loadEpheniaScript('discordcodegenerator', initCodeGen);
+    function submitCode() {
+        const codeInput = document.getElementById('redeemable-code-input');
+        codeInput.value = resCodes[+event.target.id.replace(/disc-/g, "")];
+        RedeemableCodeController.enterCode();
+        genCodes();
+        resetHTML();
+    }
+
+    function resetHTML() {
+        for (let i = 0; i < validPoke.length; i++) {
+            document.getElementById(`disc-` + i).innerHTML = validPoke[i] + ` - ` + resCodes[i];
+        }
+    }
+
+    function genCodes() {
+        resCodes = [];
+        App.game.discord.codes.forEach(e => e.claimed = false);
+        var discordID = Math.floor((Math.random() * 65536) + 1);
+        App.game.discord.ID(discordID);
+        for (const codeString of validPoke) {
+            let codeSeed = codeString.split('').reverse().map(l => l.charCodeAt(0)).reduce((s, b) => s * (b / 10), 1);
+            SeededRand.seed(discordID + codeSeed);
+            const arr = [];
+            for (let i = 0; i < 14; i++) {
+                let int;
+                while (int == undefined || int.length != 1) {
+                    int = SeededRand.intBetween(0, 35).toString(36);
+                }
+                arr.push(int);
+            }
+
+            arr[4] = '-';
+            arr[9] = '-';
+            resCodes.push(arr.join('').toUpperCase());
+        }
+    }
+
+    function loadEpheniaScript(scriptName, initFunction, priorityFunction) {
+        function reportScriptError(scriptName, error) {
+            console.error(`Error while initializing '${scriptName}' userscript:\n${error}`);
+            Notifier.notify({
+                type: NotificationConstants.NotificationOption.warning,
+                title: scriptName,
+                message: `The '${scriptName}' userscript crashed while loading. Check for updates or disable the script, then restart the game.\n\nReport script issues to the script developer, not to the Pokéclicker team.`,
+                timeout: GameConstants.DAY,
+            });
+        }
+        const windowObject = (!App.isUsingClient && typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+        // Inject handlers if they don't exist yet
+        if (windowObject.epheniaScriptInitializers === undefined) {
+            windowObject.epheniaScriptInitializers = {};
+            const oldInit = Preload.hideSplashScreen;
+            var hasInitialized = false;
+
+            // Initializes scripts once enough of the game has loaded
+            Preload.hideSplashScreen = function (...args) {
+                var result = oldInit.apply(this, args);
+                if (App.game && !hasInitialized) {
+                    // Initialize all attached userscripts
+                    Object.entries(windowObject.epheniaScriptInitializers).forEach(([scriptName, initFunction]) => {
+                        try {
+                            initFunction();
+                        } catch (e) {
+                            reportScriptError(scriptName, e);
+                        }
+                    });
+                    hasInitialized = true;
+                }
+                return result;
+            }
+        }
+
+        // Prevent issues with duplicate script names
+        if (windowObject.epheniaScriptInitializers[scriptName] !== undefined) {
+            console.warn(`Duplicate '${scriptName}' userscripts found!`);
+            Notifier.notify({
+                type: NotificationConstants.NotificationOption.warning,
+                title: scriptName,
+                message: `Duplicate '${scriptName}' userscripts detected. This could cause unpredictable behavior and is not recommended.`,
+                timeout: GameConstants.DAY,
+            });
+            let number = 2;
+            while (windowObject.epheniaScriptInitializers[`${scriptName} ${number}`] !== undefined) {
+                number++;
+            }
+            scriptName = `${scriptName} ${number}`;
+        }
+        // Add initializer for this particular script
+        windowObject.epheniaScriptInitializers[scriptName] = initFunction;
+        // Run any functions that need to execute before the game starts
+        if (priorityFunction) {
+            $(document).ready(() => {
+                try {
+                    priorityFunction();
+                } catch (e) {
+                    reportScriptError(scriptName, e);
+                    // Remove main initialization function  
+                    windowObject.epheniaScriptInitializers[scriptName] = () => null;
+                }
+            });
+        }
+    }
+
+    loadEpheniaScript('discordcodegenerator', initCodeGen);
+})();
