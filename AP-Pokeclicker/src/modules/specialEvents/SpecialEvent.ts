@@ -14,6 +14,7 @@ export enum SpecialEventStatus {
 }
 
 export default class SpecialEvent {
+    id: string;
     title: SpecialEventTitleType;
     description: string;
     status: KnockoutObservable<SpecialEventStatus>;
@@ -28,7 +29,9 @@ export default class SpecialEvent {
     // TODO: only notify once initially until event about to start/end
     notified: SpecialEventNotifiedStatus;
 
-    constructor(title: SpecialEventTitleType, description: string, startTime: Date, startFunction: EventCallback, endTime: Date, endFunction: EventCallback, hideFromEventCalendar: boolean) {
+    constructor(id: string, title: SpecialEventTitleType, description: string, startTime: Date, startFunction: EventCallback, endTime: Date, endFunction: EventCallback,
+        hideFromEventCalendar: boolean) {
+        this.id = id;
         this.title = title;
         this.description = description;
         this.startTime = startTime;
@@ -83,12 +86,12 @@ export default class SpecialEvent {
         this.eventCalendarTimeLeft(Math.max(0, this.eventCalendarTimeLeft() - SPECIAL_EVENT_TICK / SECOND));
     }
 
-    eventCalendarActivate(): void {
+    eventCalendarActivate(id: string): void {
         if (this.hideFromEventCalendar) {
             return;
         }
         const daysLeft = Math.floor(this.timeTillStart() / 1000 / 60 / 60 / 24);
-        const price = 500 * (daysLeft + 1);
+        const price = 500 * ((window as any).APFlags.options.event_location_counts?.[id] ?? (daysLeft + 1));
         if (price > App.game.wallet.currencies[Currency.questPoint]()) {
             Notifier.notify({
                 title: 'Cannot afford',

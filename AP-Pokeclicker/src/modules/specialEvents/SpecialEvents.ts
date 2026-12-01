@@ -20,10 +20,11 @@ export default class SpecialEvents implements Feature {
         });
     }
 
-    public newEvent(title: SpecialEventTitleType, description: string, startTime: Date, startFunction: EventCallback, endTime: Date, endFunction: EventCallback, hideFromEventCalendar = false) {
+    public newEvent(id: string, title: SpecialEventTitleType, description: string, startTime: Date, startFunction: EventCallback, endTime: Date, endFunction: EventCallback,
+        hideFromEventCalendar = false) {
         // Check if the event exist before adding it again
-        if (!this.events.find(event => event.title == title)) {
-            this.events.push(new SpecialEvent(title, description, startTime, startFunction, endTime, endFunction, hideFromEventCalendar));
+        if (!this.events.find(event => event.id == id)) {
+            this.events.push(new SpecialEvent(id, title, description, startTime, startFunction, endTime, endFunction, hideFromEventCalendar));
         }
     }
 
@@ -91,7 +92,7 @@ export default class SpecialEvents implements Feature {
         TownList.ts:
             Vivillon Photobook in Santalune
         */
-        this.newEvent('Lunar New Year', 'Two kinds of Vivillon are roaming Kalos and later regions, and ones you\'ve previously caught have returned. Check the Photobook in Santalune City for hints!',
+        this.newEvent('lunar_new_year', 'Lunar New Year', 'Two kinds of Vivillon are roaming Kalos and later regions, and ones you\'ve previously caught have returned. Check the Photobook in Santalune City for hints!',
             // Start
             new Date(new Date().getFullYear(), 0, 24, 1), () => {
             },
@@ -104,7 +105,7 @@ export default class SpecialEvents implements Feature {
         TownList.ts and TemporaryBattleList.ts: Youngster Joey in Cherrygrove
         QuestLineHelper.ts: Pikablu (literally Marill) quest; 'How blu mouse?'
         */
-        this.newEvent('Hoopa Day', 'The Mischief Pokémon unleashes his tricks upon the world.',
+        this.newEvent('hoopa_day', 'Hoopa Day', 'The Mischief Pokémon unleashes his tricks upon the world.',
             // Start
             new Date(new Date().getFullYear(), 3, 1, 1), () => {
             },
@@ -115,7 +116,7 @@ export default class SpecialEvents implements Feature {
         // Easter
         // QuestLineHelper.ts: Introduction questline; 'Egg Hunt'
         // Dungeons.ts: Togepi (Flowering Crown), Torchic (Egg) and Pikachu (Easter) jumping from dungeon to dungeon
-        this.newEvent('Easter', 'Encounter 3 special egg-related forms for a limited time with a dedicated Quest Line.',
+        this.newEvent('easter', 'Easter', 'Encounter 3 special egg-related forms for a limited time with a dedicated Quest Line.',
             // Start
             new Date(new Date().getFullYear(), 3, 8, 1), () => {
             },
@@ -127,7 +128,7 @@ export default class SpecialEvents implements Feature {
         Dungeon.ts:
             Bulbasaur (Rose) in Flower Paradise
         */
-        this.newEvent('Golden Week', 'Enjoy your time off in the "Golden Week"! Travel tip: Visit the Flower Paradise in Sinnoh on your well earned vacation and enjoy the bloom of roses.',
+        this.newEvent('golden_week', 'Golden Week', 'Enjoy your time off in the "Golden Week"! Travel tip: Visit the Flower Paradise in Sinnoh on your well earned vacation and enjoy the bloom of roses.',
             // Start
             new Date(new Date().getFullYear(), 3, 29, 1), () => {
             },
@@ -140,7 +141,7 @@ export default class SpecialEvents implements Feature {
             Flying Pikachu
             Red Spearow
         */
-        this.newEvent('Flying Pikachu', 'Encounter Flying Pikachu and Red Spearow for a limited time roaming Kanto.',
+        this.newEvent('flying_pikachu', 'Flying Pikachu', 'Encounter Flying Pikachu and Red Spearow for a limited time roaming Kanto.',
             // Start
             new Date(new Date().getFullYear(), 6, 6, 1), () => {
             },
@@ -158,7 +159,7 @@ export default class SpecialEvents implements Feature {
             New Island as a dungeon
             Armored Mewtwo in New Island
         */
-        this.newEvent('Mewtwo strikes back!', '"New Island" has appeared off the coast of Kanto. Go stop Mewtwo!',
+        this.newEvent('mewtwo_strikes_back', 'Mewtwo strikes back!', '"New Island" has appeared off the coast of Kanto. Go stop Mewtwo!',
             // Start
             new Date(new Date().getFullYear(), 6, 18, 1), () => {
             },
@@ -167,7 +168,7 @@ export default class SpecialEvents implements Feature {
             },
         );
         // Halloween
-        this.newEvent('Halloween!', 'Encounter Spooky Pokémon for a limited time around Kanto, Johto and Hoenn.',
+        this.newEvent('halloween', 'Halloween!', 'Encounter Spooky Pokémon for a limited time around Kanto, Johto and Hoenn.',
             // Start
             new Date(new Date().getFullYear(), 9, 30, 1), () => {
             },
@@ -180,7 +181,7 @@ export default class SpecialEvents implements Feature {
             Let's Go Pikachu
             Let's Go Eevee
         */
-        this.newEvent('Let\'s GO!', 'Encounter special Eevee and Pikachu roaming in the Kanto region.',
+        this.newEvent('lets_go', 'Let\'s GO!', 'Encounter special Eevee and Pikachu roaming in the Kanto region.',
             // Start
             new Date(new Date().getFullYear(), 10, 16, 1), () => {
             },
@@ -200,7 +201,7 @@ export default class SpecialEvents implements Feature {
         ShardDeal.ts:
             Elf Munchlax
         */
-        this.newEvent('Merry Christmas!', 'Encounter Santa Snorlax roaming the regions and Reindeer Stantler in Johto, discover the mystical creatures of Ilex Forest, Seafoam Islands and Sandgem Town or party at Bill\'s House.',
+        this.newEvent('christmas', 'Merry Christmas!', 'Encounter Santa Snorlax roaming the regions and Reindeer Stantler in Johto, discover the mystical creatures of Ilex Forest, Seafoam Islands and Sandgem Town or party at Bill\'s House.',
             // Start
             new Date(new Date().getFullYear(), 11, 18, 1), () => {
             },
