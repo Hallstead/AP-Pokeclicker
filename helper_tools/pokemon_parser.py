@@ -595,8 +595,8 @@ def compile_pokemon_dictionary():
         "EnvironmentRestrictedLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "environment": strip_quotes(a[0])}),
         "WeatherRestrictedLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "weather": extract_enum_list(a[0])}),
         "DayCyclePartRestrictedLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "dayCyclePart": extract_enum_list(a[0])}),
-        "QuestlineLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "questline": strip_quotes(a[0])}),
-        "QuestlineStoneEvolution": (1, 2, lambda a: {"item": humanize_enum(a[3]), "questline": strip_quotes(a[0])}),
+        "QuestlineLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "questline": functionify(strip_quotes(a[0]))}),
+        "QuestlineStoneEvolution": (1, 2, lambda a: {"item": humanize_enum(a[3]), "questline": functionify(strip_quotes(a[0]))}),
         "DungeonRestrictedLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "dungeon_evolution": strip_quotes(a[0])}),
         "AttackEvolution": (2, 3, lambda a: {"attack": a[0].strip(), "attackIsPercent": a[1].strip()}),
     }
@@ -776,7 +776,7 @@ def compile_pokemon_dictionary():
                 return [], []
 
             if requirement_type == "WeatherRequirement":
-                return ['make_rule(has_script, "Simple Weather Changer Script")'], []
+                return [('has_script', "Simple Weather Changer Script")], []
 
             if requirement_type == "ObtainedPokemonRequirement" and args:
                 pokemon_name = strip_quotes(args[0])
@@ -810,7 +810,7 @@ def compile_pokemon_dictionary():
                 return [f"make_rule(completed_{quest_function})"], []
 
             if requirement_type == "SpecialEventRequirement" and args:
-                return ['make_rule(has_script, "Infinite Seasonal Events Script")'], []
+                return [('has_seasonal_events',)], []
 
             if requirement_type == "TemporaryBattleRequirement" and args:
                 battle_name = re.sub(r"_(?=\d)", "", functionify(strip_quotes(args[0])))
@@ -2590,25 +2590,145 @@ def compile_pokemon_dictionary():
         print("                ],", file=output)
         print("            },", file=output)
 
+    def parse_make_rule_to_tuple(rule_str):
+        """Convert make_rule(...) string to a tuple."""
+        if not isinstance(rule_str, str) or not rule_str.startswith("make_rule("):
+            return rule_str
+        
+        # Extract the content between make_rule( and )
+        content = rule_str[10:-1]  # Remove 'make_rule(' and ')'
+        
+        # Parse the arguments - split by comma but respect quoted strings
+        args = []
+        current_arg = []
+        in_quotes = False
+        escape_next = False
+        paren_depth = 0
+        
+        for char in content:
+            if escape_next:
+                current_arg.append(char)
+                escape_next = False
+            elif char == '\\':
+                current_arg.append(char)
+                escape_next = True
+            elif char == '"' or char == "'":
+                current_arg.append(char)
+                in_quotes = not in_quotes
+            elif char == '(' and not in_quotes:
+                paren_depth += 1
+                current_arg.append(char)
+            elif char == ')' and not in_quotes:
+                paren_depth -= 1
+                current_arg.append(char)
+            elif char == ',' and not in_quotes and paren_depth == 0:
+                args.append(''.join(current_arg).strip())
+                current_arg = []
+            else:
+                current_arg.append(char)
+        
+        if current_arg:
+            args.append(''.join(current_arg).strip())
+        
+        # Convert string arguments to actual Python values
+        parsed_args = []
+        for arg in args:
+            arg = arg.strip()
+            if arg.startswith('"') and arg.endswith('"'):
+                parsed_args.append(arg[1:-1])
+            elif arg.startswith("'") and arg.endswith("'"):
+                parsed_args.append(arg[1:-1])
+            elif arg == 'True':
+                parsed_args.append(True)
+            elif arg == 'False':
+                parsed_args.append(False)
+            else:
+                try:
+                    parsed_args.append(int(arg))
+                except ValueError:
+                    parsed_args.append(arg)
+        
+        return tuple(parsed_args)
+
     def order_special_terms(terms):
         def priority(term):
+            if isinstance(term, tuple):
+                return 1
             if term.startswith("Has(") or term.startswith("not Has("):
                 return 0
-            if term.startswith("make_rule(has_script,"):
-                return 1
-            return 2
+            if term.startswith("make_rule("):
+                return 2
+            return 3
 
         return sorted(terms, key=priority)
+
+    def format_special_terms(terms):
+        def format_term(term):
+            if isinstance(term, tuple):
+                return str(term)
+            # If it's a string, try to convert make_rule(...) to tuples
+            if isinstance(term, str):
+                # For simple make_rule(...) calls, convert them
+                if term.startswith("make_rule(") and term.endswith(")"):
+                    converted = parse_make_rule_to_tuple(term)
+                    if isinstance(converted, tuple):
+                        return str(converted)
+                # For complex expressions, replace nested make_rule calls
+                elif "make_rule(" in term:
+                    # Find and replace make_rule(...) within the expression
+                    import re as regex_module
+                    def replace_make_rule(match):
+                        return str(parse_make_rule_to_tuple(match.group(0)))
+                    # Match make_rule(...) but be careful with nested parens
+                    result = term
+                    while "make_rule(" in result:
+                        old_result = result
+                        # Find each make_rule call
+                        idx = 0
+                        while idx < len(result):
+                            start = result.find("make_rule(", idx)
+                            if start == -1:
+                                break
+                            # Find matching closing paren
+                            paren_count = 1
+                            pos = start + 10
+                            in_quotes = False
+                            quote_char = None
+                            while pos < len(result) and paren_count > 0:
+                                ch = result[pos]
+                                if in_quotes:
+                                    if ch == quote_char and (pos == 0 or result[pos-1] != '\\'):
+                                        in_quotes = False
+                                elif ch in ('"', "'"):
+                                    in_quotes = True
+                                    quote_char = ch
+                                elif ch == '(':
+                                    paren_count += 1
+                                elif ch == ')':
+                                    paren_count -= 1
+                                pos += 1
+                            if paren_count == 0:
+                                make_rule_str = result[start:pos]
+                                tuple_str = str(parse_make_rule_to_tuple(make_rule_str))
+                                result = result[:start] + tuple_str + result[pos:]
+                                idx = start + len(tuple_str)
+                            else:
+                                break
+                        if result == old_result:
+                            break
+                    return result
+            return term
+        return "[" + ", ".join(format_term(t) for t in order_special_terms(terms)) + "]"
 
     def roamer_requirement_term(requirement):
         requirement_type = requirement["type"]
         args = requirement["args"]
 
         if requirement_type == "SpecialEventRequirement":
-            return 'make_rule(has_script, "Infinite Seasonal Events Script")'
+            return ('has_seasonal_events',)
 
         if requirement_type == "WeatherRequirement":
-            return 'make_rule(has_script, "Simple Weather Changer Script")'
+            return ('has_script', "Simple Weather Changer Script")
 
         if requirement_type == "ClearDungeonRequirement" and len(args) > 1:
             dungeon_match = re.search(
@@ -2634,7 +2754,7 @@ def compile_pokemon_dictionary():
                         nested,
                     )
                     if event_match:
-                        terms.append('make_rule(has_script, "Infinite Seasonal Events Script")')
+                        terms.append(('has_seasonal_events',))
                     elif dungeon_match:
                         dungeon_name = dungeon_match.group(1).replace(chr(92) + chr(39), chr(39))
                         terms.append(f"make_rule({functionify(dungeon_name)}, True)")
@@ -2746,9 +2866,9 @@ def compile_pokemon_dictionary():
                 "SpecialEventRequirement",
                 "SpecialEventRandomRequirement",
             ):
-                terms.append('make_rule(has_script, "Infinite Seasonal Events Script")')
+                terms.append(('has_seasonal_events',))
             elif requirement["type"] == "WeatherRequirement":
-                weather_term = 'make_rule(has_script, "Simple Weather Changer Script")'
+                weather_term = ('has_script', "Simple Weather Changer Script")
                 if weather_term not in terms:
                     terms.append(weather_term)
             elif requirement["type"] == "CustomRequirement":
@@ -2777,10 +2897,10 @@ def compile_pokemon_dictionary():
                         elif badge:
                             terms.append(f"Has({quoted(badge_name(badge.group(1).strip()))})")
                         elif event:
-                            terms.append('make_rule(has_script, "Infinite Seasonal Events Script")')
+                            terms.append(('has_seasonal_events',))
 
                         if re.search(r"\bnew\s+WeatherRequirement\s*\(", nested):
-                            weather_term = 'make_rule(has_script, "Simple Weather Changer Script")'
+                            weather_term = ('has_script', "Simple Weather Changer Script")
                             if weather_term not in terms:
                                 terms.append(weather_term)
 
@@ -3124,23 +3244,21 @@ route = "route"
                                 terms = [
                                     term
                                     for term in boss_special["requirement_terms"]
-                                    if term != dungeon_clear_term and not term.startswith(f"Has({quoted(name)})")
+                                    if term != dungeon_clear_term and not (isinstance(term, str) and term.startswith(f"Has({quoted(name)})"))
                                 ]
                                 terms.append(f"make_rule({functionify(dungeon)}, True, {attack})")
-                                seasonal_term = "make_rule(has_script, 'Infinite Seasonal Events Script')"
+                                seasonal_term = ('has_seasonal_events',)
                                 if boss_special["seasonal_event_requirement"] and seasonal_term not in terms:
                                     terms.append(seasonal_term)
-                                print(
-                                    f"            (Has({quoted(name)}) | {quest_rule}) & "
-                                    f"{' & '.join(order_special_terms(terms))},",
-                                    file=f,
-                                )
+                                terms.insert(0, f"(Has({quoted(name)}) | {quest_rule})")
+                                print(f"            {format_special_terms(terms)},", file=f)
                                 continue
-                            print(
-                                f"            not Has({quoted(name)}) & {quest_rule} & "
-                                f"make_rule({dungeon}, True, {attack}),",
-                                file=f,
-                            )
+                            terms = [
+                                f"not Has({quoted(name)})",
+                                quest_rule,
+                                f"make_rule({dungeon}, True, {attack})",
+                            ]
+                            print(f"            {format_special_terms(terms)},", file=f)
                             continue
 
                         if prepared.get("dungeon_loot_rule"):
@@ -3150,11 +3268,11 @@ route = "route"
                                     f,
                                     special["unprocessed_requirements"],
                                     dungeon=functionify(special["dungeon_name"]),
-                                    rule=" & ".join(special["dungeon_loot_terms"]),
+                                    rule=format_special_terms(special["dungeon_loot_terms"]),
                                 )
                             else:
                                 print(
-                                    f"            {' & '.join(special['dungeon_loot_terms'])},",
+                                    f"            {format_special_terms(special['dungeon_loot_terms'])},",
                                     file=f,
                                 )
                             continue
@@ -3165,24 +3283,26 @@ route = "route"
                                 f,
                                 special["unprocessed_requirements"],
                                 dungeon=functionify(special["dungeon_name"]),
-                                rule=" & ".join(special["dungeon_encounter_terms"]),
+                                rule=format_special_terms(special["dungeon_encounter_terms"]),
                             )
                             continue
 
                         if prepared.get("dungeon_encounter_rule"):
                             terms = prepared["special"]["dungeon_encounter_terms"]
-                            print(f"            {' & '.join(order_special_terms(terms))},", file=f)
+                            print(f"            {format_special_terms(terms)},", file=f)
                             continue
 
                         if prepared.get("gmax_unowned_rule"):
                             special = prepared["special"]
                             if special["quest_step"] is not None:
-                                print(
-                                    f"            (Has({quoted(special['unowned'])}) | make_rule(lair_of_giants{special['quest_step']})) & make_rule(max_lair),",
-                                    file=f,
-                                )
+                                quest_rule = f"make_rule(lair_of_giants{special['quest_step']})"
+                                terms = [
+                                    f"(Has({quoted(special['unowned'])}) | {quest_rule})",
+                                    "make_rule(max_lair)",
+                                ]
+                                print(f"            {format_special_terms(terms)},", file=f)
                                 continue
-                            print("            make_rule(max_lair),", file=f)
+                            print(f"            {format_special_terms(['make_rule(max_lair)'])},", file=f)
                             continue
 
                         if prepared.get("gmax_owned_rule"):
@@ -3197,7 +3317,7 @@ route = "route"
                                 "make_rule(max_lair)",
                             ]
                             print(
-                                f"            ({' & '.join(order_special_terms(terms))}),",
+                                f"            {format_special_terms(terms)},",
                                 file=f,
                             )
                             continue
@@ -3212,7 +3332,7 @@ route = "route"
                                 if term != dungeon_clear_term
                             ]
                             terms.append(f"make_rule({functionify(dungeon)}, True, {attack})")
-                            seasonal_term = 'make_rule(has_script, "Infinite Seasonal Events Script")'
+                            seasonal_term = ('has_seasonal_events',)
                             if special["seasonal_event_requirement"] and seasonal_term not in terms:
                                 terms.append(seasonal_term)
                             if special["unprocessed_requirements"]:
@@ -3220,17 +3340,17 @@ route = "route"
                                     f,
                                     special["unprocessed_requirements"],
                                     dungeon=functionify(dungeon),
-                                    rule=" & ".join(order_special_terms(terms)),
+                                    rule=format_special_terms(terms),
                                 )
                             else:
-                                print(f"            {' & '.join(order_special_terms(terms))},", file=f)
+                                print(f"            {format_special_terms(terms)},", file=f)
                             continue
 
                         if prepared.get("battle_frontier_requirement"):
                             special = prepared["special"]
                             terms = [f"make_rule(battle_frontier, {special['battle_frontier_stage']})"]
                             terms.extend(roamer_requirement_terms(special["requirements"]))
-                            print(f"            {' & '.join(order_special_terms(terms))},", file=f)
+                            print(f"            {format_special_terms(terms)},", file=f)
                             continue
 
                         if prepared.get("region_safari"):
@@ -3241,7 +3361,7 @@ route = "route"
                                 required_pokemon = special["requires_pokemon"]
                                 terms.append(f"Has({quoted(required_pokemon if isinstance(required_pokemon, str) else name)})")
                             terms.extend(roamer_requirement_terms(special.get("requirements", [])))
-                            print(f"            {' & '.join(order_special_terms(terms))},", file=f)
+                            print(f"            {format_special_terms(terms)},", file=f)
                             continue
 
                         if prepared.get("roamer"):
@@ -3249,7 +3369,7 @@ route = "route"
                             region = special["roamer"].replace('"', '\\"')
                             terms = [f"make_rule(roamer, '{region}')"]
                             terms.extend(roamer_requirement_terms(special["requirements"]))
-                            print(f"            {' & '.join(order_special_terms(terms))},", file=f)
+                            print(f"            {format_special_terms(terms)},", file=f)
                             continue
 
                         if "requirements" in prepared:
@@ -3266,7 +3386,7 @@ route = "route"
                         terms = list(prepared["terms"])
                         route_helper = f"any_{special.get('region', 'none')}_route"
                         can_group = (
-                            "make_rule(has_script, 'Infinite Seasonal Events Script')" in prepared["base_terms"]
+                            ('has_seasonal_events',) in prepared["base_terms"]
                             or (
                                 special.get("region") == "alola"
                                 and "make_rule(lets_go_meltan9)" in prepared["base_terms"]
@@ -3295,7 +3415,7 @@ route = "route"
 
                         if prepared["omitted_level_name"]:
                                 print("            # below level omited. Fix client code!", file=f)
-                        print(f"            {' & '.join(order_special_terms(terms))},", file=f)
+                        print(f"            {format_special_terms(terms)},", file=f)
 
                     print("        ],", file=f)
 
