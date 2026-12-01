@@ -105,7 +105,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     def fill_slot_data(self) -> Mapping[str, Any]:
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         attribute_names = [field.name for field in fields(self.options)]
-        return self.options.as_dict(
+        slot_data = self.options.as_dict(
             # *attribute_names
             "goal",
             "dexsanity",
@@ -148,8 +148,20 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "no_gem_upgrades",
             "no_vitamins",
             # "slow_evs",
-            "real_evolution"
+            "real_evolution",
         )
+        slot_data["event_location_counts"] = {
+            'lunar_new_year': 0,
+            'hoopa_day': 0,
+            'easter': 0,
+            'golden_week': 0,
+            'flying_pikachu': 2,
+            'mewtwo_strikes_back': 13,
+            'halloween': 5,
+            'lets_go': 2,
+            'christmas': 9,
+        }
+        return slot_data
 
     def interpret_slot_data(self, slot_data: dict[str, any]):
         #this is called by tools like UT

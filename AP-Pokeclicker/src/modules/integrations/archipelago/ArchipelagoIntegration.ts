@@ -253,7 +253,8 @@ class ArchipelagoIntegrationModule {
             no_gem_upgrades: boolean,
             no_vitamins: boolean,
             // slow_evs: boolean,
-            real_evolution: boolean
+            real_evolution: boolean,
+            event_location_counts: Record<string, number>
 
         };
         let options: GameOptions = {
@@ -289,7 +290,7 @@ class ArchipelagoIntegrationModule {
             no_vitamins: false,
             // slow_evs: false,
             real_evolution: false,
-
+            event_location_counts: {},
         };
 
         // Ensure global runtime flag object exists and supports get/set with event dispatch
@@ -331,6 +332,10 @@ class ArchipelagoIntegrationModule {
             };
         }
         w.APFlags.set('recievedItems', {});
+        // if (!w.APFlags.options) {
+        //     w.APFlags.options = options;
+        //     console.log("#############################Initializing AP flags with options:", options);
+        // }
 
         w.sendLocationCheck = (locationNumber: number, isPokemon: boolean = false) => {
             try {
@@ -435,7 +440,14 @@ class ArchipelagoIntegrationModule {
                 };
             });
 
-            options = await player.fetchSlotData().then(res => res as GameOptions);
+            const receivedOptions = await player.fetchSlotData() as Partial<GameOptions>;
+
+            options = {
+                ...options,
+                ...receivedOptions,
+                event_location_counts: receivedOptions?.event_location_counts ?? {},
+            };
+
             if (options) {
                 // console.log('Game options: ', options);
                 w.APFlags.set('options', options);
@@ -501,6 +513,8 @@ class ArchipelagoIntegrationModule {
                 }
                 
                 // w.APFlags.set('starters', [2, 5, 8, 26]);
+
+                window.dispatchEvent(new Event('ap:flag-changed'));
             }
 
             // Only flush queued location checks if game is ready; otherwise they will be flushed later.
