@@ -4,7 +4,8 @@ from dataclasses import dataclass, fields
 
 
 # Imports of base Archipelago modules must be absolute.
-from worlds.AutoWorld import World
+# from worlds.AutoWorld import World
+from rule_builder.cached_world import CachedRuleBuilderWorld
 
 # Imports of your world's files must be relative.
 from . import generate_basic, items, locations, regions, rules, web_world
@@ -26,11 +27,12 @@ import copy
 # This implementation in particular has the following additional files, each covering one topic:
 # regions.py, locations.py, rules.py, items.py, options.py and web_world.py.
 # It is recommended that you read these in that specific order, then come back to the world class.
-class PokeclickerWorld(World):
+class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     """
     APQuest is a minimal 8bit-era inspired adventure game with grid-like movement.
     Good games don't need more than six checks.
     """
+    rule_caching_enabled = True
 
     debug = False
 
