@@ -33,6 +33,9 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
     if category_name == "Seasonal Events":
         return bool(world.options.include_seasonal_events)
 
+    if category_name == "Event Calendar":
+        return not bool(world.options.use_scripts) and bool(world.options.include_seasonal_events)
+
     if category_name == "Golden Week" or category_name == "Easter":
         return False
     

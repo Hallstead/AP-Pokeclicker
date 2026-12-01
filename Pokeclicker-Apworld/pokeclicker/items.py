@@ -34,7 +34,7 @@ item_table = {
     "Gem Case": ItemData(8, ItemClassification.useful, ['Key Items']),
     "Holo Caster": ItemData(9, ItemClassification.useful, ['Key Items']),
     # "Eon Ticket": ItemData(10, ItemClassification.progression, ['Key Items']),
-    # "Event Calendar": ItemData(11, ItemClassification.progression, ['Key Items']),
+    "Event Calendar": ItemData(11, ItemClassification.progression, ['Key Items', "Event Calendar"]),
     # "DNA Splicers": ItemData(12, ItemClassification.progression, ['Key Items']),
     # "Reins of Unity": ItemData(13, ItemClassification.progression, ['Key Items']),
     # "Pokerus Virus": ItemData(14, ItemClassification.progression, ['Key Items']),
