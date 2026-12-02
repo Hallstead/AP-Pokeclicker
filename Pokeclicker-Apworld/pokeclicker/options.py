@@ -112,9 +112,10 @@ class ProgressiveAutoSafariZone(Toggle):
 class IncludeSeasonalEvents(Toggle):
     """
     Are Seasonal Event locations and Pokemon included in the pool?
-    This option overrides the use_scripts option.
+    If this is enabled, but use_scripts is disabled, the Event Calendar will be added to the pool.
+    Event activation costs are dependant on the overall number of locations in each event.
     """
-    display_name = "Include Seasonal Event Pokemon"
+    display_name = "Include Seasonal Event Locations and Pokemon"
     default = True
 
 class IncludeCodesAsItems(Toggle):
