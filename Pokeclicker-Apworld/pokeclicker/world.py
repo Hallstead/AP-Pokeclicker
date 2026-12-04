@@ -157,6 +157,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             'golden_week': 0,
             'flying_pikachu': 2,
             'mewtwo_strikes_back': 13,
+            'pirates_life': 0,
             'halloween': 5,
             'lets_go': 2,
             'christmas': 9,
