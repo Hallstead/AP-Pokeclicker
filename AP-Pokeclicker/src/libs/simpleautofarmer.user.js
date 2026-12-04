@@ -243,7 +243,6 @@ function initAutoFarm() {
     }
 
     function doReplant() {
-        const berryData = App.game.farming.berryData;
         // Check each tile
         for (let i = 0; i < 25; i++) {
             let plot = App.game.farming.plotList[i];
@@ -254,7 +253,7 @@ function initAutoFarm() {
                     App.game.farming.harvest(i, false);
                     continue;
                 }
-                var timeLeft = berryData[berry].growthTime[4] - plot.age;
+                var timeLeft = plot.berryData.growthTime[4] - plot.age;
                 timeLeft /= (App.game.farming.getGrowthMultiplier() * plot.getGrowthMultiplier());
                 if (timeLeft < 10) {
                     App.game.farming.harvest(i, false);
