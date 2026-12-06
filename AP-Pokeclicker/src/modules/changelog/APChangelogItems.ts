@@ -1,0 +1,22 @@
+import Changelog, { changelogType } from './Changelog';
+import ChangelogUpdate from './ChangelogUpdate';
+
+/**
+ * Add your changes to the top of the changelog. Please do not increase the version number.
+ *
+ * MAJOR - Will stay at 0 during development, 1 after the first public release.
+ * MINOR - Will increment for each feature refactor or large changes to a feature. Primarily this will be new regions added to AP.
+ * PATCH - Increment for small changes, bugfixes, UI changes.
+ */
+const APChangelogItems = [
+    // note that month is 0 indexed
+    // v0.2.3
+    new ChangelogUpdate('v0.2.3', new Date(2026, 7, 30)),
+    new Changelog(changelogType.NEW, 'Added Pokeclicker v0.10.26 support.'),
+    new Changelog(changelogType.NEW, 'Added AP Pokeclicker changelog.'),
+    new Changelog(changelogType.CHANGE, 'Scripts changed to use the new BerryInventory instead of BerryList.'),
+    new Changelog(changelogType.CHANGE, 'Infinite Seasonal Events script updated with pirate event.'),
+
+];
+
+export default APChangelogItems;
