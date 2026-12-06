@@ -315,7 +315,7 @@ def make_pokemon_rule(
         rule = globals()[location]
         for item in item_list:
             rule = rule & can_get_item(item)
-        add_or(rule)
+        add_or(rule & Has(region))
 
     # Shops
     for location, currency in pokemon.get("shops", ()):
@@ -426,6 +426,7 @@ def evolution_rule(evolution_data: dict):
     questline = evolution_data.get("questline", None)
     dungeon_evolution = evolution_data.get("dungeon_evolution", None)
     environment = evolution_data.get("environment", None)
+    event = evolution_data.get("event", None)
 
     evolution_rule = None
             
@@ -449,6 +450,8 @@ def evolution_rule(evolution_data: dict):
     #         add_and(dungeon_evolution)
     # if environment is not None:
     #     add_and(make_rule(can_access_environment, environment))
+    if event is not None:
+        add_and(has_seasonal_events)
     rule = evolution_rule if evolution_rule is not None else False_()
 
     return rule
@@ -716,11 +719,11 @@ rocket_game_corner = celadon_city
 rocket_game_corner_entry = rocket_game_corner & dungeon_attack_needed(5820, 0, False, "Kanto")
 rocket_game_corner_clear = rocket_game_corner & dungeon_attack_needed(5820, 0, True, "Kanto")
 
-pokemon_tower = lavender_town & rocket_game_corner_clear
+pokemon_tower = rock_tunnel_clear & kanto_route_10
 pokemon_tower_entry = pokemon_tower & dungeon_attack_needed(7523, 0, False, "Kanto")
 pokemon_tower_clear = pokemon_tower & dungeon_attack_needed(7523, 0, True, "Kanto")
 
-blue4 = pokemon_tower_clear & has_attack(151990, "Kanto")
+blue4 = rock_tunnel_clear & has_attack(151990, "Kanto")
 
 silph_co = saffron_city & blue4
 silph_co_entry = silph_co & dungeon_attack_needed(10515, 0, False, "Kanto")
@@ -1119,6 +1122,7 @@ ITEM_TYPES = {
     'Dark Gems': False_(),
     'Steel Gems': False_(),
     'Fairy Gems': False_(),
+    'Relic Gold': has_seasonal_events
 }
 
 def can_get_item(item_type: str):
