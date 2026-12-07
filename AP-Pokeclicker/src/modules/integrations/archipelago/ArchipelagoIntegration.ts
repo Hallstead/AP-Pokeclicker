@@ -553,7 +553,7 @@ class ArchipelagoIntegrationModule {
             Notifier.notify({
                 message: 'Archipelago: disconnected from server. Location checks will be queued until you reconnect.',
                 type: NotificationConstants.NotificationOption.danger,
-                timeout: 15000,
+                timeout: GameConstants.DAY,
             });
             // (window as any).apLoginFromSaveSelector();
         });
