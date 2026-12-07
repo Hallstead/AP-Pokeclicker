@@ -795,6 +795,8 @@ new_island = has_seasonal_events
 new_island_entry = new_island & dungeon_attack_needed(18500, 0, False, "Kanto")
 new_island_clear = new_island & dungeon_attack_needed(18500, 0, True, "Kanto")
 
+gyarados_galleon = Has("Kanto") & has_seasonal_events 
+
 
 client_island = Has("Volcano Badge")
 treasure_beach = Has("Volcano Badge")
@@ -812,6 +814,8 @@ fighting_dojo = (Has("Rainbow Badge") | rocket_game_corner_clear) & has_attack(2
 ash_ketchum_new_island = new_island_clear & has_attack(454992, "Kanto")
 
 santa_jynx1 = has_seasonal_events & bills_house & has_attack(10048, "Kanto")
+
+gyarados_crew = has_seasonal_events & has_attack(556611, "Kanto")
 
 ash_ketchum_kanto = Has("Kanto Elite Champion Badge") & has_attack(737710, "Kanto")
 
