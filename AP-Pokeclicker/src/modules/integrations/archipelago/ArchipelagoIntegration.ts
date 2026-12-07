@@ -139,11 +139,14 @@ class ArchipelagoIntegrationModule {
         }
     }
 
-    public applyChallengeOverridesFromOptions() {
+    public async applyChallengeOverridesFromOptions() {
         try {
             // Challenge options may only be selected before the player starts a save.
             // Preserve challenge state when connecting to an existing game.
-            if (player.regionStarters[GameConstants.Region.kanto]() !== GameConstants.Starter.None) {
+            // if (player.regionStarters[GameConstants.Region.kanto]() !== GameConstants.Starter.None) {
+            //     return;
+            // }
+            if (await (window as any).getItem('challengesSet') === 'true') {
                 return;
             }
 
@@ -157,6 +160,7 @@ class ArchipelagoIntegrationModule {
             App.game.challenges.list.disableVitamins.active(!!(window as any).APFlags.get('no_vitamins'));
             // App.game.challenges.list.slowEVs.active(!!(window as any).APFlags.get('slow_evs'));
             App.game.challenges.list.realEvolutions.active(!!(window as any).APFlags.get('real_evolution'));
+            await (window as any).setItem('challengesSet', 'true');
         } catch (e) {
             this.lastError = e;
             try { console.error('Failed to apply AP challenge overrides:', e); } catch (_) { }
@@ -201,7 +205,7 @@ class ArchipelagoIntegrationModule {
         }
     }
 
-    private onGameLoaded() {
+    public onGameLoaded() {
         this.applyStartingLevelOverridesFromOptions();
         this.applyChallengeOverridesFromOptions();
     }
@@ -942,7 +946,7 @@ class ArchipelagoIntegrationModule {
         }
 
         // Do not skip these when gameReady was already set (e.g. reconnects).
-        this.onGameLoaded();
+        // this.onGameLoaded();
     }
 
     private flushQueuedItems() {
@@ -982,6 +986,7 @@ if (typeof window !== 'undefined') {
     (window as any).ArchipelagoIntegrationModule = instance;
     window.addEventListener('ap:game-initialized', () => {
         // instance.applyChallengeOverridesFromOptions();
+        instance.onGameLoaded();
     });
     // debug helper to inspect last error quickly
     (window as any).__AP_INTEGRATION_DEBUG = {
