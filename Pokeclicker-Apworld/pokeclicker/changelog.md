@@ -1,0 +1,10 @@
+# v0.2.2
+## Added Features:
+- Added Changelog
+- Added Locations for the A Pirate's Life event for Kanto
+
+## Updates:
+- Updated Blue 4 and Pokemon Tower requirements.
+
+## Fixed Defects:
+- 
