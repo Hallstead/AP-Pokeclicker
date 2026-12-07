@@ -5067,6 +5067,9 @@ POKEMON_RULES = {
         dungeons: [
             'pirate_island',
         ],
+        special: [
+            [('has_seasonal_events',), ('any_kanto_route',)],
+        ],
     },
     'Gyarados': {
         native_region: 'Kanto',
@@ -12812,6 +12815,41 @@ POKEMON_RULES = {
             },
         ],
     },
+    'Captain Lucario': {
+        native_region: 'Sinnoh',
+        special: [
+            [('has_seasonal_events',), ('sinnoh_route_201',)],
+            [('has_seasonal_events',), ('sinnoh_route_202',)],
+            [('has_seasonal_events',), ('sinnoh_route_203',)],
+            [('has_seasonal_events',), ('sinnoh_route_204',)],
+            [('has_seasonal_events',), ('sinnoh_route_205',)],
+            [('has_seasonal_events',), ('sinnoh_route_206',)],
+            [('has_seasonal_events',), ('sinnoh_route_207',)],
+            [('has_seasonal_events',), ('sinnoh_route_208',)],
+            [('has_seasonal_events',), ('sinnoh_route_209',)],
+            [('has_seasonal_events',), ('sinnoh_route_210',)],
+            [('has_seasonal_events',), ('sinnoh_route_215',)],
+            [('has_seasonal_events',), ('sinnoh_route_214',)],
+            [('has_seasonal_events',), ('sinnoh_route_213',)],
+            [('has_seasonal_events',), ('sinnoh_route_212',)],
+            [('has_seasonal_events',), ('sinnoh_route_211',)],
+            [('has_seasonal_events',), ('sinnoh_route_218',)],
+            [('has_seasonal_events',), ('sinnoh_route_216',)],
+            [('has_seasonal_events',), ('sinnoh_route_217',)],
+            [('has_seasonal_events',), ('sinnoh_route_219',)],
+            [('has_seasonal_events',), ('sinnoh_route_220',)],
+            [('has_seasonal_events',), ('sinnoh_route_221',)],
+            [('has_seasonal_events',), ('sinnoh_route_222',)],
+            [('has_seasonal_events',), ('sinnoh_route_223',)],
+            [('has_seasonal_events',), ('sinnoh_route_224',)],
+            [('has_seasonal_events',), ('sinnoh_route_225',)],
+            [('has_seasonal_events',), ('sinnoh_route_226',)],
+            [('has_seasonal_events',), ('sinnoh_route_227',)],
+            [('has_seasonal_events',), ('sinnoh_route_228',)],
+            [('has_seasonal_events',), ('sinnoh_route_229',)],
+            [('has_seasonal_events',), ('sinnoh_route_230',)],
+        ],
+    },
     'Hippopotas': {
         native_region: 'Sinnoh',
         routes: {
@@ -15271,6 +15309,13 @@ POKEMON_RULES = {
         dungeons: [
             'icepeak_cavern',
             'turnback_cave',
+        ],
+    },
+    'Zorua (Pirate)': {
+        native_region: 'Unova',
+        trades: [
+            ('gyarados_galleon', ['Relic Gold']),
+            ('pirate_island', ['Relic Gold']),
         ],
     },
     'Zoroark': {
@@ -19397,6 +19442,12 @@ POKEMON_RULES = {
             [('has_script', 'Simple Weather Changer Script'), ('watchtower_ruins',)],
         ],
     },
+    'Bounsweet (Pirate)': {
+        native_region: 'Alola',
+        special: [
+            [('has_seasonal_events',), ('any_alola_route',)],
+        ],
+    },
     'Steenee': {
         native_region: 'Alola',
         dungeons: [
@@ -19421,7 +19472,7 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            [Has('Steenee (Pirate)'), ('region_safari', 'Kalos')],
+            [('has_seasonal_events',), ('any_alola_route',)],
         ],
     },
     'Tsareena': {
@@ -20235,6 +20286,22 @@ POKEMON_RULES = {
             [Has('Scorbunny'), ('region_safari', 'Kalos')],
         ],
     },
+    'Scorbunny (Pirate)': {
+        native_region: 'Galar',
+        special: [
+            [('has_seasonal_events',), ('galar_route_1',)],
+            [('has_seasonal_events',), ('galar_route_2',)],
+            [('has_seasonal_events',), ('galar_route_3',)],
+            [('has_seasonal_events',), ('galar_route_4',)],
+            [('has_seasonal_events',), ('galar_route_5',)],
+            [('has_seasonal_events',), ('galar_route_6',)],
+            [('has_seasonal_events',), ('galar_route_7',)],
+            [('has_seasonal_events',), ('galar_route_8',)],
+            [('has_seasonal_events',), ('galar_route_2_lakeside',)],
+            [('has_seasonal_events',), ('galar_route_9',)],
+            [('has_seasonal_events',), ('galar_route_10',)],
+        ],
+    },
     'Raboot': {
         native_region: 'Galar',
         evolution: [
@@ -20256,7 +20323,17 @@ POKEMON_RULES = {
             },
         ],
         special: [
-            [Has('Raboot (Pirate)'), ('region_safari', 'Kalos')],
+            [('has_seasonal_events',), ('galar_route_1',)],
+            [('has_seasonal_events',), ('galar_route_2',)],
+            [('has_seasonal_events',), ('galar_route_3',)],
+            [('has_seasonal_events',), ('galar_route_4',)],
+            [('has_seasonal_events',), ('galar_route_5',)],
+            [('has_seasonal_events',), ('galar_route_6',)],
+            [('has_seasonal_events',), ('galar_route_7',)],
+            [('has_seasonal_events',), ('galar_route_8',)],
+            [('has_seasonal_events',), ('galar_route_2_lakeside',)],
+            [('has_seasonal_events',), ('galar_route_9',)],
+            [('has_seasonal_events',), ('galar_route_10',)],
         ],
     },
     'Cinderace': {
