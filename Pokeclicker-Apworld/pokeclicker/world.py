@@ -150,6 +150,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "slow_evs",
             "real_evolution",
         )
+        
         slot_data["event_location_counts"] = {
             'lunar_new_year': 0,
             'hoopa_day': 0,
@@ -157,7 +158,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             'golden_week': 0,
             'flying_pikachu': 2,
             'mewtwo_strikes_back': 13,
-            'pirates_life': 0,
+            'pirates_life': 4,
             'halloween': 5,
             'lets_go': 2,
             'christmas': 9,
