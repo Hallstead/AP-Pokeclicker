@@ -1313,6 +1313,14 @@ def compile_pokemon_dictionary():
                     trader_locations[trader_id].append(town_name)
 
         trades = {}
+
+        def trade_requirement(deal_args):
+            match = re.search(r"\btradeRequirement\s*:\s*new\s+ObtainedPokemonRequirement\s*\(\s*'((?:\\'|[^'])*)'\s*(?:,\s*false\s*)?\)", deal_args)
+            if match:
+                return match.group(1).replace("\\'", "'")
+            if re.search(r"\btradeRequirement\s*:", deal_args):
+                raise ValueError(f"Unsupported Pokemon trade requirement: {deal_args}")
+            return None
         
         # First, extract inlined GenericDeal arrays (ko.observableArray([...]))
         list_marker = re.compile(r"GenericDeal\.list\.(\w+)\s*=\s*ko\.observableArray\(\[")
@@ -1380,9 +1388,10 @@ def compile_pokemon_dictionary():
                             continue
 
                         if cost_items:
+                            required_pokemon = trade_requirement(deal_args)
                             # Add trade for each location where this trader appears
                             for location in locations:
-                                trade = (location, cost_items)
+                                trade = (location, cost_items, required_pokemon)
                                 if trade not in trades.setdefault(item_name, []):
                                     trades[item_name].append(trade)
 
@@ -1463,10 +1472,11 @@ def compile_pokemon_dictionary():
                             continue
 
                         if cost_items:
+                            required_pokemon = trade_requirement(deal_args)
                             # If we have known locations for this trader, use them
                             if locations:
                                 for location in locations:
-                                    trade = (location, cost_items)
+                                    trade = (location, cost_items, required_pokemon)
                                     if trade not in trades.setdefault(item_name, []):
                                         trades[item_name].append(trade)
                             # Otherwise extract region requirement for location determination
@@ -1478,7 +1488,7 @@ def compile_pokemon_dictionary():
                                 if region_match:
                                     region_name = region_match.group(1).lower()
                                     deal_location = f"{trader_id}_{region_name}"
-                                    trade = (deal_location, cost_items)
+                                    trade = (deal_location, cost_items, required_pokemon)
                                     if trade not in trades.setdefault(item_name, []):
                                         trades[item_name].append(trade)
 
@@ -3186,11 +3196,13 @@ route = "route"
 
                         if field == "trades":
                             print(f"        {field}: [", file=f)
-                            for location, item_names in value:
+                            for trade in value:
+                                location, item_names = trade[:2]
                                 if isinstance(item_names, str):
                                     item_names = [item_names]
                                 items = "[" + ", ".join(quoted(item) for item in item_names) + "]"
-                                print(f"            ({quoted(functionify(location))}, {items}),", file=f)
+                                requirement = f", Has({quoted(trade[2])})" if len(trade) > 2 and trade[2] else ""
+                                print(f"            ({quoted(functionify(location))}, {items}{requirement}),", file=f)
                             print("        ],", file=f)
                             continue
 

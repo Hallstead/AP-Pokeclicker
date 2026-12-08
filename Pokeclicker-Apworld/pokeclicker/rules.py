@@ -309,12 +309,15 @@ def make_pokemon_rule(
             add_or(battle)
 
     # Trades
-    for location, item_list in pokemon.get("trades", ()):
+    for trade in pokemon.get("trades", ()):
+        location, item_list = trade[:2]
         if location not in globals():
             continue
         rule = globals()[location]
         for item in item_list:
             rule = rule & can_get_item(item)
+        if len(trade) > 2:
+            rule = rule & trade[2]
         add_or(rule & Has(region))
 
     # Shops

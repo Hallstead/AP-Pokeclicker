@@ -7,4 +7,4 @@
 - Updated Blue 4 and Pokemon Tower requirements.
 
 ## Fixed Defects:
-- 
+- Fixed Fossil Evolution Pokemon not being needed first for trades.

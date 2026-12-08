@@ -5350,7 +5350,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('cinnabar_island', ['Helix Fossil']),
+            ('cinnabar_island', ['Helix Fossil'], Has('Omastar')),
         ],
         special: [
             [Has('Omastar'), ('roaring_sea_caves', True, 160924440)],
@@ -5375,7 +5375,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('cinnabar_island', ['Dome Fossil']),
+            ('cinnabar_island', ['Dome Fossil'], Has('Kabutops')),
         ],
         special: [
             [Has('Kabutops'), ('roaring_sea_caves', True, 160924440)],
@@ -10337,7 +10337,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('rustboro_city', ['Root Fossil']),
+            ('rustboro_city', ['Root Fossil'], Has('Cradily')),
         ],
     },
     'Anorith': {
@@ -10358,7 +10358,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('rustboro_city', ['Claw Fossil']),
+            ('rustboro_city', ['Claw Fossil'], Has('Armaldo')),
         ],
         special: [
             [Has('Armaldo'), ('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
@@ -11642,7 +11642,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('oreburgh_city', ['Skull Fossil']),
+            ('oreburgh_city', ['Skull Fossil'], Has('Rampardos')),
         ],
     },
     'Shieldon': {
@@ -11660,7 +11660,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('oreburgh_city', ['Armor Fossil']),
+            ('oreburgh_city', ['Armor Fossil'], Has('Bastiodon')),
         ],
     },
     'Burmy (Plant)': {
@@ -15214,7 +15214,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('nacrene_city', ['Cover Fossil']),
+            ('nacrene_city', ['Cover Fossil'], Has('Carracosta')),
         ],
         special: [
             [Has('Carracosta'), ('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
@@ -15238,7 +15238,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('nacrene_city', ['Plume Fossil']),
+            ('nacrene_city', ['Plume Fossil'], Has('Archeops')),
         ],
         special: [
             [Has('Archeops'), ('path_to_the_peak',)],
@@ -18154,7 +18154,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('ambrette_town', ['Jaw Fossil']),
+            ('ambrette_town', ['Jaw Fossil'], Has('Tyrantrum')),
         ],
         special: [
             [Has('Tyrantrum'), ('ballimere_lake',)],
@@ -18181,7 +18181,7 @@ POKEMON_RULES = {
             },
         ],
         trades: [
-            ('ambrette_town', ['Sail Fossil']),
+            ('ambrette_town', ['Sail Fossil'], Has('Aurorus')),
         ],
         special: [
             [Has('Aurorus'), ('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
