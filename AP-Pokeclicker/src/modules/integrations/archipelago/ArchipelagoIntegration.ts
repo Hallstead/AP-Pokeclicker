@@ -28,6 +28,7 @@ class ArchipelagoIntegrationModule {
     private client: any = null;
     private player: APPlayer = null;
     public connected = false;
+    public disconnected = true;
     public lastError: any = null;
     // Queue outbound location checks until we're connected
     private pendingLocationChecks: number[] = [];
@@ -347,6 +348,12 @@ class ArchipelagoIntegrationModule {
                     console.warn('[ArchipelagoModule] Ignoring invalid LocationCheck id:', locationNumber);
                     return;
                 }
+                if (isPokemon) {
+                    if (locationNumber % 1 !== 0) {
+                        locationNumber = locationNumber * 100 + 3000;
+                    }
+                    locationNumber += 2000;
+                }
                 if (!this.client) {
                     console.warn('[ArchipelagoModule] Client not initialized yet; queuing LocationCheck', locationNumber);
                     this.pendingLocationChecks.push(locationNumber);
@@ -357,12 +364,6 @@ class ArchipelagoIntegrationModule {
                     console.warn('[ArchipelagoModule] Not ready (connection/game); queuing LocationCheck', locationNumber);
                     this.pendingLocationChecks.push(locationNumber);
                     return;
-                }
-                if (isPokemon) {
-                    if (locationNumber % 1 !== 0) {
-                        locationNumber = locationNumber * 100 + 3000;
-                    }
-                    locationNumber += 2000;
                 }
                 if (!this.client.room.checkedLocations.includes(locationNumber)) {
                     this.client.socket.send({ cmd: 'LocationChecks', locations: [locationNumber] });
@@ -547,15 +548,24 @@ class ArchipelagoIntegrationModule {
             }
 
         });
+        
+        this.client.socket.on('connected', () => {
+            this.disconnected = false;
+        });
 
         this.client.socket.on('disconnected', async () => {
-            this.connected = false;
-            Notifier.notify({
-                message: 'Archipelago: disconnected from server. Location checks will be queued until you reconnect.',
-                type: NotificationConstants.NotificationOption.danger,
-                timeout: GameConstants.DAY,
-            });
-            // (window as any).apLoginFromSaveSelector();
+            this.disconnected = true;
+            while (this.disconnected) {
+                if (await Notifier.warning({
+                    title: 'Disconnected',
+                    message: 'Your client has lost connection to the server. Location checks will be queued until you reconnect.',
+                    type: NotificationConstants.NotificationOption.danger,
+                    confirm: 'Reconnect',
+                })) {
+                    (window as any).apLoginFromSaveSelector();
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                }
+            }
         });
 
         // add item handler

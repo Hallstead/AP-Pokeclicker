@@ -17,7 +17,7 @@ const APChangelogItems = [
     new Changelog(changelogType.CHANGE, 'Scripts changed to use the new BerryInventory instead of BerryList.'),
     new Changelog(changelogType.CHANGE, 'Infinite Seasonal Events script updated with pirate event.'),
     new Changelog(changelogType.CHANGE, 'Added auto catch wanderers to Simple Auto Farmer script.'),
-    new Changelog(changelogType.CHANGE, 'Disconnected notification now stays visible for a day.'),
+    new Changelog(changelogType.CHANGE, 'Disconnected notification now has a button to reconnect.'),
     new Changelog(changelogType.FIXED, 'Delayed post-initialized code activation to prevent race conditions.')
 ];
 
