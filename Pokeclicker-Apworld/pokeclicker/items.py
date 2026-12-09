@@ -377,6 +377,7 @@ item_table = {
     "Mega Charizard Y": ItemData(5602, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
     "Gigantamax Charizard": ItemData(5603, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
     "Charizard (Clone)": ItemData(5604, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
+    "Captain Charizard": ItemData(5605, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Seasonal Events', 'A Pirate\'s Life']),
     "Squirtle (Clone)": ItemData(5701, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Roaming Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
     "Squad Leader Squirtle": ItemData(5702, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Johto Pokemon', 'Johto Alt Pokemon']),
     "Wartortle (Clone)": ItemData(5801, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
@@ -535,7 +536,9 @@ item_table = {
     "Magikarp Violet Raindrops": ItemData(17930, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Roaming Pokemon', 'Not Implemented']),
     "Magikarp Saucy Violet": ItemData(17931, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Not Implemented']),
     "Magikarp (Feebas)": ItemData(17932, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented']),
+    "Magikarp (Pirate)": ItemData(17933, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'A Pirate\'s Life']),
     "Mega Gyarados": ItemData(18001, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
+    "Gyarados (Captain)": ItemData(18002, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'A Pirate\'s Life']),
     "Gigantamax Lapras": ItemData(18101, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
     "Ditto (Magikarp)": ItemData(18201, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented']),
     "Gigantamax Eevee": ItemData(18301, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
@@ -944,6 +947,7 @@ def handle_goal(world: PokeclickerWorld):
 def set_place_items(world: PokeclickerWorld):
     # Early Town Map
     world.multiworld.early_items[world.player]["Town Map"] = world.options.early_town_map
+    world.multiworld.early_items[world.player]["Dungeon Ticket"] = True
 
     # Dexsanity
     if world.options.dexsanity.value == 2: # Per Region
