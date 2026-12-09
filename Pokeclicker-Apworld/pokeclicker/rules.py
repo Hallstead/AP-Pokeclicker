@@ -702,7 +702,7 @@ digletts_cave_entry = digletts_cave & dungeon_attack_needed(2962, 0, False, "Kan
 digletts_cave_clear = digletts_cave & dungeon_attack_needed(2962, 0, True, "Kanto")
 kanto_route_9 = vermilion_city & blue3 & Has("Cascade Badge")
 
-power_plant = kanto_route_9
+power_plant = Has("Soul Badge") & kanto_route_9
 power_plant_entry = power_plant & dungeon_attack_needed(13507, 0, False, "Kanto")
 power_plant_clear = power_plant & dungeon_attack_needed(13507, 0, True, "Kanto")
 

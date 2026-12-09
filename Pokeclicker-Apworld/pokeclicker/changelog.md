@@ -8,3 +8,4 @@
 
 ## Fixed Defects:
 - Fixed Fossil Evolution Pokemon not being needed first for trades.
+- Fixed Power Plant missing Soul Badge requirement.
