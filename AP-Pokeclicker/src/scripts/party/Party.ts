@@ -75,14 +75,20 @@ class Party implements Feature, TmpPartyType {
         const isShadow = shadow === GameConstants.ShadowStatus.Shadow;
         // Capture pre-increment stats to determine first capture
         const prevCaptured = +(App.game.statistics.pokemonCaptured[id]?.() ?? 0);
-        let dexsanity = !!(window as any)?.APFlags?.dexsanity;
-        if (dexsanity && id % 1 !== 0 && !(window as any)?.APFlags?.options.include_alt_pokemon) {
-            dexsanity = false; // Disable Dexsanity for alt forms and seasonal event pokemon
-        } else if (dexsanity && id === 54.01) {
-            dexsanity = false; // Disable Dexsanity for this specific Pokémon (id 54.01)
-        } else if (dexsanity && id >= 252) {
-            dexsanity = false; // Disable Dexsanity for Pokémon with ID greater than 251
+        const allLocations = (window as any)?.APFlags?.allLocations;
+        let apID = id;
+        if (apID % 1 !== 0) {
+            apID = apID * 100 + 3000;
         }
+        apID += 2000;
+        const recieved = !allLocations.includes(apID);
+        // if (dexsanity && id % 1 !== 0 && !(window as any)?.APFlags?.options.include_alt_pokemon) {
+        //     dexsanity = false; // Disable Dexsanity for alt forms and seasonal event pokemon
+        // } else if (dexsanity && id === 54.01) {
+        //     dexsanity = false; // Disable Dexsanity for this specific Pokémon (id 54.01)
+        // } else if (dexsanity && id >= 252) {
+        //     dexsanity = false; // Disable Dexsanity for Pokémon with ID greater than 251
+        // }
 
         PokemonHelper.incrementPokemonStatistics(id, GameConstants.PokemonStatisticsType.Captured, shiny, gender, shadow);
 
@@ -103,14 +109,14 @@ class Party implements Feature, TmpPartyType {
         } else {
             // Create a new party entry
             const created = PokemonFactory.generatePartyPokemon(id, shiny, gender, shadow);
-            created.received = dexsanity ? false : true;
+            created.received = recieved;
             created.caught = true;
             this._caughtPokemon.push(created);
             this._caughtPokemon.sort((a, b) => a.id - b.id);
         }
 
         // Send location check on first capture under Dexsanity (applies to evolutions and normal captures)
-        if (dexsanity) {
+        if (!recieved) {
             (window as any).sendLocationCheck(id, true);
         }
 

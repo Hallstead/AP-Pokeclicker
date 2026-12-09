@@ -18,7 +18,8 @@ const APChangelogItems = [
     new Changelog(changelogType.CHANGE, 'Infinite Seasonal Events script updated with pirate event.'),
     new Changelog(changelogType.CHANGE, 'Added auto catch wanderers to Simple Auto Farmer script.'),
     new Changelog(changelogType.CHANGE, 'Disconnected notification now has a button to reconnect.'),
-    new Changelog(changelogType.FIXED, 'Delayed post-initialized code activation to prevent race conditions.')
+    new Changelog(changelogType.CHANGE, 'Made it so all pokemon that do not have a capture location are added to the party when caught.'),
+    new Changelog(changelogType.FIXED, 'Delayed post-initialized code activation to prevent race conditions.'),
 ];
 
 export default APChangelogItems;

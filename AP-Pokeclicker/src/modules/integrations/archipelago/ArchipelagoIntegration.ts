@@ -336,6 +336,7 @@ class ArchipelagoIntegrationModule {
                 try { return w.APFlags[key]; } catch (_) { return undefined; }
             };
         }
+        w.APFlags.set('allLocations', []);
         w.APFlags.set('recievedItems', {});
         // if (!w.APFlags.options) {
         //     w.APFlags.options = options;
@@ -517,6 +518,7 @@ class ArchipelagoIntegrationModule {
                     w.APFlags.set('real_evolution', !!options.real_evolution);
                 }
                 
+                w.APFlags.set('allLocations', this.client.room.allLocations);
                 // w.APFlags.set('starters', [2, 5, 8, 26]);
 
                 window.dispatchEvent(new Event('ap:flag-changed'));
