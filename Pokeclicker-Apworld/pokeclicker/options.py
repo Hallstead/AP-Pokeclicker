@@ -304,6 +304,13 @@ class EarlyTownMap(Toggle):
     display_name = "Early Town Map"
     default = False
 
+class EarlyDungeonTicket(Toggle):
+    """
+    Determines if a Dungeon Ticket is forced early.
+    """
+    display_name = "Early Dungeon Ticket"
+    default = False
+
 class MysteryEggInLogic(Toggle):
     """
     Are Mystery Eggs considered in logic for obtaining Pokemon?
@@ -463,6 +470,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     # wanderer_base_catch_rate: WandererBaseCatchRate
     starter_logic: StarterLogic
     early_town_map: EarlyTownMap
+    early_dungeon_ticket: EarlyDungeonTicket
     mystery_egg_in_logic: MysteryEggInLogic
     clicks_per_second: ClicksPerSecond
     dungeon_logic: DungeonLogic
@@ -493,7 +501,7 @@ option_groups = [
     ),
     OptionGroup(
         "Logic Options",
-        [StarterLogic, EarlyTownMap, MysteryEggInLogic, ClicksPerSecond, DungeonLogic, SafariZoneLogic],
+        [StarterLogic, EarlyTownMap, EarlyDungeonTicket, MysteryEggInLogic, ClicksPerSecond, DungeonLogic, SafariZoneLogic],
     ),
     OptionGroup(
         "Challenges",

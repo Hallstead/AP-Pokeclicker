@@ -947,7 +947,15 @@ def handle_goal(world: PokeclickerWorld):
 def set_place_items(world: PokeclickerWorld):
     # Early Town Map
     world.multiworld.early_items[world.player]["Town Map"] = world.options.early_town_map
-    world.multiworld.early_items[world.player]["Dungeon Ticket"] = True
+
+    # Early Dungeon Ticket
+    if world.options.early_dungeon_ticket:
+        if world.options.dexsanity.value == 4:
+            world.multiworld.early_items[world.player]["Dungeon Ticket"] = world.options.early_dungeon_ticket
+        else:
+            locations = ["Blue 1", "Purchase the Dungeon Ticket in Viridian City"]
+            location_name = world.random.choice(locations)
+            world.location_data[location_name].place_item = "Dungeon Ticket"
 
     # Dexsanity
     if world.options.dexsanity.value == 2: # Per Region

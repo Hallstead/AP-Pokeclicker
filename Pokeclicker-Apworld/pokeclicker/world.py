@@ -134,6 +134,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "wanderer_base_catch_rate",
             "starter_logic",
             "early_town_map",
+            "early_dungeon_ticket",
             "mystery_egg_in_logic",
             "clicks_per_second",
             "dungeon_logic",
