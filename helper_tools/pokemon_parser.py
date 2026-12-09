@@ -16,7 +16,7 @@ DUNGEONS_PATH = PROJECT_DIR / "src" / "scripts" / "dungeons" / "Dungeon.ts"
 BATTLE_FRONTIER_MILESTONES_PATH = PROJECT_DIR / "src" / "scripts" / "battleFrontier" / "BattleFrontierMilestones.ts"
 ROAMING_PATH = PROJECT_DIR / "src" / "modules" / "pokemons" / "RoamingPokemonList.ts"
 BERRY_PATH = PROJECT_DIR / "src" / "modules" / "farming" / "Berry.ts"
-FARMING_PATH = PROJECT_DIR / "src" / "scripts" / "farming" / "Farming.ts"
+BERRYLIST_PATH = PROJECT_DIR / "src" / "modules" / "farming" / "BerryList.ts"
 BERRY_DEAL_PATH = PROJECT_DIR / "src" / "scripts" / "farming" / "BerryDeal.ts"
 TOWN_LIST_PATH = PROJECT_DIR / "src" / "scripts" / "towns" / "TownList.ts"
 ITEM_LIST_PATH = PROJECT_DIR / "src" / "modules" / "items" / "ItemList.ts"
@@ -1554,9 +1554,9 @@ def compile_pokemon_dictionary():
 
         return trades
 
-    def extract_farm_wanderers(berry_ts_path, farming_ts_path, pokemon_names):
+    def extract_farm_wanderers(berry_ts_path, berry_list_ts_path, pokemon_names):
         berry_text = read_source(berry_ts_path)
-        farming_text = read_source(farming_ts_path)
+        berry_list_text = read_source(berry_list_ts_path)
 
         wanderers = {}
 
@@ -1588,12 +1588,12 @@ def compile_pokemon_dictionary():
 
         search_pos = 0
         while True:
-            berry_start = farming_text.find("new Berry(", search_pos)
+            berry_start = berry_list_text.find("new Berry(", search_pos)
             if berry_start == -1:
                 break
 
-            open_paren = farming_text.find("(", berry_start)
-            args_text, close_paren = extract_matching(farming_text, open_paren, "(", ")")
+            open_paren = berry_list_text.find("(", berry_start)
+            args_text, close_paren = extract_matching(berry_list_text, open_paren, "(", ")")
             if close_paren == -1:
                 break
 
@@ -2138,7 +2138,7 @@ def compile_pokemon_dictionary():
     DUNGEON_ENCOUNTERS = extract_dungeon_encounters(DUNGEONS_PATH, set(POKEMON_ORDER))
     BATTLE_FRONTIER_POKEMON = extract_battle_frontier_pokemon(BATTLE_FRONTIER_MILESTONES_PATH, set(POKEMON_ORDER))
     ROAMERS = extract_roamers(ROAMING_PATH)
-    FARM_WANDERERS = extract_farm_wanderers(BERRY_PATH, FARMING_PATH, set(POKEMON_ORDER))
+    FARM_WANDERERS = extract_farm_wanderers(BERRY_PATH, BERRYLIST_PATH, set(POKEMON_ORDER))
     BERRY_TRADES = extract_berry_trades(BERRY_DEAL_PATH, set(POKEMON_ORDER))
     SHOPS = extract_shop_pokemon(TOWN_LIST_PATH, ITEM_LIST_PATH, set(POKEMON_ORDER))
     GEM_SHOPS = extract_gem_shop_pokemon(GEM_DEAL_PATH, TOWN_LIST_PATH, ITEM_LIST_PATH, set(POKEMON_ORDER))
@@ -2194,6 +2194,7 @@ def compile_pokemon_dictionary():
             "water": [],
             "headbutt": [],
             "special": [],
+            "unconditional_special": [],
             "weather_land": False,
             "region": region_match.group(1).lower() if region_match else None,
         }
@@ -2256,10 +2257,12 @@ def compile_pokemon_dictionary():
             pokemon_list_match = re.search(r"new SpecialRoutePokemon\(\s*\[", special_block)
 
             if pokemon_list_match:
+                args = split_top_level(special_block[open_paren - special_start + 1:-1])
+                requirement = args[1] if len(args) > 1 else ""
                 open_bracket = special_block.find("[", pokemon_list_match.start())
                 content = extract_bracket_content(special_block, open_bracket)
                 special_pokemon = extract_pokemon_names(content)
-                requirement_calls = extract_requirement_calls(special_block)
+                requirement_calls = extract_requirement_calls(requirement)
                 requirements = [
                     {
                         "type": call["type"],
@@ -2271,15 +2274,17 @@ def compile_pokemon_dictionary():
                     for call in requirement_calls
                     if call["type"] != "DayOfWeekRequirement"
                 ]
-                is_weather = re.search(r"\bnew\s+WeatherRequirement\s*\(", special_block) is not None
+                is_weather = re.search(r"\bnew\s+WeatherRequirement\s*\(", requirement) is not None
                 is_day = any(call["type"] == "DayOfWeekRequirement" for call in requirement_calls)
                 routes[route]["weather_land"] |= any(
                     call["type"] == "WeatherRequirement" for call in requirement_calls
                 )
 
                 for name in special_pokemon:
-                    if is_day and not is_weather and name not in routes[route]["land"]:
+                    if is_day and not requirements and name not in routes[route]["land"]:
                         routes[route]["land"].append(name)
+                    elif not requirements and requirement in ("", "undefined", "null"):
+                        routes[route]["unconditional_special"].append(name)
 
                     if requirements:
                         special = {
@@ -2367,6 +2372,9 @@ def compile_pokemon_dictionary():
         else:
             for name in water:
                 add_pokemon(name, functionify(route), "land")
+
+        for name in encounters["unconditional_special"]:
+            add_pokemon(name, functionify(route), "land")
 
         for name in headbutt:
             add_pokemon(name, functionify(route), "headbutt")

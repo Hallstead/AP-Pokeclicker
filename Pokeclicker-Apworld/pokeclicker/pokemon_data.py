@@ -56,6 +56,7 @@ POKEMON_RULES = {
         },
         egg: 'Grass Egg',
         starter: ['Kanto'],
+        farm_wandering: ['Rindo Berry'],
     },
     'Bulbasaur (Clone)': {
         native_region: 'Kanto',
@@ -203,6 +204,7 @@ POKEMON_RULES = {
         },
         egg: 'Fire Egg',
         starter: ['Kanto'],
+        farm_wandering: ['Occa Berry'],
     },
     'Charmander (Clone)': {
         native_region: 'Kanto',
@@ -301,6 +303,7 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         starter: ['Kanto'],
+        farm_wandering: ['Passho Berry'],
     },
     'Squirtle (Clone)': {
         native_region: 'Kanto',
@@ -1002,6 +1005,7 @@ POKEMON_RULES = {
         ],
         egg: 'Electric Egg',
         starter: ['Kanto'],
+        farm_wandering: ['Wacan Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
             [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
@@ -1093,6 +1097,10 @@ POKEMON_RULES = {
         special: [
             [('pinkan_mountain', False), ('ash_ketchum_pinkan',)],
         ],
+    },
+    'Detective Pikachu': {
+        native_region: 'Kanto',
+        farm_wandering: ['Enigma Berry'],
     },
     'Pikachu (Clone)': {
         native_region: 'Kanto',
@@ -1264,6 +1272,7 @@ POKEMON_RULES = {
             'relic_castle',
             'warm_up_tunnel',
         ],
+        farm_wandering: ['Shuca Berry'],
     },
     'Alolan Sandshrew': {
         native_region: 'Alola',
@@ -1451,6 +1460,7 @@ POKEMON_RULES = {
                 item: 'Soothe Bell',
             },
         ],
+        farm_wandering: ['Roseli Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
             [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
@@ -2271,6 +2281,7 @@ POKEMON_RULES = {
             'rock_tunnel',
         ],
         egg: 'Fighting Egg',
+        farm_wandering: ['Chople Berry'],
     },
     'Pinkan Mankey': {
         native_region: 'Kanto',
@@ -3291,6 +3302,7 @@ POKEMON_RULES = {
             'trainers_school',
         ],
         egg: 'Electric Egg',
+        farm_wandering: ['Babiri Berry'],
     },
     'Magneton': {
         native_region: 'Kanto',
@@ -3338,6 +3350,7 @@ POKEMON_RULES = {
                 'kalos_route_22',
             ],
         },
+        farm_wandering: ['Coba Berry'],
         shadow_pokemon: [
             'citadark_isle',
         ],
@@ -3440,6 +3453,7 @@ POKEMON_RULES = {
             'fiery_path',
             'castelia_sewers',
         ],
+        farm_wandering: ['Kebia Berry'],
         shadow_pokemon: [
             'phenac_stadium',
         ],
@@ -3570,6 +3584,7 @@ POKEMON_RULES = {
             'sacred_plaza',
         ],
         egg: 'Mystery Egg',
+        farm_wandering: ['Kasib Berry'],
         special: [
             [('has_seasonal_events',), ('any_kanto_route',)],
             [('has_script', 'Simple Weather Changer Script'), ('giants_seat',)],
@@ -4173,6 +4188,7 @@ POKEMON_RULES = {
             'sacred_plaza',
         ],
         safari: ['Kanto'],
+        farm_wandering: ['Charti Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
             [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
@@ -4295,6 +4311,7 @@ POKEMON_RULES = {
         ],
         egg: 'Grass Egg',
         safari: ['Kanto', 'Sinnoh'],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         shadow_pokemon: [
             'cipher_key_lair',
         ],
@@ -4553,6 +4570,7 @@ POKEMON_RULES = {
                 region: 'allButGalar',
             },
         ],
+        farm_wandering: ['Payapa Berry'],
         shadow_pokemon: [
             'citadark_isle_dome',
         ],
@@ -4596,12 +4614,14 @@ POKEMON_RULES = {
             ('heartwood', 10000000),
         ],
         safari: ['Kanto', 'Johto'],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         shadow_pokemon: [
             'citadark_isle',
         ],
     },
     'Pinkan Scyther': {
         native_region: 'Kanto',
+        farm_wandering: ['Pinkan Berry'],
         trades: [
             ('pinkan_pokemon_reserve', ['Pinkan Berry']),
         ],
@@ -4621,6 +4641,7 @@ POKEMON_RULES = {
                 level: 30,
             },
         ],
+        farm_wandering: ['Yache Berry'],
         shops: [
             ('celadon_city', 'questPoint'),
         ],
@@ -4728,6 +4749,7 @@ POKEMON_RULES = {
             ('lostlorn_forest', 18000000),
         ],
         safari: ['Kanto', 'Johto'],
+        farm_wandering: ['Tanga Berry'],
         shadow_pokemon: [
             'citadark_isle',
         ],
@@ -4963,11 +4985,83 @@ POKEMON_RULES = {
             [Has('Quick League Badge'), ('region_safari', 'Alola')],
         ],
     },
+    'Magikarp Calico (Orange, White)': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'heavy_league_bridge',
+                'fast_league_bridge',
+                'ultra_league_bridge',
+            ],
+        },
+    },
+    'Magikarp Calico (Orange, White, Black)': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'fast_league_bridge',
+                'luxury_league_bridge',
+                'ultra_league_bridge',
+            ],
+        },
+    },
     'Magikarp Calico (White, Orange)': {
         native_region: 'Kanto',
         special: [
             [('region_safari', 'Alola'), ('magikarp_jump_karpen',)],
         ],
+    },
+    'Magikarp Calico (Orange, Gold)': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'master_league_pier',
+            ],
+        },
+    },
+    'Magikarp Orange Two-Tone': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'great_league_bridge',
+                'fast_league_bridge',
+                'ultra_league_bridge',
+            ],
+        },
+    },
+    'Magikarp Orange Orca': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'heavy_league_bridge',
+            ],
+        },
+    },
+    'Magikarp Orange Dapples': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'great_league_bridge',
+                'luxury_league_bridge',
+                'heal_league_bridge',
+            ],
+        },
+    },
+    'Magikarp Pink Two-Tone': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'luxury_league_bridge',
+            ],
+        },
+    },
+    'Magikarp Pink Orca': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'elite_four_league_pier',
+            ],
+        },
     },
     'Magikarp Pink Dapples': {
         native_region: 'Kanto',
@@ -4975,11 +5069,29 @@ POKEMON_RULES = {
             [Has('Fast League Badge'), ('region_safari', 'Alola')],
         ],
     },
+    'Magikarp Grey Bubbles': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'heal_league_bridge',
+                'master_league_pier',
+            ],
+        },
+    },
     'Magikarp Grey Diamonds': {
         native_region: 'Kanto',
         special: [
             [('region_safari', 'Alola'), ('magikarp_jump_karpress3',)],
         ],
+    },
+    'Magikarp Grey Patches': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'heal_league_bridge',
+                'elite_four_league_pier',
+            ],
+        },
     },
     'Magikarp Purple Bubbles': {
         native_region: 'Kanto',
@@ -4999,6 +5111,22 @@ POKEMON_RULES = {
             [('region_safari', 'Alola'), ('magikarp_jump_karpella3',)],
         ],
     },
+    'Magikarp Apricot Tiger': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'ultra_league_bridge',
+            ],
+        },
+    },
+    'Magikarp Apricot Zebra': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'ultra_league_bridge',
+            ],
+        },
+    },
     'Magikarp Apricot Stripes': {
         native_region: 'Kanto',
         special: [
@@ -5011,6 +5139,14 @@ POKEMON_RULES = {
             [Has('Ultra League Badge'), ('region_safari', 'Alola')],
         ],
     },
+    'Magikarp Brown Zebra': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'ultra_league_bridge',
+            ],
+        },
+    },
     'Magikarp Brown Stripes': {
         native_region: 'Kanto',
         shops: [
@@ -5022,6 +5158,22 @@ POKEMON_RULES = {
         special: [
             [Has('E4 League Badge'), ('region_safari', 'Alola')],
         ],
+    },
+    'Magikarp Orange Mask': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'master_league_pier',
+            ],
+        },
+    },
+    'Magikarp Black Forehead': {
+        native_region: 'Kanto',
+        routes: {
+            land: [
+                'elite_four_league_pier',
+            ],
+        },
     },
     'Magikarp Black Mask': {
         native_region: 'Kanto',
@@ -5418,6 +5570,7 @@ POKEMON_RULES = {
                 item: 'Soothe Bell',
             },
         ],
+        farm_wandering: ['Chilan Berry'],
         shadow_pokemon: [
             'citadark_isle_dome',
         ],
@@ -5539,6 +5692,7 @@ POKEMON_RULES = {
             'poni_meadow',
         ],
         egg: 'Dragon Egg',
+        farm_wandering: ['Haban Berry'],
         special: [
             [Has('Dratini'), ('region_safari', 'Kanto')],
         ],
@@ -5621,6 +5775,7 @@ POKEMON_RULES = {
     },
     'Mew': {
         native_region: 'Kanto',
+        farm_wandering: ['Petaya Berry'],
         roamer: [
             'Kanto',
         ],
@@ -5634,6 +5789,7 @@ POKEMON_RULES = {
         },
         egg: 'Grass Egg',
         starter: ['Johto'],
+        farm_wandering: ['Rindo Berry'],
     },
     'Bayleef': {
         native_region: 'Johto',
@@ -5669,6 +5825,7 @@ POKEMON_RULES = {
         },
         egg: 'Fire Egg',
         starter: ['Johto'],
+        farm_wandering: ['Occa Berry'],
     },
     'Quilava': {
         native_region: 'Johto',
@@ -5712,6 +5869,7 @@ POKEMON_RULES = {
         ],
         egg: 'Water Egg',
         starter: ['Johto'],
+        farm_wandering: ['Passho Berry'],
     },
     'Croconaw': {
         native_region: 'Johto',
@@ -5870,6 +6028,7 @@ POKEMON_RULES = {
             'pattern_bush',
         ],
         safari: ['Johto'],
+        farm_wandering: ['Cheri Berry', 'Leppa Berry', 'Razz Berry', 'Figy Berry', 'Pomeg Berry', 'Tamato Berry', 'Spelon Berry', 'Occa Berry', 'Chople Berry', 'Haban Berry', 'Custap Berry', 'Liechi Berry', 'Lansat Berry'],
         shadow_pokemon: [
             'gateon_port_battles',
         ],
@@ -5925,6 +6084,7 @@ POKEMON_RULES = {
             'pattern_bush',
         ],
         safari: ['Johto'],
+        farm_wandering: ['Kebia Berry'],
         shadow_pokemon: [
             'cipher_lab',
         ],
@@ -6092,6 +6252,7 @@ POKEMON_RULES = {
                 'tranquility_cove',
             ],
         },
+        farm_wandering: ['Roseli Berry'],
         shadow_pokemon: [
             'phenac_stadium',
         ],
@@ -6253,6 +6414,7 @@ POKEMON_RULES = {
             'ruins_of_alph',
             'solaceon_ruins',
         ],
+        farm_wandering: ['Payapa Berry'],
         shadow_pokemon: [
             'phenac_city_battles',
         ],
@@ -6442,6 +6604,7 @@ POKEMON_RULES = {
                 level: 32,
             },
         ],
+        farm_wandering: ['Charti Berry'],
         shadow_pokemon: [
             'pyrite_cave',
         ],
@@ -6739,6 +6902,7 @@ POKEMON_RULES = {
             'lost_cave',
             'veilstone_cape',
         ],
+        farm_wandering: ['Coba Berry'],
         shadow_pokemon: [
             'cipher_lab',
         ],
@@ -6780,6 +6944,7 @@ POKEMON_RULES = {
             'ice_column_chamber',
             'icepeak_cavern',
         ],
+        farm_wandering: ['Kasib Berry'],
         shadow_pokemon: [
             'pyrite_town_battles',
         ],
@@ -7073,6 +7238,7 @@ POKEMON_RULES = {
         dungeons: [
             'area_zero',
         ],
+        farm_wandering: ['Chilan Berry'],
     },
     'Pineco': {
         native_region: 'Johto',
@@ -7099,6 +7265,7 @@ POKEMON_RULES = {
             'altering_cave',
         ],
         safari: ['Johto'],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         shadow_pokemon: [
             'phenac_city_battles',
         ],
@@ -7310,6 +7477,7 @@ POKEMON_RULES = {
             ('burned_tower', 610000),
         ],
         safari: ['Johto', 'Kalos'],
+        farm_wandering: ['Tanga Berry'],
         shadow_pokemon: [
             'deep_colosseum',
         ],
@@ -7320,6 +7488,10 @@ POKEMON_RULES = {
             [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
             [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
+    },
+    'Shuckle (Corked)': {
+        native_region: 'Johto',
+        farm_wandering: ['Tanga Berry'],
     },
     'Heracross': {
         native_region: 'Johto',
@@ -7349,6 +7521,7 @@ POKEMON_RULES = {
             ('lostlorn_forest', 18000000),
         ],
         egg: 'Fighting Egg',
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         shadow_pokemon: [
             'realgam_tower_battles',
         ],
@@ -7514,6 +7687,7 @@ POKEMON_RULES = {
             'ice_path',
             'avaluggs_legacy',
         ],
+        farm_wandering: ['Yache Berry'],
         shadow_pokemon: [
             'phenac_city_battles',
         ],
@@ -7732,6 +7906,7 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('stark_mountain', 10000000),
         ],
+        farm_wandering: ['Babiri Berry'],
         shadow_pokemon: [
             'realgam_tower_battles',
             'snagem_hideout',
@@ -7753,6 +7928,7 @@ POKEMON_RULES = {
             'inlet_grotto',
         ],
         egg: 'Fire Egg',
+        farm_wandering: ['Colbur Berry'],
         shadow_pokemon: [
             'cipher_lab',
         ],
@@ -8089,6 +8265,7 @@ POKEMON_RULES = {
             ('mt_silver', 840000),
             ('digletts_tunnel', 66079195),
         ],
+        farm_wandering: ['Shuca Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
@@ -8183,9 +8360,7 @@ POKEMON_RULES = {
         native_region: 'Hoenn',
         egg: 'Grass Egg',
         starter: ['Hoenn'],
-        special: [
-            [Has('Treecko'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Rindo Berry'],
     },
     'Grovyle': {
         native_region: 'Hoenn',
@@ -8229,9 +8404,7 @@ POKEMON_RULES = {
         native_region: 'Hoenn',
         egg: 'Fire Egg',
         starter: ['Hoenn'],
-        special: [
-            [Has('Torchic'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Occa Berry'],
     },
     'Torchic (Egg)': {
         native_region: 'Hoenn',
@@ -8370,9 +8543,7 @@ POKEMON_RULES = {
         native_region: 'Hoenn',
         egg: 'Water Egg',
         starter: ['Hoenn'],
-        special: [
-            [Has('Mudkip'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Passho Berry'],
     },
     'Marshtomp': {
         native_region: 'Hoenn',
@@ -8958,6 +9129,7 @@ POKEMON_RULES = {
             'shrouded_ruins',
             'ancient_snowpoint_temple',
         ],
+        farm_wandering: ['Payapa Berry', 'Roseli Berry'],
         shadow_pokemon: [
             'pyrite_building',
         ],
@@ -9152,6 +9324,7 @@ POKEMON_RULES = {
                 'galar_route_5',
             ],
         },
+        farm_wandering: ['Tanga Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('west_lake_axewell',)],
             [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
@@ -9183,9 +9356,7 @@ POKEMON_RULES = {
                 level: 20,
             },
         ],
-        special: [
-            [Has('Shedinja'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Kasib Berry'],
     },
     'Whismur': {
         native_region: 'Hoenn',
@@ -9240,6 +9411,7 @@ POKEMON_RULES = {
             'victory_road_hoenn',
         ],
         egg: 'Fighting Egg',
+        farm_wandering: ['Chople Berry'],
         shadow_pokemon: [
             'phenac_city_battles',
             'pyrite_building',
@@ -9400,6 +9572,7 @@ POKEMON_RULES = {
             'terminus_cave',
             'lakeside_cave',
         ],
+        farm_wandering: ['Charti Berry'],
     },
     'Lairon': {
         native_region: 'Hoenn',
@@ -9567,6 +9740,7 @@ POKEMON_RULES = {
             'pikachu_valley',
         ],
         egg: 'Electric Egg',
+        farm_wandering: ['Wacan Berry'],
     },
     'Minun': {
         native_region: 'Hoenn',
@@ -9581,6 +9755,7 @@ POKEMON_RULES = {
             'pikachu_valley',
         ],
         egg: 'Electric Egg',
+        farm_wandering: ['Wacan Berry'],
     },
     'Volbeat': {
         native_region: 'Hoenn',
@@ -9594,6 +9769,7 @@ POKEMON_RULES = {
         dungeons: [
             'newmoon_island',
         ],
+        farm_wandering: ['Oran Berry', 'Kelpsy Berry', 'Passho Berry', 'Yache Berry', 'Coba Berry', 'Rowap Berry', 'Maranga Berry', 'Apicot Berry'],
     },
     'Illumise': {
         native_region: 'Hoenn',
@@ -9607,6 +9783,7 @@ POKEMON_RULES = {
         dungeons: [
             'fullmoon_island',
         ],
+        farm_wandering: ['Chesto Berry', 'Bluk Berry', 'Wiki Berry', 'Cornn Berry', 'Pamtre Berry', 'Belue Berry', 'Payapa Berry', 'Kasib Berry', 'Colbur Berry', 'Ganlon Berry', 'Enigma Berry'],
     },
     'Roselia': {
         native_region: 'Hoenn',
@@ -9666,6 +9843,7 @@ POKEMON_RULES = {
             ],
         },
         safari: ['Sinnoh'],
+        farm_wandering: ['Kebia Berry'],
         shadow_pokemon: [
             'cipher_lab',
         ],
@@ -9827,6 +10005,7 @@ POKEMON_RULES = {
             'area_zero',
         ],
         egg: 'Fire Egg',
+        farm_wandering: ['Shuca Berry'],
         shadow_pokemon: [
             'cipher_lab',
         ],
@@ -10017,6 +10196,7 @@ POKEMON_RULES = {
             'abundant_shrine',
             'area_zero',
         ],
+        farm_wandering: ['Chilan Berry'],
         shadow_pokemon: [
             'pyrite_cave',
         ],
@@ -10586,6 +10766,7 @@ POKEMON_RULES = {
         },
         egg: 'Grass Egg',
         safari: ['Sinnoh'],
+        farm_wandering: ['Coba Berry'],
         shadow_pokemon: [
             'realgam_colosseum',
         ],
@@ -10638,6 +10819,7 @@ POKEMON_RULES = {
             ('newmoon_island', 9900000),
             ('mount_lanakila', 81064250),
         ],
+        farm_wandering: ['Colbur Berry'],
         shadow_pokemon: [
             'realgam_colosseum',
         ],
@@ -10784,6 +10966,7 @@ POKEMON_RULES = {
         dungeons: [
             'shoal_cave',
         ],
+        farm_wandering: ['Yache Berry'],
         shadow_pokemon: [
             'cipher_lab',
         ],
@@ -10917,6 +11100,7 @@ POKEMON_RULES = {
             'tunnel_to_the_top',
         ],
         egg: 'Dragon Egg',
+        farm_wandering: ['Haban Berry'],
         special: [
             [Has('Bagon'), ('meteor_falls', False)],
         ],
@@ -10972,6 +11156,7 @@ POKEMON_RULES = {
                 'snowslide_slope',
             ],
         },
+        farm_wandering: ['Babiri Berry'],
         shops: [
             ('mossdeep_city', 'questPoint'),
         ],
@@ -11147,6 +11332,7 @@ POKEMON_RULES = {
     },
     'Jirachi': {
         native_region: 'Hoenn',
+        farm_wandering: ['Starf Berry'],
         special: [
             [('roamer', 'Hoenn'), ('wish_maker8',)],
         ],
@@ -11198,9 +11384,7 @@ POKEMON_RULES = {
         native_region: 'Sinnoh',
         egg: 'Grass Egg',
         starter: ['Sinnoh'],
-        special: [
-            [Has('Turtwig'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Rindo Berry'],
     },
     'Grotle': {
         native_region: 'Sinnoh',
@@ -11244,6 +11428,7 @@ POKEMON_RULES = {
         },
         egg: 'Fire Egg',
         starter: ['Sinnoh'],
+        farm_wandering: ['Occa Berry'],
     },
     'Monferno': {
         native_region: 'Sinnoh',
@@ -11279,9 +11464,7 @@ POKEMON_RULES = {
         native_region: 'Sinnoh',
         egg: 'Water Egg',
         starter: ['Sinnoh'],
-        special: [
-            [Has('Piplup'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Passho Berry'],
     },
     'Prinplup': {
         native_region: 'Sinnoh',
@@ -11692,6 +11875,7 @@ POKEMON_RULES = {
                 environment: 'PlantCloak',
             },
         ],
+        farm_wandering: ['Rawst Berry', 'Wepear Berry', 'Aguav Berry', 'Lum Berry', 'Hondew Berry', 'Rabuta Berry', 'Durin Berry', 'Rindo Berry', 'Kebia Berry', 'Tanga Berry', 'Babiri Berry', 'Snover Berry', 'Micle Berry', 'Salac Berry', 'Starf Berry'],
         shops: [
             ('pal_park', 'questPoint'),
         ],
@@ -11772,6 +11956,10 @@ POKEMON_RULES = {
                 environment: 'TrashCloak',
             },
         ],
+    },
+    'Burmy (No Coat)': {
+        native_region: 'Sinnoh',
+        farm_wandering: ['Custap Berry'],
     },
     'Wormadam (Plant)': {
         native_region: 'Sinnoh',
@@ -11879,6 +12067,7 @@ POKEMON_RULES = {
                 level: 20,
             },
         ],
+        farm_wandering: ['Tanga Berry'],
     },
     'Combee': {
         native_region: 'Sinnoh',
@@ -11903,6 +12092,7 @@ POKEMON_RULES = {
             'lostlorn_forest',
             'heartwood',
         ],
+        farm_wandering: ['Aspear Berry', 'Sitrus Berry', 'Pinap Berry', 'Iapapa Berry', 'Grepa Berry', 'Nomel Berry', 'Wacan Berry', 'Shuca Berry', 'Charti Berry', 'Chilan Berry', 'Jaboca Berry', 'Kee Berry'],
         shops: [
             ('pal_park', 'questPoint'),
         ],
@@ -11954,6 +12144,7 @@ POKEMON_RULES = {
             'pikachu_valley',
         ],
         egg: 'Electric Egg',
+        farm_wandering: ['Wacan Berry'],
         special: [
             [Has('Pachirisu'), ('sinnoh_route_205',)],
         ],
@@ -12042,6 +12233,7 @@ POKEMON_RULES = {
         dungeons: [
             'primeval_grotto',
         ],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         shops: [
             ('pal_park', 'questPoint'),
         ],
@@ -12218,6 +12410,7 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('hauoli_cemetery', 28968625),
         ],
+        farm_wandering: ['Kasib Berry'],
         dream_orbs: ['Green'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('north_lake_miloch',)],
@@ -12413,6 +12606,7 @@ POKEMON_RULES = {
             'sacred_plaza',
             'ancient_lake_acuity',
         ],
+        farm_wandering: ['Payapa Berry'],
         breeding: ['Chimecho'],
     },
     'Stunky': {
@@ -12433,6 +12627,7 @@ POKEMON_RULES = {
             'ancient_quarry',
         ],
         egg: 'Mystery Egg',
+        farm_wandering: ['Colbur Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
             [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
@@ -12494,6 +12689,7 @@ POKEMON_RULES = {
             ('mt_coronet_south', 4000000),
         ],
         egg: 'Mystery Egg',
+        farm_wandering: ['Babiri Berry'],
         dream_orbs: ['Green'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('south_lake_miloch',)],
@@ -12559,6 +12755,7 @@ POKEMON_RULES = {
             'lush_jungle',
             'celestica_ruins',
         ],
+        farm_wandering: ['Charti Berry'],
         breeding: ['Sudowoodo'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
@@ -12639,6 +12836,7 @@ POKEMON_RULES = {
                 'deadwood_haunt',
             ],
         },
+        farm_wandering: ['Coba Berry'],
     },
     'Spiritomb': {
         native_region: 'Sinnoh',
@@ -12668,6 +12866,7 @@ POKEMON_RULES = {
             'area_zero_depths',
         ],
         egg: 'Dragon Egg',
+        farm_wandering: ['Haban Berry'],
         special: [
             [Has('Gible'), ('wayward_cave', False)],
         ],
@@ -12745,6 +12944,7 @@ POKEMON_RULES = {
                 'ballimere_lake',
             ],
         },
+        farm_wandering: ['Chilan Berry'],
         breeding: ['Snorlax', 'Gigantamax Snorlax'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
@@ -12774,6 +12974,7 @@ POKEMON_RULES = {
             ('floccesy_ranch', 13000000),
         ],
         egg: 'Fighting Egg',
+        farm_wandering: ['Chople Berry'],
         dream_orbs: ['Pink'],
         breeding: ['Lucario', 'Captain Lucario', 'Mega Lucario'],
         special: [
@@ -12864,6 +13065,7 @@ POKEMON_RULES = {
         dungeons: [
             'solaceon_ruins',
         ],
+        farm_wandering: ['Shuca Berry'],
     },
     'Hippowdon': {
         native_region: 'Sinnoh',
@@ -12904,6 +13106,7 @@ POKEMON_RULES = {
             'reversal_mountain',
         ],
         safari: ['Sinnoh'],
+        farm_wandering: ['Kebia Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
             [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
@@ -13115,6 +13318,7 @@ POKEMON_RULES = {
             'spear_pillar',
         ],
         egg: 'Grass Egg',
+        farm_wandering: ['Yache Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
             [('has_script', 'Simple Weather Changer Script'), ('east_lake_axewell',)],
@@ -13127,6 +13331,10 @@ POKEMON_RULES = {
             [('has_script', 'Simple Weather Changer Script'), ('giants_cap',)],
             [('has_script', 'Simple Weather Changer Script'), ('frostpoint_field',)],
         ],
+    },
+    'Snover (Berry)': {
+        native_region: 'Sinnoh',
+        farm_wandering: ['Snover Berry'],
     },
     'Abomasnow': {
         native_region: 'Sinnoh',
@@ -13803,6 +14011,7 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('seaside_hollow', 10000000),
         ],
+        farm_wandering: ['Liechi Berry'],
         temporary_battle: [
             'manaphy_egg_protectors',
         ],
@@ -13889,9 +14098,7 @@ POKEMON_RULES = {
         native_region: 'Unova',
         egg: 'Grass Egg',
         starter: ['Unova'],
-        special: [
-            [Has('Snivy'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Rindo Berry'],
     },
     'Servine': {
         native_region: 'Unova',
@@ -13921,9 +14128,7 @@ POKEMON_RULES = {
         native_region: 'Unova',
         egg: 'Fire Egg',
         starter: ['Unova'],
-        special: [
-            [Has('Tepig'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Occa Berry'],
     },
     'Pignite': {
         native_region: 'Unova',
@@ -13955,9 +14160,7 @@ POKEMON_RULES = {
         native_region: 'Unova',
         egg: 'Water Egg',
         starter: ['Unova'],
-        special: [
-            [Has('Oshawott'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Passho Berry'],
     },
     'Dewott': {
         native_region: 'Unova',
@@ -14464,6 +14667,7 @@ POKEMON_RULES = {
             ('victory_road_unova', 45000000),
             ('dreamyard', 48000000),
         ],
+        farm_wandering: ['Chilan Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('old_cemetery',)],
             [('has_script', 'Simple Weather Changer Script'), ('frigid_sea',)],
@@ -14663,6 +14867,7 @@ POKEMON_RULES = {
         dungeons: [
             'lostlorn_forest',
         ],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [Has('Sewaddle'), ('region_safari', 'Johto')],
         ],
@@ -15121,6 +15326,7 @@ POKEMON_RULES = {
             'galar_mine_no_2',
         ],
         egg: 'Fighting Egg',
+        farm_wandering: ['Chople Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
             [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
@@ -15295,6 +15501,7 @@ POKEMON_RULES = {
         dungeons: [
             'trainers_school',
         ],
+        farm_wandering: ['Colbur Berry'],
         shops: [
             ('driftveil_city', 'questPoint'),
         ],
@@ -15711,6 +15918,7 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('lostlorn_forest', 19000000),
         ],
+        farm_wandering: ['Wacan Berry'],
     },
     'Karrablast': {
         native_region: 'Unova',
@@ -15728,6 +15936,7 @@ POKEMON_RULES = {
         dungeons: [
             'moor_of_icirrus',
         ],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
             [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
@@ -16338,6 +16547,7 @@ POKEMON_RULES = {
             ('courageous_cavern', 133520620),
             ('brawlers_cave', 135047520),
         ],
+        farm_wandering: ['Haban Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('three_point_pass',)],
             [('has_script', 'Simple Weather Changer Script'), ('snowslide_slope',)],
@@ -17156,9 +17366,7 @@ POKEMON_RULES = {
         native_region: 'Kalos',
         egg: 'Grass Egg',
         starter: ['Kalos'],
-        special: [
-            [Has('Chespin'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Rindo Berry'],
     },
     'Quilladin': {
         native_region: 'Kalos',
@@ -17188,9 +17396,7 @@ POKEMON_RULES = {
         native_region: 'Kalos',
         egg: 'Fire Egg',
         starter: ['Kalos'],
-        special: [
-            [Has('Fennekin'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Occa Berry'],
     },
     'Braixen': {
         native_region: 'Kalos',
@@ -17222,9 +17428,7 @@ POKEMON_RULES = {
         native_region: 'Kalos',
         egg: 'Water Egg',
         starter: ['Kalos'],
-        special: [
-            [Has('Froakie'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Passho Berry'],
     },
     'Frogadier': {
         native_region: 'Kalos',
@@ -17378,6 +17582,7 @@ POKEMON_RULES = {
         dungeons: [
             'santalune_forest',
         ],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [Has('Scatterbug'), ('region_safari', 'Johto')],
         ],
@@ -17395,6 +17600,7 @@ POKEMON_RULES = {
                 level: 9,
             },
         ],
+        farm_wandering: ['Pecha Berry', 'Persim Berry', 'Nanab Berry', 'Mago Berry', 'Qualot Berry', 'Magost Berry', 'Watmel Berry', 'Pinkan Berry', 'Roseli Berry', 'Petaya Berry'],
         special: [
             [Has('Spewpa'), ('region_safari', 'Johto')],
         ],
@@ -17566,6 +17772,7 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('melemele_meadow', 58846350),
         ],
+        farm_wandering: ['Cheri Berry', 'Leppa Berry', 'Razz Berry', 'Figy Berry', 'Pomeg Berry', 'Tamato Berry', 'Spelon Berry', 'Occa Berry', 'Chople Berry', 'Haban Berry', 'Custap Berry', 'Liechi Berry', 'Lansat Berry'],
     },
     'Flabébé (Yellow)': {
         native_region: 'Kalos',
@@ -17574,6 +17781,7 @@ POKEMON_RULES = {
                 'south_province_area_two',
             ],
         },
+        farm_wandering: ['Aspear Berry', 'Sitrus Berry', 'Pinap Berry', 'Iapapa Berry', 'Grepa Berry', 'Nomel Berry', 'Wacan Berry', 'Shuca Berry', 'Charti Berry', 'Chilan Berry', 'Jaboca Berry', 'Kee Berry'],
     },
     'Flabébé (Orange)': {
         native_region: 'Kalos',
@@ -17584,6 +17792,7 @@ POKEMON_RULES = {
                 'south_province_area_two',
             ],
         },
+        farm_wandering: ['Hopo Berry'],
     },
     'Flabébé (Blue)': {
         native_region: 'Kalos',
@@ -17592,6 +17801,7 @@ POKEMON_RULES = {
                 'south_province_area_two',
             ],
         },
+        farm_wandering: ['Oran Berry', 'Kelpsy Berry', 'Passho Berry', 'Yache Berry', 'Coba Berry', 'Rowap Berry', 'Maranga Berry', 'Apicot Berry'],
     },
     'Flabébé (White)': {
         native_region: 'Kalos',
@@ -18229,6 +18439,7 @@ POKEMON_RULES = {
             ('ruins_of_conflict', 82177450),
         ],
         egg: 'Electric Egg',
+        farm_wandering: ['Wacan Berry'],
     },
     'Carbink': {
         native_region: 'Kalos',
@@ -18630,6 +18841,7 @@ POKEMON_RULES = {
     },
     'Hoopa': {
         native_region: 'Kalos',
+        farm_wandering: ['Micle Berry'],
         special: [
             [Has('Kalos Elite Champion Badge'), ('roamer', 'Kalos')],
         ],
@@ -18659,9 +18871,7 @@ POKEMON_RULES = {
         native_region: 'Alola',
         egg: 'Grass Egg',
         starter: ['Alola'],
-        special: [
-            [Has('Rowlet'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Rindo Berry'],
     },
     'Dartrix': {
         native_region: 'Alola',
@@ -18701,9 +18911,7 @@ POKEMON_RULES = {
         native_region: 'Alola',
         egg: 'Fire Egg',
         starter: ['Alola'],
-        special: [
-            [Has('Litten'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Occa Berry'],
     },
     'Torracat': {
         native_region: 'Alola',
@@ -18733,9 +18941,7 @@ POKEMON_RULES = {
         native_region: 'Alola',
         egg: 'Water Egg',
         starter: ['Alola'],
-        special: [
-            [Has('Popplio'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Passho Berry'],
     },
     'Brionne': {
         native_region: 'Alola',
@@ -18931,9 +19137,7 @@ POKEMON_RULES = {
     'Crabrawler': {
         native_region: 'Alola',
         egg: 'Fighting Egg',
-        special: [
-            [Has('Crabrawler'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Chople Berry'],
     },
     'Crabominable': {
         native_region: 'Alola',
@@ -18958,6 +19162,7 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('ulaula_meadow', 75635260),
         ],
+        farm_wandering: ['Cheri Berry', 'Leppa Berry', 'Razz Berry', 'Figy Berry', 'Pomeg Berry', 'Tamato Berry', 'Spelon Berry', 'Occa Berry', 'Chople Berry', 'Haban Berry', 'Custap Berry', 'Liechi Berry', 'Lansat Berry'],
     },
     'Oricorio (Pom-Pom)': {
         native_region: 'Alola',
@@ -18969,12 +19174,18 @@ POKEMON_RULES = {
         dungeon_boss: [
             ('melemele_meadow', 58846350),
         ],
+        farm_wandering: ['Aspear Berry', 'Sitrus Berry', 'Pinap Berry', 'Iapapa Berry', 'Grepa Berry', 'Nomel Berry', 'Wacan Berry', 'Shuca Berry', 'Charti Berry', 'Chilan Berry', 'Jaboca Berry', 'Kee Berry'],
+    },
+    'Oricorio (Pa\'u)': {
+        native_region: 'Alola',
+        farm_wandering: ['Pecha Berry', 'Persim Berry', 'Nanab Berry', 'Mago Berry', 'Qualot Berry', 'Magost Berry', 'Watmel Berry', 'Pinkan Berry', 'Roseli Berry', 'Petaya Berry'],
     },
     'Oricorio (Sensu)': {
         native_region: 'Alola',
         dungeon_boss: [
             ('poni_meadow', 83299840),
         ],
+        farm_wandering: ['Chesto Berry', 'Bluk Berry', 'Wiki Berry', 'Cornn Berry', 'Pamtre Berry', 'Belue Berry', 'Payapa Berry', 'Kasib Berry', 'Colbur Berry', 'Ganlon Berry', 'Enigma Berry'],
     },
     'Cutiefly': {
         native_region: 'Alola',
@@ -18989,6 +19200,7 @@ POKEMON_RULES = {
             'melemele_meadow',
             'minas_houseboat',
         ],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
             [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
@@ -19035,6 +19247,7 @@ POKEMON_RULES = {
             ('ten_carat_hill', 59489105),
         ],
         egg: 'Mystery Egg',
+        farm_wandering: ['Charti Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('fields_of_honor',)],
             [('has_script', 'Simple Weather Changer Script'), ('soothing_wetlands',)],
@@ -19356,6 +19569,7 @@ POKEMON_RULES = {
             'wela_volcano_park',
         ],
         egg: 'Fire Egg',
+        farm_wandering: ['Kebia Berry'],
         special: [
             [Has('Salandit'), ('alola_route_8',)],
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
@@ -19434,6 +19648,7 @@ POKEMON_RULES = {
         dungeons: [
             'lush_jungle',
         ],
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('rolling_fields',)],
             [('has_script', 'Simple Weather Changer Script'), ('dappled_grove',)],
@@ -19831,6 +20046,7 @@ POKEMON_RULES = {
             ('hokulani_observatory', 69418380),
         ],
         egg: 'Electric Egg',
+        farm_wandering: ['Wacan Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
         ],
@@ -19887,6 +20103,7 @@ POKEMON_RULES = {
     'Drampa': {
         native_region: 'Alola',
         egg: 'Dragon Egg',
+        farm_wandering: ['Haban Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
             [Has('Drampa'), ('mount_lanakila', False)],
@@ -20244,9 +20461,7 @@ POKEMON_RULES = {
         native_region: 'Galar',
         egg: 'Grass Egg',
         starter: ['Galar'],
-        special: [
-            [Has('Grookey'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Rindo Berry'],
     },
     'Thwackey': {
         native_region: 'Galar',
@@ -20282,9 +20497,7 @@ POKEMON_RULES = {
         native_region: 'Galar',
         egg: 'Fire Egg',
         starter: ['Galar'],
-        special: [
-            [Has('Scorbunny'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Occa Berry'],
     },
     'Scorbunny (Pirate)': {
         native_region: 'Galar',
@@ -20370,9 +20583,7 @@ POKEMON_RULES = {
         native_region: 'Galar',
         egg: 'Water Egg',
         starter: ['Galar'],
-        special: [
-            [Has('Sobble'), ('region_safari', 'Kalos')],
-        ],
+        farm_wandering: ['Passho Berry'],
     },
     'Drizzile': {
         native_region: 'Galar',
@@ -20438,6 +20649,7 @@ POKEMON_RULES = {
                 'ballimere_lake',
             ],
         },
+        farm_wandering: ['Chilan Berry'],
     },
     'Greedent': {
         native_region: 'Galar',
@@ -20558,6 +20770,7 @@ POKEMON_RULES = {
                 'honeycalm_island',
             ],
         },
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [Has('Blipbug'), ('region_safari', 'Johto')],
         ],
@@ -20654,6 +20867,7 @@ POKEMON_RULES = {
             ],
         },
         egg: 'Grass Egg',
+        farm_wandering: ['Cheri Berry', 'Chesto Berry', 'Pecha Berry', 'Rawst Berry', 'Aspear Berry', 'Leppa Berry', 'Oran Berry', 'Sitrus Berry', 'Persim Berry', 'Razz Berry', 'Bluk Berry', 'Nanab Berry', 'Wepear Berry', 'Pinap Berry', 'Figy Berry', 'Wiki Berry', 'Mago Berry', 'Aguav Berry', 'Iapapa Berry', 'Lum Berry', 'Pomeg Berry', 'Kelpsy Berry', 'Qualot Berry', 'Hondew Berry', 'Grepa Berry', 'Tamato Berry', 'Cornn Berry', 'Magost Berry', 'Rabuta Berry', 'Nomel Berry', 'Spelon Berry', 'Pamtre Berry', 'Watmel Berry', 'Durin Berry', 'Belue Berry', 'Pinkan Berry', 'Occa Berry', 'Passho Berry', 'Wacan Berry', 'Rindo Berry', 'Yache Berry', 'Chople Berry', 'Kebia Berry', 'Shuca Berry', 'Coba Berry', 'Payapa Berry', 'Tanga Berry', 'Charti Berry', 'Kasib Berry', 'Haban Berry', 'Colbur Berry', 'Babiri Berry', 'Chilan Berry', 'Roseli Berry', 'Snover Berry', 'Micle Berry', 'Custap Berry', 'Jaboca Berry', 'Rowap Berry', 'Kee Berry', 'Maranga Berry', 'Liechi Berry', 'Ganlon Berry', 'Salac Berry', 'Petaya Berry', 'Apicot Berry', 'Lansat Berry', 'Starf Berry', 'Enigma Berry', 'Hopo Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
             [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
@@ -20913,10 +21127,15 @@ POKEMON_RULES = {
             'dusty_bowl',
         ],
         egg: 'Grass Egg',
+        farm_wandering: ['Haban Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
             [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
         ],
+    },
+    'Exposed Applin': {
+        native_region: 'Galar',
+        farm_wandering: ['Haban Berry'],
     },
     'Flapple': {
         native_region: 'Galar',
@@ -21072,6 +21291,7 @@ POKEMON_RULES = {
     'Toxel': {
         native_region: 'Galar',
         egg: 'Electric Egg',
+        farm_wandering: ['Kebia Berry'],
         breeding: ['Toxtricity (Amped)', 'Toxtricity (Low Key)', 'Gigantamax Toxtricity'],
         special: [
             [Has('Toxel'), ('has_script', 'Simple Weather Changer Script'), ('motostoke_riverbank',)],
@@ -21120,6 +21340,7 @@ POKEMON_RULES = {
             ],
         },
         egg: 'Fire Egg',
+        farm_wandering: ['Tanga Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
             [Has('Sizzlipede'), ('region_safari', 'Johto')],
@@ -21274,6 +21495,7 @@ POKEMON_RULES = {
         dungeons: [
             'glimwood_tangle',
         ],
+        farm_wandering: ['Colbur Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('stony_wilderness',)],
             [('has_script', 'Simple Weather Changer Script'), ('giants_mirror',)],
@@ -21852,6 +22074,7 @@ POKEMON_RULES = {
                 'galar_route_10',
             ],
         },
+        farm_wandering: ['Yache Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('lake_of_outrage',)],
             [('has_script', 'Simple Weather Changer Script'), ('slippery_slope',)],
@@ -21943,8 +22166,13 @@ POKEMON_RULES = {
             [('has_script', 'Simple Weather Changer Script'), ('ballimere_lake',)],
         ],
     },
+    'Morpeko (Hangry)': {
+        native_region: 'Galar',
+        farm_wandering: ['Wacan Berry'],
+    },
     'Cufant': {
         native_region: 'Galar',
+        farm_wandering: ['Babiri Berry'],
         special: [
             [('has_script', 'Simple Weather Changer Script'), ('bridge_field',)],
             [('has_script', 'Simple Weather Changer Script'), ('giants_foot',)],
@@ -22328,6 +22556,7 @@ POKEMON_RULES = {
         native_region: 'Paldea',
         egg: 'Grass Egg',
         starter: ['Paldea'],
+        farm_wandering: ['Rindo Berry'],
     },
     'Floragato': {
         native_region: 'Paldea',
@@ -22351,6 +22580,7 @@ POKEMON_RULES = {
         native_region: 'Paldea',
         egg: 'Fire Egg',
         starter: ['Paldea'],
+        farm_wandering: ['Occa Berry'],
     },
     'Crocalor': {
         native_region: 'Paldea',
@@ -22374,6 +22604,7 @@ POKEMON_RULES = {
         native_region: 'Paldea',
         egg: 'Water Egg',
         starter: ['Paldea'],
+        farm_wandering: ['Passho Berry'],
     },
     'Quaxwell': {
         native_region: 'Paldea',
@@ -22464,6 +22695,7 @@ POKEMON_RULES = {
                 'south_province_area_three',
             ],
         },
+        farm_wandering: ['Wacan Berry'],
     },
     'Pawmo': {
         native_region: 'Paldea',
