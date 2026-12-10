@@ -1394,4 +1394,4 @@ def create_events(world: PokeclickerWorld) -> None:
             region.add_event(
                 location.name, location.place_item, location_type=PokeclickerLocation, item_type=items.PokeclickerItem
             )
-            items.item_table[location.place_item].id = None
+            world.item_table[location.place_item].id = None

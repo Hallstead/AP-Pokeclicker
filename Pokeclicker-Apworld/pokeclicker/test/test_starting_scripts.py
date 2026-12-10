@@ -102,6 +102,25 @@ class StartingScriptsTest(unittest.TestCase):
                     self.assertFalse(rule(world, state))
                     inventory["Infinite Seasonal Events Script"] = 1
 
+    def test_mixed_dexsanity_players_do_not_share_location_data(self):
+        multiworld = MultiWorld(2)
+        multiworld.game = {1: "Pokeclicker", 2: "Pokeclicker"}
+        multiworld.player_name = {1: "None", 2: "Full"}
+        multiworld.set_seed(19341395265576256878)
+        args = Namespace()
+        dexsanity = {1: 0, 2: 4}
+        for name, option in PokeclickerWorld.options_dataclass.type_hints.items():
+            setattr(args, name, {
+                player: option.from_any(dexsanity[player] if name == "dexsanity" else option.default)
+                for player in (1, 2)
+            })
+        multiworld.set_options(args)
+        multiworld.state = CollectionState(multiworld)
+        for step in ("generate_early", "create_regions", "create_items"):
+            call_all(multiworld, step)
+        self.assertIsNot(multiworld.worlds[1].location_data, multiworld.worlds[2].location_data)
+        self.assertIsNone(multiworld.worlds[2].location_data["Capture Bulbasaur"].place_item)
+
     def test_all_six_locations_reachable_in_real_multiworld(self):
         overrides = {
             "dexsanity": 3,
