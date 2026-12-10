@@ -1,0 +1,14 @@
+# v0.2.2
+## Added Features:
+- Added Changelog
+- Added locations and items for the A Pirate's Life event for Kanto
+- Added options for customizing the Auto Clicker
+- Added an option for Early Dungeon Ticket.
+
+## Updates:
+- Updated Blue 4 and Pokemon Tower requirements.
+
+## Fixed Defects:
+- Fixed Fossil Evolution Pokemon not being needed first for trades.
+- Fixed Power Plant missing Soul Badge requirement.
+- Fixed shared location/item data between players.

@@ -550,8 +550,8 @@ function initAutoSafari() {
 
     // Handle shiny encounters specially
     if (SafariBattle.enemy.shiny) {
-      let canNanab = App.game.farming.berryList[BerryType.Nanab]() > 5;
-      let canRazz = App.game.farming.berryList[BerryType.Razz]() > 5;
+      let canNanab = App.game.farming.berryInventory[BerryType.Nanab]() > 5;
+      let canRazz = App.game.farming.berryInventory[BerryType.Razz]() > 5;
       // Bait is usually the best approach
       if (!(SafariBattle.enemy.angry || SafariBattle.enemy.eating || SafariBattle.enemy.eatingBait !== BaitType.Bait)) {
         // Nanab is highest catch chance, though not highest catch-per-ball efficiency
@@ -650,11 +650,11 @@ function initAutoSafari() {
         SafariBattle.selectedBait(BaitList.Bait);
         // Nanab into rock is best combo of catch chance and efficient ball use
         // Don't waste Nanabs if they won't improve catch rate over just rocks
-        if (App.game.farming.berryList[BerryType.Nanab]() > 25 && SafariBattle.enemy.catchFactor < 100 / (2 + SafariBattle.enemy.levelModifier)) {
+        if (App.game.farming.berryInventory[BerryType.Nanab]() > 25 && SafariBattle.enemy.catchFactor < 100 / (2 + SafariBattle.enemy.levelModifier)) {
           SafariBattle.selectedBait(BaitList.Nanab);
         }
         // Razz into rock is second best
-        else if (App.game.farming.berryList[BerryType.Razz]() > 25) {
+        else if (App.game.farming.berryInventory[BerryType.Razz]() > 25) {
           SafariBattle.selectedBait(BaitList.Razz);
         }
         // Use berry if one was selected

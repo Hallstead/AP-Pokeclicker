@@ -28,6 +28,7 @@ class ArchipelagoIntegrationModule {
     private client: any = null;
     private player: APPlayer = null;
     public connected = false;
+    public disconnected = true;
     public lastError: any = null;
     // Queue outbound location checks until we're connected
     private pendingLocationChecks: number[] = [];
@@ -139,11 +140,14 @@ class ArchipelagoIntegrationModule {
         }
     }
 
-    public applyChallengeOverridesFromOptions() {
+    public async applyChallengeOverridesFromOptions() {
         try {
             // Challenge options may only be selected before the player starts a save.
             // Preserve challenge state when connecting to an existing game.
-            if (player.regionStarters[GameConstants.Region.kanto]() !== GameConstants.Starter.None) {
+            // if (player.regionStarters[GameConstants.Region.kanto]() !== GameConstants.Starter.None) {
+            //     return;
+            // }
+            if (await (window as any).getItem('challengesSet') === 'true') {
                 return;
             }
 
@@ -157,6 +161,7 @@ class ArchipelagoIntegrationModule {
             App.game.challenges.list.disableVitamins.active(!!(window as any).APFlags.get('no_vitamins'));
             // App.game.challenges.list.slowEVs.active(!!(window as any).APFlags.get('slow_evs'));
             App.game.challenges.list.realEvolutions.active(!!(window as any).APFlags.get('real_evolution'));
+            await (window as any).setItem('challengesSet', 'true');
         } catch (e) {
             this.lastError = e;
             try { console.error('Failed to apply AP challenge overrides:', e); } catch (_) { }
@@ -201,7 +206,7 @@ class ArchipelagoIntegrationModule {
         }
     }
 
-    private onGameLoaded() {
+    public onGameLoaded() {
         this.applyStartingLevelOverridesFromOptions();
         this.applyChallengeOverridesFromOptions();
     }
@@ -224,6 +229,8 @@ class ArchipelagoIntegrationModule {
         type GameOptions = {
             dexsanity: number,
             include_alt_pokemon: boolean,
+            auto_clicker_interval_size: number,
+            auto_clicker_num_intervals: number,
             use_scripts: number,
             include_scripts_as_items: number,
             progressive_autoclicker: number,
@@ -263,6 +270,8 @@ class ArchipelagoIntegrationModule {
             use_scripts: 0,
             include_scripts_as_items: 0,
             progressive_autoclicker: 0,
+            auto_clicker_interval_size: 20,
+            auto_clicker_num_intervals: 5,
             progressive_auto_safari_zone: 0,
             include_seasonal_events: true,
             include_codes_as_items: false,
@@ -331,6 +340,7 @@ class ArchipelagoIntegrationModule {
                 try { return w.APFlags[key]; } catch (_) { return undefined; }
             };
         }
+        w.APFlags.set('allLocations', []);
         w.APFlags.set('recievedItems', {});
         // if (!w.APFlags.options) {
         //     w.APFlags.options = options;
@@ -343,6 +353,12 @@ class ArchipelagoIntegrationModule {
                     console.warn('[ArchipelagoModule] Ignoring invalid LocationCheck id:', locationNumber);
                     return;
                 }
+                if (isPokemon) {
+                    if (locationNumber % 1 !== 0) {
+                        locationNumber = locationNumber * 100 + 3000;
+                    }
+                    locationNumber += 2000;
+                }
                 if (!this.client) {
                     console.warn('[ArchipelagoModule] Client not initialized yet; queuing LocationCheck', locationNumber);
                     this.pendingLocationChecks.push(locationNumber);
@@ -353,12 +369,6 @@ class ArchipelagoIntegrationModule {
                     console.warn('[ArchipelagoModule] Not ready (connection/game); queuing LocationCheck', locationNumber);
                     this.pendingLocationChecks.push(locationNumber);
                     return;
-                }
-                if (isPokemon) {
-                    if (locationNumber % 1 !== 0) {
-                        locationNumber = locationNumber * 100 + 3000;
-                    }
-                    locationNumber += 2000;
                 }
                 if (!this.client.room.checkedLocations.includes(locationNumber)) {
                     this.client.socket.send({ cmd: 'LocationChecks', locations: [locationNumber] });
@@ -512,6 +522,7 @@ class ArchipelagoIntegrationModule {
                     w.APFlags.set('real_evolution', !!options.real_evolution);
                 }
                 
+                w.APFlags.set('allLocations', this.client.room.allLocations);
                 // w.APFlags.set('starters', [2, 5, 8, 26]);
 
                 window.dispatchEvent(new Event('ap:flag-changed'));
@@ -543,15 +554,24 @@ class ArchipelagoIntegrationModule {
             }
 
         });
+        
+        this.client.socket.on('connected', () => {
+            this.disconnected = false;
+        });
 
         this.client.socket.on('disconnected', async () => {
-            this.connected = false;
-            Notifier.notify({
-                message: 'Archipelago: disconnected from server. Location checks will be queued until you reconnect.',
-                type: NotificationConstants.NotificationOption.danger,
-                timeout: 15000,
-            });
-            // (window as any).apLoginFromSaveSelector();
+            this.disconnected = true;
+            while (this.disconnected) {
+                if (await Notifier.warning({
+                    title: 'Disconnected',
+                    message: 'Your client has lost connection to the server. Location checks will be queued until you reconnect.',
+                    type: NotificationConstants.NotificationOption.danger,
+                    confirm: 'Reconnect',
+                })) {
+                    (window as any).apLoginFromSaveSelector();
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                }
+            }
         });
 
         // add item handler
@@ -651,6 +671,7 @@ class ArchipelagoIntegrationModule {
             setFlag('progressivePokeballs', 0);
             setFlag('progressiveEliteBadges', 0);
             setFlag('extraEggSlots', 0);
+            setFlag('enhancedAutoClickerProgressive', 0);
 
             w.APFlags.receivedItems = await w.getItem('receivedItems') || {};
             this.nowItems = {};
@@ -746,10 +767,7 @@ class ArchipelagoIntegrationModule {
                         // Progressive clicks/second
                         setFlag('enhancedAutoClicker', true);
                         setFlag('autoclicker', true);
-                        {
-                            const cur = (w.APFlags?.get ? w.APFlags.get('enhancedAutoClickerProgressive') : w.APFlags?.enhancedAutoClickerProgressive) || 0;
-                            setFlag('enhancedAutoClickerProgressive', Number(cur) + 1);
-                        }
+                        setFlag('enhancedAutoClickerProgressive', this.nowItems[item.id.toString()]);
                         break;
                     case 4: setFlag('enhancedAutoHatchery', true); break;
                     case 5: setFlag('enhancedAutoMine', true); break;
@@ -942,7 +960,7 @@ class ArchipelagoIntegrationModule {
         }
 
         // Do not skip these when gameReady was already set (e.g. reconnects).
-        this.onGameLoaded();
+        // this.onGameLoaded();
     }
 
     private flushQueuedItems() {
@@ -982,6 +1000,7 @@ if (typeof window !== 'undefined') {
     (window as any).ArchipelagoIntegrationModule = instance;
     window.addEventListener('ap:game-initialized', () => {
         // instance.applyChallengeOverridesFromOptions();
+        instance.onGameLoaded();
     });
     // debug helper to inspect last error quickly
     (window as any).__AP_INTEGRATION_DEBUG = {

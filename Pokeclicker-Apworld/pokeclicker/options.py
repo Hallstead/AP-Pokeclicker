@@ -99,6 +99,30 @@ class ProgressiveAutoClicker(Toggle):
     display_name = "Progressive Auto Clicker"
     default = False
 
+class AutoClickerIntervalSize(Range):
+    """
+    Sets the interval size for the Auto Clicker.
+    This determines how many clicks/second each "Progressive Auto Clicker Script" increases.
+    """
+    display_name = "Auto Clicker Interval Size"
+
+    range_start = 1
+    range_end = 25
+    default = 20
+
+class AutoClickerNumIntervals(Range):
+    """
+    Sets the number of intervals for the Auto Clicker Slider.
+    This also determines how many Progressive Auto Clicker Script items are included in the pool.
+    This, combined with the Auto Clicker Interval Size, determines the max click speed for the Auto Clicker Script.
+        Max Click Speed = interval_size * num_intervals
+    """
+    display_name = "Auto Clicker Number of Intervals"
+
+    range_start = 1
+    range_end = 20
+    default = 5
+
 class ProgressiveAutoSafariZone(Toggle):
     """
     Should the Auto Safari Zone speed be progressive?
@@ -304,6 +328,13 @@ class EarlyTownMap(Toggle):
     display_name = "Early Town Map"
     default = False
 
+class EarlyDungeonTicket(Toggle):
+    """
+    Determines if a Dungeon Ticket is forced early.
+    """
+    display_name = "Early Dungeon Ticket"
+    default = False
+
 class MysteryEggInLogic(Toggle):
     """
     Are Mystery Eggs considered in logic for obtaining Pokemon?
@@ -442,6 +473,8 @@ class PokeclickerOptions(PerGameCommonOptions):
     use_scripts: UseScripts
     include_scripts_as_items: IncludeScriptsAsItems
     progressive_autoclicker: ProgressiveAutoClicker
+    auto_clicker_interval_size: AutoClickerIntervalSize
+    auto_clicker_num_intervals: AutoClickerNumIntervals
     progressive_auto_safari_zone: ProgressiveAutoSafariZone
     include_seasonal_events: IncludeSeasonalEvents
     include_codes_as_items: IncludeCodesAsItems
@@ -463,6 +496,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     # wanderer_base_catch_rate: WandererBaseCatchRate
     starter_logic: StarterLogic
     early_town_map: EarlyTownMap
+    early_dungeon_ticket: EarlyDungeonTicket
     mystery_egg_in_logic: MysteryEggInLogic
     clicks_per_second: ClicksPerSecond
     dungeon_logic: DungeonLogic
@@ -484,7 +518,7 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, ProgressiveAutoClicker, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, StartingSafariLevel, StartingUndergroundLevel],
     ),
     OptionGroup(
         "Multiplier Options",
@@ -493,7 +527,7 @@ option_groups = [
     ),
     OptionGroup(
         "Logic Options",
-        [StarterLogic, EarlyTownMap, MysteryEggInLogic, ClicksPerSecond, DungeonLogic, SafariZoneLogic],
+        [StarterLogic, EarlyTownMap, EarlyDungeonTicket, MysteryEggInLogic, ClicksPerSecond, DungeonLogic, SafariZoneLogic],
     ),
     OptionGroup(
         "Challenges",

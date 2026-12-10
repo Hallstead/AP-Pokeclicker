@@ -75,14 +75,20 @@ class Party implements Feature, TmpPartyType {
         const isShadow = shadow === GameConstants.ShadowStatus.Shadow;
         // Capture pre-increment stats to determine first capture
         const prevCaptured = +(App.game.statistics.pokemonCaptured[id]?.() ?? 0);
-        let dexsanity = !!(window as any)?.APFlags?.dexsanity;
-        if (dexsanity && id % 1 !== 0 && !(window as any)?.APFlags?.options.include_alt_pokemon) {
-            dexsanity = false; // Disable Dexsanity for alt forms and seasonal event pokemon
-        } else if (dexsanity && id === 54.01) {
-            dexsanity = false; // Disable Dexsanity for this specific Pokémon (id 54.01)
-        } else if (dexsanity && id >= 252) {
-            dexsanity = false; // Disable Dexsanity for Pokémon with ID greater than 251
+        const allLocations = (window as any)?.APFlags?.allLocations;
+        let apID = id;
+        if (apID % 1 !== 0) {
+            apID = apID * 100 + 3000;
         }
+        apID += 2000;
+        const recieved = !allLocations.includes(apID);
+        // if (dexsanity && id % 1 !== 0 && !(window as any)?.APFlags?.options.include_alt_pokemon) {
+        //     dexsanity = false; // Disable Dexsanity for alt forms and seasonal event pokemon
+        // } else if (dexsanity && id === 54.01) {
+        //     dexsanity = false; // Disable Dexsanity for this specific Pokémon (id 54.01)
+        // } else if (dexsanity && id >= 252) {
+        //     dexsanity = false; // Disable Dexsanity for Pokémon with ID greater than 251
+        // }
 
         PokemonHelper.incrementPokemonStatistics(id, GameConstants.PokemonStatisticsType.Captured, shiny, gender, shadow);
 
@@ -103,21 +109,21 @@ class Party implements Feature, TmpPartyType {
         } else {
             // Create a new party entry
             const created = PokemonFactory.generatePartyPokemon(id, shiny, gender, shadow);
-            created.received = dexsanity ? false : true;
+            created.received = recieved;
             created.caught = true;
             this._caughtPokemon.push(created);
             this._caughtPokemon.sort((a, b) => a.id - b.id);
         }
 
         // Send location check on first capture under Dexsanity (applies to evolutions and normal captures)
-        if (dexsanity) {
+        if (!recieved) {
             (window as any).sendLocationCheck(id, true);
         }
 
         // Resolve name info without assuming partyPokemon exists
         const dataMon = PokemonHelper.getPokemonById(id);
         const name = dataMon?.name;
-        const displayName = name ? PokemonHelper.displayName(name)() : 'Pokemon';
+        const displayName = name ? PokemonHelper.displayName(name) : 'Pokemon';
 
         // Notifications
         if (newCatch && !suppressNewCatchNotification) {
@@ -340,6 +346,35 @@ class Party implements Feature, TmpPartyType {
         return this._caughtPokemonLookup().get(pokemonMap[name].id);
     }
 
+    private _suppressPokerusNoEligibleNotify = false;
+
+    public infectFirstUninfectedPokemon(): void {
+        // Prioritise the kantoStarter before the first dex entry
+        const kantoStarter = App.game.party.getPokemon(GameConstants.RegionalStarters[GameConstants.Region.kanto][player.regionStarters[GameConstants.Region.kanto]()]);
+        const potentialPokemon = [...(kantoStarter ? [kantoStarter] : []), ...this.caughtPokemon];
+        const firstUninfected = potentialPokemon.find(p => p.pokerus === GameConstants.Pokerus.Uninfected);
+        if (firstUninfected) {
+            this._suppressPokerusNoEligibleNotify = false;
+            firstUninfected.pokerus = GameConstants.Pokerus.Contagious;
+            Notifier.notify({
+                message: `${firstUninfected.displayName} has been infected with Pokérus!`,
+                pokemonImage: PokemonHelper.getImage(firstUninfected.id),
+                type: NotificationConstants.NotificationOption.success,
+                sound: NotificationConstants.NotificationSound.General.pokerus,
+                setting: NotificationConstants.NotificationSetting.General.pokerus,
+            });
+        } else if (!this._suppressPokerusNoEligibleNotify) {
+            Notifier.notify({
+                message: 'No more Pokémon to infect.',
+                type: NotificationConstants.NotificationOption.danger,
+            });
+            this._suppressPokerusNoEligibleNotify = true;
+            setTimeout(() => {
+                this._suppressPokerusNoEligibleNotify = false;
+            }, 100);
+        }
+    }
+
     public partyPokemonActiveInSubRegion(region: GameConstants.Region, subregion: GameConstants.SubRegions): Array<PartyPokemon> {
         let caughtPokemon = this.caughtPokemon.filter(p => p.received) as Array<PartyPokemon>;
         if (region == GameConstants.Region.alola && subregion == GameConstants.AlolaSubRegions.MagikarpJump) {
@@ -424,10 +459,6 @@ class Party implements Feature, TmpPartyType {
         return {
             caughtPokemon: this._caughtPokemon().map(x => x.toJSON()),
         };
-    }
-
-    update(delta: number): void {
-        // This method intentionally left blank
     }
 
     get caughtPokemon(): ReadonlyArray<PartyPokemon> {

@@ -57,6 +57,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     location_data = copy.deepcopy(locations.location_data)
     location_name_to_id = {location.name: location.id for location in location_data.values()}
     location_id_to_alias = {}
+    item_table = copy.deepcopy(items.item_table)
 
     # There is always one region that the generator starts from & assumes you can always go back to.
     # This defaults to "Menu", but you can change it by overriding origin_region_name.
@@ -65,6 +66,12 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     # Our world class must have certain functions ("steps") that get called during generation.
     # The main ones are: create_regions, set_rules, create_items.
     # For better structure and readability, we put each of these in their own file.
+    def generate_early(self) -> None:
+        # Generation mutates this data per player, so each world needs its own copy rather than the shared class attributes.
+        self.location_data = copy.deepcopy(locations.location_data)
+        self.item_table = copy.deepcopy(items.item_table)
+        self.location_id_to_alias = {}
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
@@ -81,8 +88,6 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
         items.pre_place_items(self)
 
     def generate_basic(self):
-        # generate_basic.before_generate_basic(self)
-        # generate_basic.generate_basic(self)
         pass
         
 
@@ -104,7 +109,6 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     # slot_data is just a dictionary using basic types, that will be converted to json when sent to the client.
     def fill_slot_data(self) -> Mapping[str, Any]:
         # If you need access to the player's chosen options on the client side, there is a helper for that.
-        attribute_names = [field.name for field in fields(self.options)]
         slot_data = self.options.as_dict(
             # *attribute_names
             "goal",
@@ -114,6 +118,8 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "use_scripts",
             "include_scripts_as_items",
             "progressive_autoclicker",
+            "auto_clicker_interval_size",
+            "auto_clicker_num_intervals",
             "progressive_auto_safari_zone",
             "include_seasonal_events",
             "include_codes_as_items",
@@ -134,6 +140,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "wanderer_base_catch_rate",
             "starter_logic",
             "early_town_map",
+            "early_dungeon_ticket",
             "mystery_egg_in_logic",
             "clicks_per_second",
             "dungeon_logic",
@@ -150,6 +157,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "slow_evs",
             "real_evolution",
         )
+        
         slot_data["event_location_counts"] = {
             'lunar_new_year': 0,
             'hoopa_day': 0,
@@ -157,6 +165,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             'golden_week': 0,
             'flying_pikachu': 2,
             'mewtwo_strikes_back': 13,
+            'pirates_life': 4,
             'halloween': 5,
             'lets_go': 2,
             'christmas': 9,

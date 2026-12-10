@@ -15,8 +15,8 @@ ROUTES_PATH = PROJECT_DIR / "src" / "modules" / "routes" / "RouteData.ts"
 DUNGEONS_PATH = PROJECT_DIR / "src" / "scripts" / "dungeons" / "Dungeon.ts"
 BATTLE_FRONTIER_MILESTONES_PATH = PROJECT_DIR / "src" / "scripts" / "battleFrontier" / "BattleFrontierMilestones.ts"
 ROAMING_PATH = PROJECT_DIR / "src" / "modules" / "pokemons" / "RoamingPokemonList.ts"
-BERRY_PATH = PROJECT_DIR / "src" / "scripts" / "farming" / "Berry.ts"
-FARMING_PATH = PROJECT_DIR / "src" / "scripts" / "farming" / "Farming.ts"
+BERRY_PATH = PROJECT_DIR / "src" / "modules" / "farming" / "Berry.ts"
+BERRYLIST_PATH = PROJECT_DIR / "src" / "modules" / "farming" / "BerryList.ts"
 BERRY_DEAL_PATH = PROJECT_DIR / "src" / "scripts" / "farming" / "BerryDeal.ts"
 TOWN_LIST_PATH = PROJECT_DIR / "src" / "scripts" / "towns" / "TownList.ts"
 ITEM_LIST_PATH = PROJECT_DIR / "src" / "modules" / "items" / "ItemList.ts"
@@ -585,6 +585,8 @@ def compile_pokemon_dictionary():
         "NightTimedStoneEvolution": (0, 1, lambda a: {"item": humanize_enum(a[2]), "time": "night"}),
         "NightTimedLevelEvolution": (0, 1, lambda a: {"level": a[2].strip(), "time": "night"}),
         "DayTimedLevelEvolution": (0, 1, lambda a: {"level": a[2].strip(), "time": "day"}),
+        "EventLevelEvolution": (1, 2, lambda a: {"level": a[3].strip(), "event": strip_quotes(a[0])}),
+        "EventStoneEvolution": (1, 2, lambda a: {"item": humanize_enum(a[3]), "event": strip_quotes(a[0])}),
         "MegaEvolution": (1, 2, lambda a: {"item": humanize_enum(a[0])}),
         "DayTimedMegaEvolution": (1, 2, lambda a: {"item": humanize_enum(a[0]), "time": "day"}),
         "NightTimedMegaEvolution": (1, 2, lambda a: {"item": humanize_enum(a[0]), "time": "night"}),
@@ -1291,6 +1293,7 @@ def compile_pokemon_dictionary():
         deal_text = read_source(generic_deal_ts_path)
         town_text = read_source(town_list_ts_path)
 
+        # Map trader IDs to list of locations (one trader can appear in multiple towns)
         trader_locations = {}
         for match in re.finditer(
             r"new\s+GenericTraderShop\(\s*['\"](\w+)['\"]",
@@ -1303,18 +1306,35 @@ def compile_pokemon_dictionary():
                 town_text[town_start:match.start()],
             )
             if town_match:
-                trader_locations[trader_id] = functionify(town_match.group(1).replace("\\'", "'"))
+                town_name = functionify(town_match.group(1).replace("\\'", "'"))
+                if trader_id not in trader_locations:
+                    trader_locations[trader_id] = []
+                if town_name not in trader_locations[trader_id]:
+                    trader_locations[trader_id].append(town_name)
 
         trades = {}
-        list_marker = re.compile(r"GenericDeal\.list\.(\w+)\s*=\s*ko\.observableArray\(")
+
+        def trade_requirement(deal_args):
+            match = re.search(r"\btradeRequirement\s*:\s*new\s+ObtainedPokemonRequirement\s*\(\s*'((?:\\'|[^'])*)'\s*(?:,\s*false\s*)?\)", deal_args)
+            if match:
+                return match.group(1).replace("\\'", "'")
+            if re.search(r"\btradeRequirement\s*:", deal_args):
+                raise ValueError(f"Unsupported Pokemon trade requirement: {deal_args}")
+            return None
+        
+        # First, extract inlined GenericDeal arrays (ko.observableArray([...]))
+        list_marker = re.compile(r"GenericDeal\.list\.(\w+)\s*=\s*ko\.observableArray\(\[")
         for list_match in list_marker.finditer(deal_text):
             trader_id = list_match.group(1)
-            location = trader_locations.get(trader_id)
-            if not location:
+            locations = trader_locations.get(trader_id, [])
+            if not locations:
                 continue
 
-            array_start = list_match.end() - 1
-            array_body, _ = extract_matching(deal_text, array_start, "(", ")")
+            array_start = deal_text.find("[", list_match.start())
+            array_body, array_close = extract_matching(deal_text, array_start, "[", "]")
+            if array_close == -1:
+                continue
+
             search_pos = 0
             while True:
                 deal_start = array_body.find("new GenericDeal(", search_pos)
@@ -1368,9 +1388,109 @@ def compile_pokemon_dictionary():
                             continue
 
                         if cost_items:
-                            trade = (location, cost_items)
-                            if trade not in trades.setdefault(item_name, []):
-                                trades[item_name].append(trade)
+                            required_pokemon = trade_requirement(deal_args)
+                            # Add trade for each location where this trader appears
+                            for location in locations:
+                                trade = (location, cost_items, required_pokemon)
+                                if trade not in trades.setdefault(item_name, []):
+                                    trades[item_name].append(trade)
+
+                search_pos = deal_end + 1
+
+        # Second, extract generated GenericDeal arrays (this.generateXxx(...))
+        # Find all function calls that generate deals
+        generated_list_marker = re.compile(r"GenericDeal\.list\.(\w+)\s*=\s*ko\.observableArray\(\s*this\.(\w+)\([^)]*\)\s*\)")
+        for gen_match in generated_list_marker.finditer(deal_text):
+            trader_id = gen_match.group(1)
+            func_name = gen_match.group(2)
+            locations = trader_locations.get(trader_id, [])
+            
+            # Find the function definition for this generator
+            func_pattern = r"(?:public|private|static)\s+(?:static\s+)?(\w+)\s+" + re.escape(func_name) + r"\s*\([^)]*\)\s*\{"
+            func_match = re.search(func_pattern, deal_text)
+            if not func_match:
+                continue
+            
+            # Extract function body
+            func_body_start = deal_text.find("{", func_match.start())
+            func_body, func_body_end = extract_matching(deal_text, func_body_start, "{", "}")
+            if func_body_end == -1:
+                continue
+            
+            # Now parse the generated deals within the function
+            search_pos = 0
+            
+            while True:
+                deal_start = func_body.find("new GenericDeal(", search_pos)
+                if deal_start == -1:
+                    break
+
+                deal_open = func_body.find("(", deal_start)
+                deal_args, deal_end = extract_matching(func_body, deal_open, "(", ")")
+                if deal_end == -1:
+                    break
+
+                costs_match = re.search(r"costs\s*:\s*\[", deal_args)
+                profits_match = re.search(r"profits\s*:\s*\[", deal_args)
+                if costs_match and profits_match:
+                    costs_content, _ = extract_matching(
+                        deal_args, deal_args.find("[", costs_match.start()), "[", "]"
+                    )
+                    profits_content, _ = extract_matching(
+                        deal_args, deal_args.find("[", profits_match.start()), "[", "]"
+                    )
+
+                    cost_items = []
+                    currency_costs = []
+                    for cost in split_top_level(costs_content):
+                        item_match = re.search(
+                            r"item\s*:\s*ItemList(?:\[['\"]((?:\\'|[^'\"])+)['\"]\]|\.(\w+))",
+                            cost,
+                        )
+                        if item_match:
+                            cost_items.append((item_match.group(1) or item_match.group(2)).replace("\\'", "'"))
+                            continue
+
+                        amount_match = re.search(
+                            r"currency\s*:\s*new\s+Amount\(\s*\d+\s*,\s*Currency\.(\w+)",
+                            cost,
+                        )
+                        if amount_match:
+                            currency_costs.append(amount_match.group(1))
+                    cost_items = [humanize_underscore(item) for item in cost_items] + currency_costs
+
+                    for profit in split_top_level(profits_content):
+                        item_match = re.search(
+                            r"item\s*:\s*ItemList(?:\[['\"]((?:\\'|[^'\"])+)['\"]\]|\.(\w+))",
+                            profit,
+                        )
+                        if not item_match:
+                            continue
+
+                        item_name = (item_match.group(1) or item_match.group(2)).replace("\\'", "'")
+                        if item_name not in pokemon_names:
+                            continue
+
+                        if cost_items:
+                            required_pokemon = trade_requirement(deal_args)
+                            # If we have known locations for this trader, use them
+                            if locations:
+                                for location in locations:
+                                    trade = (location, cost_items, required_pokemon)
+                                    if trade not in trades.setdefault(item_name, []):
+                                        trades[item_name].append(trade)
+                            # Otherwise extract region requirement for location determination
+                            else:
+                                region_match = re.search(
+                                    r"visibleRequirement\s*:\s*new\s+MaxRegionRequirement\(\s*Region\.(\w+)\s*\)",
+                                    deal_args,
+                                )
+                                if region_match:
+                                    region_name = region_match.group(1).lower()
+                                    deal_location = f"{trader_id}_{region_name}"
+                                    trade = (deal_location, cost_items, required_pokemon)
+                                    if trade not in trades.setdefault(item_name, []):
+                                        trades[item_name].append(trade)
 
                 search_pos = deal_end + 1
 
@@ -1434,9 +1554,9 @@ def compile_pokemon_dictionary():
 
         return trades
 
-    def extract_farm_wanderers(berry_ts_path, farming_ts_path, pokemon_names):
+    def extract_farm_wanderers(berry_ts_path, berry_list_ts_path, pokemon_names):
         berry_text = read_source(berry_ts_path)
-        farming_text = read_source(farming_ts_path)
+        berry_list_text = read_source(berry_list_ts_path)
 
         wanderers = {}
 
@@ -1468,12 +1588,12 @@ def compile_pokemon_dictionary():
 
         search_pos = 0
         while True:
-            berry_start = farming_text.find("new Berry(", search_pos)
+            berry_start = berry_list_text.find("new Berry(", search_pos)
             if berry_start == -1:
                 break
 
-            open_paren = farming_text.find("(", berry_start)
-            args_text, close_paren = extract_matching(farming_text, open_paren, "(", ")")
+            open_paren = berry_list_text.find("(", berry_start)
+            args_text, close_paren = extract_matching(berry_list_text, open_paren, "(", ")")
             if close_paren == -1:
                 break
 
@@ -2018,7 +2138,7 @@ def compile_pokemon_dictionary():
     DUNGEON_ENCOUNTERS = extract_dungeon_encounters(DUNGEONS_PATH, set(POKEMON_ORDER))
     BATTLE_FRONTIER_POKEMON = extract_battle_frontier_pokemon(BATTLE_FRONTIER_MILESTONES_PATH, set(POKEMON_ORDER))
     ROAMERS = extract_roamers(ROAMING_PATH)
-    FARM_WANDERERS = extract_farm_wanderers(BERRY_PATH, FARMING_PATH, set(POKEMON_ORDER))
+    FARM_WANDERERS = extract_farm_wanderers(BERRY_PATH, BERRYLIST_PATH, set(POKEMON_ORDER))
     BERRY_TRADES = extract_berry_trades(BERRY_DEAL_PATH, set(POKEMON_ORDER))
     SHOPS = extract_shop_pokemon(TOWN_LIST_PATH, ITEM_LIST_PATH, set(POKEMON_ORDER))
     GEM_SHOPS = extract_gem_shop_pokemon(GEM_DEAL_PATH, TOWN_LIST_PATH, ITEM_LIST_PATH, set(POKEMON_ORDER))
@@ -2074,6 +2194,7 @@ def compile_pokemon_dictionary():
             "water": [],
             "headbutt": [],
             "special": [],
+            "unconditional_special": [],
             "weather_land": False,
             "region": region_match.group(1).lower() if region_match else None,
         }
@@ -2136,10 +2257,12 @@ def compile_pokemon_dictionary():
             pokemon_list_match = re.search(r"new SpecialRoutePokemon\(\s*\[", special_block)
 
             if pokemon_list_match:
+                args = split_top_level(special_block[open_paren - special_start + 1:-1])
+                requirement = args[1] if len(args) > 1 else ""
                 open_bracket = special_block.find("[", pokemon_list_match.start())
                 content = extract_bracket_content(special_block, open_bracket)
                 special_pokemon = extract_pokemon_names(content)
-                requirement_calls = extract_requirement_calls(special_block)
+                requirement_calls = extract_requirement_calls(requirement)
                 requirements = [
                     {
                         "type": call["type"],
@@ -2151,15 +2274,17 @@ def compile_pokemon_dictionary():
                     for call in requirement_calls
                     if call["type"] != "DayOfWeekRequirement"
                 ]
-                is_weather = re.search(r"\bnew\s+WeatherRequirement\s*\(", special_block) is not None
+                is_weather = re.search(r"\bnew\s+WeatherRequirement\s*\(", requirement) is not None
                 is_day = any(call["type"] == "DayOfWeekRequirement" for call in requirement_calls)
                 routes[route]["weather_land"] |= any(
                     call["type"] == "WeatherRequirement" for call in requirement_calls
                 )
 
                 for name in special_pokemon:
-                    if is_day and not is_weather and name not in routes[route]["land"]:
+                    if is_day and not requirements and name not in routes[route]["land"]:
                         routes[route]["land"].append(name)
+                    elif not requirements and requirement in ("", "undefined", "null"):
+                        routes[route]["unconditional_special"].append(name)
 
                     if requirements:
                         special = {
@@ -2183,6 +2308,7 @@ def compile_pokemon_dictionary():
                 "TemporaryBattleRequirement",
                 "Santa Jynx 1",
             ),
+            ("Magikarp (Pirate)", "SpecialEventRequirement", "A Pirate's Life"),
         ],
         "johto": [
             ("Spooky Togepi", "SpecialEventRequirement", "Halloween!"),
@@ -2192,6 +2318,17 @@ def compile_pokemon_dictionary():
             ("Pikachu (Gengar)", "SpecialEventRequirement", "Halloween!"),
             ("Shuppet", "SpecialEventRequirement", "Halloween!"),
             ("Duskull", "SpecialEventRequirement", "Halloween!"),
+        ],
+        "sinnoh": [
+            ("Captain Lucario", "SpecialEventRequirement", "A Pirate's Life"),
+        ],
+        "alola": [
+            ("Bounsweet (Pirate)", "SpecialEventRequirement", "A Pirate's Life"),
+            ("Steenee (Pirate)", "SpecialEventRequirement", "A Pirate's Life"),
+        ],
+        "galar": [
+            ("Scorbunny (Pirate)", "SpecialEventRequirement", "A Pirate's Life"),
+            ("Raboot (Pirate)", "SpecialEventRequirement", "A Pirate's Life"),
         ],
     }
 
@@ -2235,6 +2372,9 @@ def compile_pokemon_dictionary():
         else:
             for name in water:
                 add_pokemon(name, functionify(route), "land")
+
+        for name in encounters["unconditional_special"]:
+            add_pokemon(name, functionify(route), "land")
 
         for name in headbutt:
             add_pokemon(name, functionify(route), "headbutt")
@@ -2532,7 +2672,7 @@ def compile_pokemon_dictionary():
     )
     EVOLUTION_METADATA_FIELDS = (
         "prev", "level", "item", "time", "region", "environment", "weather",
-        "dayCyclePart", "questline", "dungeon_evolution", "attack", "attackIsPercent",
+        "dayCyclePart", "questline", "dungeon_evolution", "attack", "attackIsPercent", "event",
     )
 
     # Write output as a dictionary literal, keyed by Pokemon name in POKEMON_ORDER
@@ -2930,6 +3070,7 @@ dungeon_evolution = "dungeon evolution"
 environment = "environment"
 weather = "weather"
 dayCyclePart = "dayCyclePart"
+event = "event"
 safari = "safari zone"
 farm_wandering = "farm wandering"
 trades = "trades"
@@ -3063,11 +3204,13 @@ route = "route"
 
                         if field == "trades":
                             print(f"        {field}: [", file=f)
-                            for location, item_names in value:
+                            for trade in value:
+                                location, item_names = trade[:2]
                                 if isinstance(item_names, str):
                                     item_names = [item_names]
                                 items = "[" + ", ".join(quoted(item) for item in item_names) + "]"
-                                print(f"            ({quoted(functionify(location))}, {items}),", file=f)
+                                requirement = f", Has({quoted(trade[2])})" if len(trade) > 2 and trade[2] else ""
+                                print(f"            ({quoted(functionify(location))}, {items}{requirement}),", file=f)
                             print("        ],", file=f)
                             continue
 

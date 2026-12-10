@@ -237,6 +237,8 @@ location_data = {
                 rule=santa_jynx1 & any_kanto_route),
     "Ash Ketchum Kanto": LocationData("Ash Ketchum Kanto", 720, None, "Kanto Champion", ['Temporary Battles'],
                 rule=ash_ketchum_kanto),
+    "Gyarados Crew": LocationData("Gyarados Crew", 743, None, "Kanto", ['Temporary Battles', "Seasonal Events", "A Pirate's Life"],
+                rule=gyarados_crew),
 
     "Silver 1": LocationData("Silver 1", 721, None, "Johto", ['Temporary Battles', "Johto"], alias="Near Cherrygrove City",
                 rule=silver1),
@@ -818,6 +820,8 @@ location_data = {
     "Capture Gigantamax Charizard": LocationData("Capture Gigantamax Charizard", 5603, "Gigantamax Charizard", "Galar Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Charizard (Clone)": LocationData("Capture Charizard (Clone)", 5604, "Charizard (Clone)", "Kanto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Kanto Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back'],
                 rule=make_pokemon_rule("Charizard (Clone)")),
+    "Capture Captain Charizard": LocationData("Capture Captain Charizard", 5605, "Captain Charizard", "Kanto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Kanto Pokemon', 'Seasonal Events', 'A Pirate\'s Life'],
+                rule=make_pokemon_rule("Captain Charizard")),
     "Capture Squirtle (Clone)": LocationData("Capture Squirtle (Clone)", 5701, "Squirtle (Clone)", "Kanto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Kanto Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back'],
                 rule=make_pokemon_rule("Squirtle (Clone)")),
     "Capture Squad Leader Squirtle": LocationData("Capture Squad Leader Squirtle", 5702, "Squad Leader Squirtle", "Johto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Johto Pokemon'],
@@ -991,7 +995,11 @@ location_data = {
     "Capture Magikarp Violet Raindrops": LocationData("Capture Magikarp Violet Raindrops", 17930, "Magikarp Violet Raindrops", "Alola Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Alola Pokemon', 'Roaming Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Magikarp Saucy Violet": LocationData("Capture Magikarp Saucy Violet", 17931, "Magikarp Saucy Violet", "Alola Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Magikarp (Feebas)": LocationData("Capture Magikarp (Feebas)", 17932, "Magikarp (Feebas)", "Hoenn Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented'], inclusion=False),
+    "Capture Magikarp (Pirate)": LocationData("Capture Magikarp (Pirate)", 17933, "Magikarp (Pirate)", "Kanto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Seasonal Events', 'A Pirate\'s Life'], 
+                rule=make_pokemon_rule("Magikarp (Pirate)")),
     "Capture Mega Gyarados": LocationData("Capture Mega Gyarados", 18001, "Mega Gyarados", "Kalos Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented'], inclusion=False),
+    "Capture Gyarados (Captain)": LocationData("Capture Gyarados (Captain)", 18002, "Gyarados (Captain)", "Kanto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Seasonal Events', 'A Pirate\'s Life'], 
+                    rule=make_pokemon_rule("Gyarados (Captain)")),
     "Capture Gigantamax Lapras": LocationData("Capture Gigantamax Lapras", 18101, "Gigantamax Lapras", "Galar Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Ditto (Magikarp)": LocationData("Capture Ditto (Magikarp)", 18201, "Ditto (Magikarp)", "Alola Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Gigantamax Eevee": LocationData("Capture Gigantamax Eevee", 18301, "Gigantamax Eevee", "Galar Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented'], inclusion=False),
@@ -1386,4 +1394,4 @@ def create_events(world: PokeclickerWorld) -> None:
             region.add_event(
                 location.name, location.place_item, location_type=PokeclickerLocation, item_type=items.PokeclickerItem
             )
-            items.item_table[location.place_item].id = None
+            world.item_table[location.place_item].id = None

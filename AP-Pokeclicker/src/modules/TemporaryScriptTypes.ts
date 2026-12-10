@@ -34,6 +34,7 @@ import type WeatherType from './weather/WeatherType';
 import type { MultiplierDecreaser } from './items/types';
 import type BagItem from './interfaces/BagItem';
 import type BattlePokemon from './battles/BattlePokemon';
+import type { HeldItem } from './items/HeldItem';
 
 /*
     These types are only temporary while we are converting things to modules. As things are converted,
@@ -92,7 +93,6 @@ export type TmpGemsType = any;
 export type TmpFarmingType = any;
 export type TmpRedeemableCodesType = any;
 export type TmpQuestsType = any;
-export type TmpQuestType = any;
 export type TmpDiscordType = any;
 export type TmpAchievementTrackerType = any;
 export type TmpBattleFrontierType = any;
@@ -101,7 +101,7 @@ export type TmpDreamOrbControllerType = any;
 export type TmpPurifyChamberType = any;
 export type TmpWeatherAppType = any;
 export type TmpZMovesType = any;
-export type TmpHeldItemType = any;
+//export type TmpHeldItemType = any;
 
 export type TmpGameType = {
     gameState: GameConstants.GameState;
@@ -224,6 +224,7 @@ export type TmpDungeonRunnerType = {
     dungeon: {
         name: string
     };
+    fightingBoss(): boolean,
 };
 
 export type TmpGymType = {
@@ -232,6 +233,13 @@ export type TmpGymType = {
 
 export type TmpGymRunnerType = {
     gymObservable: () => TmpGymType;
+};
+
+export type TmpGymListType = {
+    [gymName: string]: {
+        badgeReward: any;
+        buttonText: string;
+    }
 };
 
 export type TmpAchievementHandlerType = {
@@ -296,7 +304,7 @@ export type TmpPartyPokemonType = {
     shadow: GameConstants.ShadowStatus,
     showShadowImage: boolean,
     vitaminsUsed: Record<GameConstants.VitaminType, KnockoutObservable<number>>;
-    heldItem: KnockoutObservable<TmpHeldItemType>;
+    heldItem: KnockoutObservable<HeldItem>;
     defaultFemaleSprite: KnockoutObservable<boolean>;
     hideShinyImage: KnockoutObservable<boolean>;
     canUseStone(stoneType: GameConstants.StoneType): boolean;
@@ -347,6 +355,7 @@ export type TmpPartyType = {
     alreadyReceivedByName(pokemon: string): boolean;
     receivePokemonById(id: number, arg1: boolean, arg2: boolean): void;
     alreadyReceived(id: number): boolean;
+    infectFirstUninfectedPokemon: () => void;
 };
 
 export type TmpPartyControllerType = {
@@ -375,4 +384,9 @@ export type TmpTemporaryBattleType = {
 
 export type TmpTownType = {
     name: string;
+};
+
+export type TmpVeteranShopType = {
+    list: Record<GameConstants.VeteranUnlock, any>;
+    isUnlockAvailable: (unlock: GameConstants.VeteranUnlock) => boolean;
 };

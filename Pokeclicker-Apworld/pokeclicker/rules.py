@@ -56,6 +56,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             use_scripts=world.options.use_scripts.value,
             include_scripts_as_items=world.options.include_scripts_as_items.value,
             clicks_per_second=world.options.clicks_per_second.value,
+            auto_clicker_num_intervals = world.options.auto_clicker_num_intervals.value,
+            auto_clicker_interval_size = world.options.auto_clicker_interval_size.value,
             player=world.player,
             caching_enabled=world.rule_caching_enabled,
         )
@@ -71,6 +73,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
         use_scripts: bool
         include_scripts_as_items: bool
         clicks_per_second: int
+        auto_clicker_num_intervals: int
+        auto_clicker_interval_size: int
 
         def item_dependencies(self) -> dict[str, set[int]]:
             return {
@@ -148,7 +152,7 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
                 auto_clicker_count = 1
 
             progressive_clicker_count = state.count(
-                "Enhanced Auto Clicker Script (Progressive Clicks/Second)",
+                "Progressive Auto Clicker Script",
                 player,
             )
 
@@ -157,8 +161,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
 
             clicks_per_second = max(
                 self.clicks_per_second,
-                auto_clicker_count * 100,
-                progressive_clicker_count * 20,
+                auto_clicker_count * self.auto_clicker_num_intervals * self.auto_clicker_interval_size,
+                progressive_clicker_count * self.auto_clicker_interval_size,
             )
 
             total_attack = (
@@ -309,13 +313,16 @@ def make_pokemon_rule(
             add_or(battle)
 
     # Trades
-    for location, item_list in pokemon.get("trades", ()):
+    for trade in pokemon.get("trades", ()):
+        location, item_list = trade[:2]
         if location not in globals():
             continue
         rule = globals()[location]
         for item in item_list:
             rule = rule & can_get_item(item)
-        add_or(rule)
+        if len(trade) > 2:
+            rule = rule & trade[2]
+        add_or(rule & Has(region))
 
     # Shops
     for location, currency in pokemon.get("shops", ()):
@@ -426,6 +433,7 @@ def evolution_rule(evolution_data: dict):
     questline = evolution_data.get("questline", None)
     dungeon_evolution = evolution_data.get("dungeon_evolution", None)
     environment = evolution_data.get("environment", None)
+    event = evolution_data.get("event", None)
 
     evolution_rule = None
             
@@ -449,6 +457,8 @@ def evolution_rule(evolution_data: dict):
     #         add_and(dungeon_evolution)
     # if environment is not None:
     #     add_and(make_rule(can_access_environment, environment))
+    if event is not None:
+        add_and(has_seasonal_events)
     rule = evolution_rule if evolution_rule is not None else False_()
 
     return rule
@@ -696,7 +706,7 @@ digletts_cave_entry = digletts_cave & dungeon_attack_needed(2962, 0, False, "Kan
 digletts_cave_clear = digletts_cave & dungeon_attack_needed(2962, 0, True, "Kanto")
 kanto_route_9 = vermilion_city & blue3 & Has("Cascade Badge")
 
-power_plant = kanto_route_9
+power_plant = Has("Soul Badge") & kanto_route_9
 power_plant_entry = power_plant & dungeon_attack_needed(13507, 0, False, "Kanto")
 power_plant_clear = power_plant & dungeon_attack_needed(13507, 0, True, "Kanto")
 
@@ -716,11 +726,11 @@ rocket_game_corner = celadon_city
 rocket_game_corner_entry = rocket_game_corner & dungeon_attack_needed(5820, 0, False, "Kanto")
 rocket_game_corner_clear = rocket_game_corner & dungeon_attack_needed(5820, 0, True, "Kanto")
 
-pokemon_tower = lavender_town & rocket_game_corner_clear
+pokemon_tower = rock_tunnel_clear & kanto_route_10
 pokemon_tower_entry = pokemon_tower & dungeon_attack_needed(7523, 0, False, "Kanto")
 pokemon_tower_clear = pokemon_tower & dungeon_attack_needed(7523, 0, True, "Kanto")
 
-blue4 = pokemon_tower_clear & has_attack(151990, "Kanto")
+blue4 = rock_tunnel_clear & has_attack(151990, "Kanto")
 
 silph_co = saffron_city & blue4
 silph_co_entry = silph_co & dungeon_attack_needed(10515, 0, False, "Kanto")
@@ -792,6 +802,8 @@ new_island = has_seasonal_events
 new_island_entry = new_island & dungeon_attack_needed(18500, 0, False, "Kanto")
 new_island_clear = new_island & dungeon_attack_needed(18500, 0, True, "Kanto")
 
+gyarados_galleon = Has("Kanto") & has_seasonal_events 
+
 
 client_island = Has("Volcano Badge")
 treasure_beach = Has("Volcano Badge")
@@ -809,6 +821,8 @@ fighting_dojo = (Has("Rainbow Badge") | rocket_game_corner_clear) & has_attack(2
 ash_ketchum_new_island = new_island_clear & has_attack(454992, "Kanto")
 
 santa_jynx1 = has_seasonal_events & bills_house & has_attack(10048, "Kanto")
+
+gyarados_crew = has_seasonal_events & has_attack(556611, "Kanto")
 
 ash_ketchum_kanto = Has("Kanto Elite Champion Badge") & has_attack(737710, "Kanto")
 
@@ -1119,6 +1133,7 @@ ITEM_TYPES = {
     'Dark Gems': False_(),
     'Steel Gems': False_(),
     'Fairy Gems': False_(),
+    'Relic Gold': has_seasonal_events
 }
 
 def can_get_item(item_type: str):

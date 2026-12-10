@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from math import floor
 from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
@@ -57,7 +58,7 @@ item_table = {
     "Auto Battle Items Script": ItemData(201, ItemClassification.useful, ['Scripts']),
     "Catch Filter Fantasia Script": ItemData(202, ItemClassification.useful, ['Scripts']),
     "Enhanced Auto Clicker Script": ItemData(203, ItemClassification.useful, ['Scripts', 'Not Progressive Auto Clicker']),
-    "Enhanced Auto Clicker Script (Progressive Clicks/Second)": ItemData(204, ItemClassification.useful, ['Scripts', 'Progressive Auto Clicker'], 5),
+    "Progressive Auto Clicker Script": ItemData(204, ItemClassification.useful, ['Scripts', 'Progressive Auto Clicker'], 5),
     "Enhanced Auto Hatchery Script": ItemData(205, ItemClassification.useful, ['Scripts']),
     "Enhanced Auto Mine Script": ItemData(206, ItemClassification.progression, ['Scripts']),
     "Simple Auto Farmer Script": ItemData(207, ItemClassification.useful, ['Scripts']),
@@ -377,6 +378,7 @@ item_table = {
     "Mega Charizard Y": ItemData(5602, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
     "Gigantamax Charizard": ItemData(5603, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
     "Charizard (Clone)": ItemData(5604, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
+    "Captain Charizard": ItemData(5605, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Seasonal Events', 'A Pirate\'s Life']),
     "Squirtle (Clone)": ItemData(5701, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Roaming Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
     "Squad Leader Squirtle": ItemData(5702, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Johto Pokemon', 'Johto Alt Pokemon']),
     "Wartortle (Clone)": ItemData(5801, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
@@ -535,7 +537,9 @@ item_table = {
     "Magikarp Violet Raindrops": ItemData(17930, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Roaming Pokemon', 'Not Implemented']),
     "Magikarp Saucy Violet": ItemData(17931, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Not Implemented']),
     "Magikarp (Feebas)": ItemData(17932, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented']),
+    "Magikarp (Pirate)": ItemData(17933, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'A Pirate\'s Life']),
     "Mega Gyarados": ItemData(18001, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
+    "Gyarados (Captain)": ItemData(18002, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'A Pirate\'s Life']),
     "Gigantamax Lapras": ItemData(18101, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
     "Ditto (Magikarp)": ItemData(18201, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented']),
     "Gigantamax Eevee": ItemData(18301, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
@@ -800,7 +804,7 @@ def get_random_filler_item_name(world: PokeclickerWorld) -> str:
     return world.random.choice(filler_items)
 
 def is_item_enabled(world: PokeclickerWorld, item_name: str, ignored_groups: tuple[str, ...] = ()) -> bool:
-    item = item_table.get(item_name)
+    item = world.item_table.get(item_name)
     if not item:
         return False
     for group in item.groups:
@@ -813,7 +817,7 @@ def create_item_with_correct_classification(world: PokeclickerWorld, name: str) 
         classification = ItemClassification.filler
         id = FILLER_ID_START + filler_items.index(name)
     else:
-        item = item_table[name]
+        item = world.item_table[name]
         classification = item.classification
         id = item.id
 
@@ -833,7 +837,7 @@ def create_all_items(world: PokeclickerWorld) -> None:
 
     itempool: list[Item] = []
 
-    for name, item in item_table.items():
+    for name, item in world.item_table.items():
         if item.id is None:
             continue
         make_item = True
@@ -844,9 +848,15 @@ def create_all_items(world: PokeclickerWorld) -> None:
         if not make_item:
             continue
 
+        if name == "Progressive Auto Clicker Script":
+            num_intervals = world.options.auto_clicker_num_intervals.value
+            item.count = num_intervals
+
         id = item.id
         classification = item.classification
         for _ in range(item.count):
+            if world.debug:
+                print(f"Adding item: {name}")
             itempool.append(PokeclickerItem(name, classification, id, world.player))
 
     # # Some items may only exist if the player enables certain options.
@@ -945,6 +955,15 @@ def set_place_items(world: PokeclickerWorld):
     # Early Town Map
     world.multiworld.early_items[world.player]["Town Map"] = world.options.early_town_map
 
+    # Early Dungeon Ticket
+    if world.options.early_dungeon_ticket:
+        if world.options.dexsanity.value == 4:
+            world.multiworld.early_items[world.player]["Dungeon Ticket"] = world.options.early_dungeon_ticket
+        else:
+            locations = ["Blue 1", "Purchase the Dungeon Ticket in Viridian City"]
+            location_name = world.random.choice(locations)
+            world.location_data[location_name].place_item = "Dungeon Ticket"
+
     # Dexsanity
     if world.options.dexsanity.value == 2: # Per Region
         for location in world.location_data.values():
@@ -975,8 +994,8 @@ def debug(world: PokeclickerWorld):
         item.name
         for item in world.multiworld.itempool
         if item.player == world.player
-        and item.name in item_table
-        and "Pokemon" in item_table[item.name].groups
+        and item.name in world.item_table
+        and "Pokemon" in world.item_table[item.name].groups
     )
 
     print(f"Pokeclicker Pokémon pool debug for player {world.player} (Dexsanity: {world.options.dexsanity})")
@@ -1006,12 +1025,12 @@ def pre_place_items(world):
         forbidden_item_names = []
 
         if manual_location.dont_place_item:
-            forbidden_item_names.extend([i for i in item_table.keys() if i in manual_location.dont_place_item])
+            forbidden_item_names.extend([i for i in world.item_table.keys() if i in manual_location.dont_place_item])
 
         if manual_location.dont_place_item_category:
             forbidden_item_names.extend([
                 item_name
-                for item_name, item_data in item_table.items()
+                for item_name, item_data in world.item_table.items()
                 if set(item_data.groups).intersection(manual_location.dont_place_item_category)
             ])
 
@@ -1038,7 +1057,7 @@ def pre_place_items(world):
         if location_data.place_item_category:
             eligible_item_names += [
                 item_name
-                for item_name, item_data in item_table.items()
+                for item_name, item_data in world.item_table.items()
                 if set(item_data.groups).intersection(location_data.place_item_category)
             ]
             place_messages.append('", "'.join(location_data.place_item_category) + " category(ies)")
@@ -1052,7 +1071,7 @@ def pre_place_items(world):
         if location_data.dont_place_item_category:
             forbidden_item_names += [
                 item_name
-                for item_name, item_data in item_table.items()
+                for item_name, item_data in world.item_table.items()
                 if set(item_data.groups).intersection(location_data.dont_place_item_category)
             ]
             forbid_messages.append('", "'.join(location_data.dont_place_item_category) + ' category(ies)')

@@ -14,18 +14,24 @@ export default class KeyItem {
     public unlocker: KnockoutSubscription;
     public isUnlocked: KnockoutObservable<boolean>;
     public locationId: number | null = null;
+    public allowMultipleUnlocks: boolean;
 
-    constructor(id: KeyItemType, description: string, unlockReq?: () => boolean, isUnlocked = false,
+    constructor(id: KeyItemType,
+        description: string,
+        unlockReq?: () => boolean,
+        isUnlocked = false,
         public unlockRewardOnClose = () => {},
         displayName?: string,
         public unlockRewardOnUnlock = () => {},
-        locationId: number | null = null) {
-            
+        locationId: number | null = null,
+        allowMultipleUnlocks = false,
+    ) {
         this.id = id;
         this.displayName = displayName ?? GameConstants.humanifyString(KeyItemType[this.id]);
         this.description = description;
         this.isUnlocked = ko.observable(isUnlocked ?? false);
         this.locationId = locationId;
+        this.allowMultipleUnlocks = allowMultipleUnlocks;
 
         if (this.isUnlocked() || typeof unlockReq !== 'function') {
             this.unlockReq = null;
