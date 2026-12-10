@@ -56,6 +56,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             use_scripts=world.options.use_scripts.value,
             include_scripts_as_items=world.options.include_scripts_as_items.value,
             clicks_per_second=world.options.clicks_per_second.value,
+            auto_clicker_num_intervals = world.options.auto_clicker_num_intervals.value,
+            auto_clicker_interval_size = world.options.auto_clicker_interval_size.value,
             player=world.player,
             caching_enabled=world.rule_caching_enabled,
         )
@@ -71,6 +73,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
         use_scripts: bool
         include_scripts_as_items: bool
         clicks_per_second: int
+        auto_clicker_num_intervals: int
+        auto_clicker_interval_size: int
 
         def item_dependencies(self) -> dict[str, set[int]]:
             return {
@@ -148,7 +152,7 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
                 auto_clicker_count = 1
 
             progressive_clicker_count = state.count(
-                "Enhanced Auto Clicker Script (Progressive Clicks/Second)",
+                "Progressive Auto Clicker Script",
                 player,
             )
 
@@ -157,8 +161,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
 
             clicks_per_second = max(
                 self.clicks_per_second,
-                auto_clicker_count * 100,
-                progressive_clicker_count * 20,
+                auto_clicker_count * self.auto_clicker_num_intervals * self.auto_clicker_interval_size,
+                progressive_clicker_count * self.auto_clicker_interval_size,
             )
 
             total_attack = (

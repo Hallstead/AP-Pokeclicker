@@ -19,6 +19,7 @@ const APChangelogItems = [
     new Changelog(changelogType.CHANGE, 'Added auto catch wanderers to Simple Auto Farmer script.'),
     new Changelog(changelogType.CHANGE, 'Disconnected notification now has a button to reconnect.'),
     new Changelog(changelogType.CHANGE, 'Made it so all pokemon that do not have a capture location are added to the party when caught.'),
+    new Changelog(changelogType.CHANGE, 'Updated auto clicker script to use new interval size and number of intervals settings.'),
     new Changelog(changelogType.FIXED, 'Delayed post-initialized code activation to prevent race conditions.'),
 ];
 

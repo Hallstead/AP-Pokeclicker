@@ -220,7 +220,7 @@ class EnhancedAutoClicker {
 
         // Try enabling via APFlags if already present
         EnhancedAutoClicker.applyAutoclickerEnableFromFlag();
-        // Also apply progressive max clicks if provided via APFlags
+        // Apply the configured and progressive limits if available.
         EnhancedAutoClicker.applyAutoclickerProgressiveFromFlag();
         // Poll briefly in case APFlags appears slightly after init
         (function pollAPFlagOnce(maxMs = 10000, intervalMs = 500) {
@@ -315,31 +315,40 @@ class EnhancedAutoClicker {
     }
 
     /**
-     * Apply progressive max clicks setting from AP flag.
-     * Sets both maxClickMultiplier and current autoClickMultiplier to the provided value, updates slider and rate label,
-     * persists the multiplier, and restarts the loop if running. Ignores if value is undefined.
+     * Apply configured click intervals and the progressive unlock limit.
      */
     static applyAutoclickerProgressiveFromFlag(forceValue) {
+        const w = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window);
+        const flags = w.APFlags;
+        const options = flags && (typeof flags.get === 'function' ? flags.get('options') : flags.options);
+        const interval = options?.auto_clicker_interval_size || 20;
+        const num_intervals = options?.auto_clicker_num_intervals || 5;
+        if (!Number.isInteger(interval) || interval < 1 || !Number.isInteger(num_intervals) || num_intervals < 1) {
+            console.error('Invalid Archipelago auto clicker rate options:', interval, num_intervals);
+            return;
+        }
         const raw = (typeof forceValue === 'number') ? forceValue : this.getAPAutoclickerProgressiveFlag();
-        if (typeof raw === 'undefined' || raw == 0) return;
-        // Clamp to sane integer >= 1
-        const next = Math.max(1, Math.floor(raw));
+        if (raw !== undefined && (!Number.isInteger(raw) || raw < 0)) {
+            console.error('Invalid Archipelago progressive auto clicker count:', raw);
+            return;
+        }
+        const progressive = options ? options.progressive_autoclicker && options.include_scripts_as_items : raw > 0;
+        const next = progressive ? Math.max(1, raw || 0) : num_intervals;
+        this.ticksPerSecond = interval;
         this.maxClickMultiplier = next;
-        this.autoClickMultiplier = next;
-        // try { localStorage.setItem('autoClickMultiplier', this.autoClickMultiplier); } catch (_) { /* ignore */ }
+        this.autoClickMultiplier = progressive && raw > 0 ? next : Math.min(this.autoClickMultiplier, next);
 
         const slider = document.getElementById('auto-click-rate');
         if (slider && slider instanceof HTMLInputElement) {
             slider.max = String(next);
-            slider.value = String(next);
+            slider.value = String(this.autoClickMultiplier);
         }
         const info = document.getElementById('auto-click-rate-info');
         if (info) {
             const displayNum = (this.ticksPerSecond * this.autoClickMultiplier).toLocaleString('en-US', { maximumFractionDigits: 2 });
             info.textContent = `Click Attack Rate: ${displayNum}/s`;
         }
-        // If running, restart the loop to apply new multiplier immediately
-        try { if (this.autoClickState && this.autoClickState()) { this.toggleAutoClickerLoop(); } } catch (_) { /* ignore */ }
+        if (slider && this.autoClickState()) this.toggleAutoClickerLoop();
     }
 
     /**
@@ -1242,6 +1251,8 @@ class EnhancedAutoClicker {
                     if (typeof detail.value === 'number') {
                         EnhancedAutoClicker.applyAutoclickerProgressiveFromFlag(detail.value);
                     }
+                } else if (detail.key === 'options') {
+                    EnhancedAutoClicker.applyAutoclickerProgressiveFromFlag();
                 }
             } catch (_) { /* ignore */ }
         });

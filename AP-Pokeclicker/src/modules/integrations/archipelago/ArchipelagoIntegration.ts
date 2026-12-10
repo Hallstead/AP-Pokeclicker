@@ -229,6 +229,8 @@ class ArchipelagoIntegrationModule {
         type GameOptions = {
             dexsanity: number,
             include_alt_pokemon: boolean,
+            auto_clicker_interval_size: number,
+            auto_clicker_num_intervals: number,
             use_scripts: number,
             include_scripts_as_items: number,
             progressive_autoclicker: number,
@@ -268,6 +270,8 @@ class ArchipelagoIntegrationModule {
             use_scripts: 0,
             include_scripts_as_items: 0,
             progressive_autoclicker: 0,
+            auto_clicker_interval_size: 20,
+            auto_clicker_num_intervals: 5,
             progressive_auto_safari_zone: 0,
             include_seasonal_events: true,
             include_codes_as_items: false,
@@ -667,6 +671,7 @@ class ArchipelagoIntegrationModule {
             setFlag('progressivePokeballs', 0);
             setFlag('progressiveEliteBadges', 0);
             setFlag('extraEggSlots', 0);
+            setFlag('enhancedAutoClickerProgressive', 0);
 
             w.APFlags.receivedItems = await w.getItem('receivedItems') || {};
             this.nowItems = {};
@@ -762,10 +767,7 @@ class ArchipelagoIntegrationModule {
                         // Progressive clicks/second
                         setFlag('enhancedAutoClicker', true);
                         setFlag('autoclicker', true);
-                        {
-                            const cur = (w.APFlags?.get ? w.APFlags.get('enhancedAutoClickerProgressive') : w.APFlags?.enhancedAutoClickerProgressive) || 0;
-                            setFlag('enhancedAutoClickerProgressive', Number(cur) + 1);
-                        }
+                        setFlag('enhancedAutoClickerProgressive', this.nowItems[item.id.toString()]);
                         break;
                     case 4: setFlag('enhancedAutoHatchery', true); break;
                     case 5: setFlag('enhancedAutoMine', true); break;
