@@ -136,6 +136,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "farm_point_multiplier",
             "contest_token_multiplier",
             "exp_multiplier",
+            "egg_step_multiplier",
             # "wanderer_appearance_multiplier",
             # "wanderer_base_catch_rate",
             "starter_logic",

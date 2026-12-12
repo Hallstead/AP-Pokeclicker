@@ -206,9 +206,14 @@ class ArchipelagoIntegrationModule {
         }
     }
 
+    private applyMultiplierOverridesFromOptions() {
+        App.game.multiplier.addBonus('eggStep', () => (window as any).APFlags.options.egg_step_multiplier, 'Archipelago');
+    }
+
     public onGameLoaded() {
         this.applyStartingLevelOverridesFromOptions();
         this.applyChallengeOverridesFromOptions();
+        this.applyMultiplierOverridesFromOptions();
     }
 
     // Initialize and optionally auto-connect. We dynamically import the runtime
@@ -249,6 +254,7 @@ class ArchipelagoIntegrationModule {
             battle_point_multiplier: number,
             contest_token_multiplier: number,
             exp_multiplier: number,
+            egg_step_multiplier: number,
             wanderer_appearance_multiplier: number,
             wanderer_catch_rate: number,
             regional_attack_debuff: boolean,
@@ -287,6 +293,7 @@ class ArchipelagoIntegrationModule {
             battle_point_multiplier: 1,
             contest_token_multiplier: 1,
             exp_multiplier: 1,
+            egg_step_multiplier: 1,
             wanderer_appearance_multiplier: 1,
             wanderer_catch_rate: 1,
             regional_attack_debuff: true,
@@ -999,7 +1006,6 @@ const instance = new ArchipelagoIntegrationModule();
 if (typeof window !== 'undefined') {
     (window as any).ArchipelagoIntegrationModule = instance;
     window.addEventListener('ap:game-initialized', () => {
-        // instance.applyChallengeOverridesFromOptions();
         instance.onGameLoaded();
     });
     // debug helper to inspect last error quickly

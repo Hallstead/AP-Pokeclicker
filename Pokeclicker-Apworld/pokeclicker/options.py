@@ -292,6 +292,15 @@ class ExpMultiplier(Range):
     range_start = 1
     range_end = 10
     default = 1
+
+class EggStepMultiplier(Range):
+    """
+    A multiplier for the number of steps earned to hatch eggs.
+    """
+    display_name = "Egg Step Multiplier"
+    range_start = 1
+    range_end = 10
+    default = 1
     
 class WandererAppearanceMultiplier(Range):
     """
@@ -492,6 +501,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     contest_token_multiplier: ContestTokenMultiplier
     # battle_point_multiplier: BattlePointMultiplier
     exp_multiplier: ExpMultiplier
+    egg_step_multiplier: EggStepMultiplier
     # wanderer_appearance_multiplier: WandererAppearanceMultiplier
     # wanderer_base_catch_rate: WandererBaseCatchRate
     starter_logic: StarterLogic
@@ -522,7 +532,7 @@ option_groups = [
     ),
     OptionGroup(
         "Multiplier Options",
-        [PokedollarMultiplier, DungeonTokenMultiplier, QuestPointMultiplier, DiamondMultiplier, FarmPointMultiplier, ContestTokenMultiplier, ExpMultiplier, RoamingEncounterMultiplier, RoamingEncounterMultiplierRoute],
+        [PokedollarMultiplier, DungeonTokenMultiplier, QuestPointMultiplier, DiamondMultiplier, FarmPointMultiplier, ContestTokenMultiplier, ExpMultiplier, EggStepMultiplier, RoamingEncounterMultiplier, RoamingEncounterMultiplierRoute],
         # [WandererAppearanceMultiplier, WandererBaseCatchRate],
     ),
     OptionGroup(

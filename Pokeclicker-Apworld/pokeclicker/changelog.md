@@ -1,3 +1,12 @@
+# v0.2.3
+## Added Features:
+- Added Egg Step Multiplier
+
+## Updates:
+
+## Fixed Defects:
+
+
 # v0.2.2
 ## Added Features:
 - Added Changelog
