@@ -12,6 +12,7 @@ const APChangelogItems = [
     // note that month is 0 indexed
     new ChangelogUpdate('v0.2.4', new Date(2026, 11, 10)),
     new Changelog(changelogType.NEW, 'Added Egg Step Multiplier.'),
+    new Changelog(changelogType.NEW, 'Added Progressive Multipliers.'),
 
     // v0.2.3
     new ChangelogUpdate('v0.2.3', new Date(2026, 11, 10)),

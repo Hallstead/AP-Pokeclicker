@@ -198,15 +198,32 @@ class StartingUndergroundLevel(Range):
     range_end = 60
     default = 0
 
-class RoamingEncounterMultiplier(Range):
+class RoamingEncounterMultiplierStartingValue(Range):
     """
-    Sets the multiplier for roaming encounter rates on the boosted route.
+    The starting value for the Roaming Encounter Chance multiplier.
+    If this and the ending value are the same, there will be no progressive items for this multiplier.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    Higher values make roaming Pokemon appear more frequently on that route.
+        If the multiplier is set to 137, roaming pokemon will appear roughly 5-10% of encounters,
+            depending on where the boosted route is.
+        To activate this multipier in a given region, talk to that region's Roamer NPC after defeating the champion.
+    """
+    display_name = "Roaming Encounter Chance Multiplier Starting Value"
+    range_start = 1
+    range_end = 150
+    default = 2
+
+class RoamingEncounterMultiplierEndingValue(Range):
+    """
+    The ending value for the Roaming Encounter Chance multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     Higher values make roaming Pokemon appear more frequently on that route.
     If the multiplier is set to 137, roaming pokemon will appear roughly 5-10% of encounters,
         depending on where the boosted route is.
     To activate this multipier in a given region, talk to that region's Roamer NPC after defeating the champion.
     """
-    display_name = "Roaming Encounter Chance Multiplier"
+    display_name = "Roaming Encounter Chance Multiplier Ending Value"
     range_start = 1
     range_end = 150
     default = 2
@@ -221,92 +238,220 @@ class RoamingEncounterMultiplierRoute(Toggle):
     display_name = "Roaming Encounter Chance Multiplier Only For Boosted Route"
     default = True
 
-class PokedollarMultiplier(Range):
+class PokedollarMultiplierStartingValue(Range):
     """
     A multiplier for the amount of Pokedollars earned from all sources.
     """
-    display_name = "Pokedollar Multiplier"
+    display_name = "Pokedollar Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class DungeonTokenMultiplier(Range):
+class PokedollarMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of Dungeon Tokens earned from all sources.
+    The ending value for the Pokedollar multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Dungeon Token Multiplier"
+    display_name = "Pokedollar Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class DungeonTokenMultiplierStartingValue(Range):
+    """
+    The starting value for the Dungeon Token multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Dungeon Token Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class DungeonTokenMultiplierEndingValue(Range):
+    """
+    The ending value for the Dungeon Token multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Dungeon Token Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
     
-class QuestPointMultiplier(Range):
+class QuestPointMultiplierStartingValue(Range):
     """
-    A multiplier for the amount of Quest Points earned from all sources.
+    The starting value for the Quest Point multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Quest Point Multiplier"
+    display_name = "Quest Point Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class DiamondMultiplier(Range):
+class QuestPointMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of Diamonds earned from all sources.
+    The ending value for the Quest Point multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Diamond Multiplier"
+    display_name = "Quest Point Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class FarmPointMultiplier(Range):
+class DiamondMultiplierStartingValue(Range):
     """
-    A multiplier for the amount of Farm Points earned from all sources.
+    The starting value for the Diamond multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Farm Point Multiplier"
+    display_name = "Diamond Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class BattlePointMultiplier(Range):
+class DiamondMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of Battle Points earned from all sources.
+    The ending value for the Diamond multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Battle Point Multiplier"
+    display_name = "Diamond Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class ContestTokenMultiplier(Range):
+class FarmPointMultiplierStartingValue(Range):
     """
-    A multiplier for the amount of Contest Tokens earned from all sources.
+    The starting value for the Farm Point multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Contest Token Multiplier"
+    display_name = "Farm Point Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class ExpMultiplier(Range):
+class FarmPointMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of exp earned from battles.
+    The ending value for the Farm Point multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Exp Multiplier"
+    display_name = "Farm Point Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class EggStepMultiplier(Range):
+class BattlePointMultiplierStartingValue(Range):
     """
-    A multiplier for the number of steps earned to hatch eggs.
+    The starting value for the Battle Point multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Egg Step Multiplier"
+    display_name = "Battle Point Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class BattlePointMultiplierEndingValue(Range):
+    """
+    The ending value for the Battle Point multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Battle Point Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ContestTokenMultiplierStartingValue(Range):
+    """
+    The starting value for the Contest Token multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Contest Token Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ContestTokenMultiplierEndingValue(Range):
+    """
+    The ending value for the Contest Token multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Contest Token Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ExpMultiplierStartingValue(Range):
+    """
+    The starting value for the Exp multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Exp Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ExpMultiplierEndingValue(Range):
+    """
+    The ending value for the Exp multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Exp Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class EggStepMultiplierStartingValue(Range):
+    """
+    The starting value for the Egg Step multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Egg Step Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class EggStepMultiplierEndingValue(Range):
+    """
+    The ending value for the Egg Step multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Egg Step Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
     
-class WandererAppearanceMultiplier(Range):
+class WandererAppearanceMultiplierStartingValue(Range):
     """
-    A multiplier for the chance a Wanderer has to appear in the farm.
+    The starting value for the Wanderer Appearance multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Wanderer Appearance Multiplier"
+    display_name = "Wanderer Appearance Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class WandererAppearanceMultiplierEndingValue(Range):
+    """
+    The ending value for the Wanderer Appearance multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Wanderer Appearance Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
@@ -491,18 +636,29 @@ class PokeclickerOptions(PerGameCommonOptions):
     include_black_glasses: IncludeBlackGlasses
     starting_safari_level: StartingSafariLevel
     starting_underground_level: StartingUndergroundLevel
-    roaming_encounter_multiplier: RoamingEncounterMultiplier
+    roaming_encounter_multiplier_starting_value: RoamingEncounterMultiplierStartingValue
+    roaming_encounter_multiplier_ending_value: RoamingEncounterMultiplierEndingValue
     roaming_encounter_multiplier_route: RoamingEncounterMultiplierRoute
-    pokedollar_multiplier: PokedollarMultiplier
-    dungeon_token_multiplier: DungeonTokenMultiplier
-    quest_point_multiplier: QuestPointMultiplier
-    diamond_multiplier: DiamondMultiplier
-    farm_point_multiplier: FarmPointMultiplier
-    contest_token_multiplier: ContestTokenMultiplier
-    # battle_point_multiplier: BattlePointMultiplier
-    exp_multiplier: ExpMultiplier
-    egg_step_multiplier: EggStepMultiplier
-    # wanderer_appearance_multiplier: WandererAppearanceMultiplier
+    pokedollar_multiplier_starting_value: PokedollarMultiplierStartingValue
+    pokedollar_multiplier_ending_value: PokedollarMultiplierEndingValue
+    dungeon_token_multiplier_starting_value: DungeonTokenMultiplierStartingValue
+    dungeon_token_multiplier_ending_value: DungeonTokenMultiplierEndingValue
+    quest_point_multiplier_starting_value: QuestPointMultiplierStartingValue
+    quest_point_multiplier_ending_value: QuestPointMultiplierEndingValue
+    diamond_multiplier_starting_value: DiamondMultiplierStartingValue
+    diamond_multiplier_ending_value: DiamondMultiplierEndingValue
+    farm_point_multiplier_starting_value: FarmPointMultiplierStartingValue
+    farm_point_multiplier_ending_value: FarmPointMultiplierEndingValue
+    contest_token_multiplier_starting_value: ContestTokenMultiplierStartingValue
+    contest_token_multiplier_ending_value: ContestTokenMultiplierEndingValue
+    # battle_point_multiplier_starting_value: BattlePointMultiplierStartingValue
+    # battle_point_multiplier_ending_value: BattlePointMultiplierEndingValue
+    exp_multiplier_starting_value: ExpMultiplierStartingValue
+    exp_multiplier_ending_value: ExpMultiplierEndingValue
+    egg_step_multiplier_starting_value: EggStepMultiplierStartingValue
+    egg_step_multiplier_ending_value: EggStepMultiplierEndingValue
+    # wanderer_appearance_multiplier: WandererAppearanceMultiplierStartingValue
+    # wanderer_appearance_multiplier_ending_value: WandererAppearanceMultiplierEndingValue
     # wanderer_base_catch_rate: WandererBaseCatchRate
     starter_logic: StarterLogic
     early_town_map: EarlyTownMap
@@ -532,7 +688,7 @@ option_groups = [
     ),
     OptionGroup(
         "Multiplier Options",
-        [PokedollarMultiplier, DungeonTokenMultiplier, QuestPointMultiplier, DiamondMultiplier, FarmPointMultiplier, ContestTokenMultiplier, ExpMultiplier, EggStepMultiplier, RoamingEncounterMultiplier, RoamingEncounterMultiplierRoute],
+        [PokedollarMultiplierStartingValue, PokedollarMultiplierEndingValue, DungeonTokenMultiplierStartingValue, DungeonTokenMultiplierEndingValue, QuestPointMultiplierStartingValue, QuestPointMultiplierEndingValue, DiamondMultiplierStartingValue, DiamondMultiplierEndingValue, FarmPointMultiplierStartingValue, FarmPointMultiplierEndingValue, ContestTokenMultiplierStartingValue, ContestTokenMultiplierEndingValue, ExpMultiplierStartingValue, ExpMultiplierEndingValue, EggStepMultiplierStartingValue, EggStepMultiplierEndingValue, RoamingEncounterMultiplierStartingValue, RoamingEncounterMultiplierEndingValue, RoamingEncounterMultiplierRoute],
         # [WandererAppearanceMultiplier, WandererBaseCatchRate],
     ),
     OptionGroup(

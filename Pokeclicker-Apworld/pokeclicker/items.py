@@ -105,6 +105,24 @@ item_table = {
     "Primary Egg Slot": ItemData(503, ItemClassification.useful, ['Extra Slots', 'Not Implemented']),
     "Palaeontologist Token": ItemData(504, ItemClassification.progression, ['Palaeontologist']),
     "Black Glasses": ItemData(505, ItemClassification.progression, ['Squirtle Squad', 'Johto']),
+    "Progressive Roaming Encounter Multiplier": ItemData(506, ItemClassification.useful, ['Progressive Roaming Encounter Multiplier']),
+    "Trap: Regressive Roaming Encounter Multiplier": ItemData(507, ItemClassification.trap, ['Regressive Roaming Encounter Multiplier']),
+    "Progressive Pokedollar Multiplier": ItemData(508, ItemClassification.useful, ['Progressive Pokedollar Multiplier']),
+    "Trap: Regressive Pokedollar Multiplier": ItemData(509, ItemClassification.trap, ['Regressive Pokedollar Multiplier']),
+    "Progressive Dungeon Token Multiplier": ItemData(510, ItemClassification.useful, ['Progressive Dungeon Token Multiplier']),
+    "Trap: Regressive Dungeon Token Multiplier": ItemData(511, ItemClassification.trap, ['Regressive Dungeon Token Multiplier']),
+    "Progressive Quest Point Multiplier": ItemData(512, ItemClassification.useful, ['Progressive Quest Point Multiplier']),
+    "Trap: Regressive Quest Point Multiplier": ItemData(513, ItemClassification.trap, ['Regressive Quest Point Multiplier']),
+    "Progressive Diamond Multiplier": ItemData(514, ItemClassification.useful, ['Progressive Diamond Multiplier']),
+    "Trap: Regressive Diamond Multiplier": ItemData(515, ItemClassification.trap, ['Regressive Diamond Multiplier']),
+    "Progressive Farm Point Multiplier": ItemData(516, ItemClassification.useful, ['Progressive Farm Point Multiplier']),
+    "Trap: Regressive Farm Point Multiplier": ItemData(517, ItemClassification.trap, ['Regressive Farm Point Multiplier']),
+    "Progressive Contest Token Multiplier": ItemData(518, ItemClassification.useful, ['Progressive Contest Token Multiplier']),
+    "Trap: Regressive Contest Token Multiplier": ItemData(519, ItemClassification.trap, ['Regressive Contest Token Multiplier']),
+    "Progressive Exp Multiplier": ItemData(520, ItemClassification.useful, ['Progressive Exp Multiplier']),
+    "Trap: Regressive Exp Multiplier": ItemData(521, ItemClassification.trap, ['Regressive Exp Multiplier']),
+    "Progressive Egg Step Multiplier": ItemData(522, ItemClassification.useful, ['Progressive Egg Step Multiplier']),
+    "Trap: Regressive Egg Step Multiplier": ItemData(523, ItemClassification.trap, ['Regressive Egg Step Multiplier']),
 
     # Base Pokemon
     "Bulbasaur": ItemData(2001, ItemClassification.progression, ['Pokemon', 'Base Pokemon', 'Kanto Pokemon', 'Kanto Base Pokemon']),
@@ -850,11 +868,23 @@ def create_all_items(world: PokeclickerWorld) -> None:
 
         if name == "Progressive Auto Clicker Script":
             num_intervals = world.options.auto_clicker_num_intervals.value
-            item.count = num_intervals
+            count = num_intervals
+        elif "Multiplier" in name:
+            multiplier_option = name.removeprefix("Progressive ").removeprefix("Trap: Regressive ").lower().replace(" ", "_")
+            difference = (
+                getattr(world.options, f"{multiplier_option}_ending_value").value
+                - getattr(world.options, f"{multiplier_option}_starting_value").value
+            )
+            count = difference if name.startswith("Progressive ") else -difference
+        else:
+            count = item.count
+
+        if count <= 0:
+            continue
 
         id = item.id
         classification = item.classification
-        for _ in range(item.count):
+        for _ in range(count):
             if world.debug:
                 print(f"Adding item: {name}")
             itempool.append(PokeclickerItem(name, classification, id, world.player))

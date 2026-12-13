@@ -1,6 +1,7 @@
 # v0.2.3
 ## Added Features:
 - Added Egg Step Multiplier
+- Added Progressive Multipliers
 
 ## Updates:
 

@@ -35,6 +35,7 @@ class RoamerNPC extends NPC {
         const gymsList = `${GameConstants.camelCaseToString(regionName)}Gyms`;
         const champion = GameConstants[gymsList].findIndex(item => item.includes('Champion'));
         if (App.game.statistics.gymsDefeated[GameConstants.getGymIndex(GameConstants[gymsList][champion])]() > 0) {
+            (window as any).APFlags.set(`${regionName}_roamer_unlocked`, true);
             (window as any).APFlags.set(`${regionName}_roamer_rate`, (window as any).APFlags.get('roaming_encounter_multiplier') || 1);
         }
 
