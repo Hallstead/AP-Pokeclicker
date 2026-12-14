@@ -485,7 +485,8 @@ TemporaryBattleList['Gyarados Crew'] = new TemporaryBattle(
         returnTown: 'Gyarados Galleon',
         finalPokemonImage: 'specialNPCs/Transparent',
         imageName: '../pokemon/130.02',
-    }
+    },
+    [743]
 );
 //Johto Temporary Battles
 TemporaryBattleList['Silver 1'] = new TemporaryBattle(
