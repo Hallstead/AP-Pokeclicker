@@ -15,6 +15,7 @@ const APChangelogItems = [
     new ChangelogUpdate('v0.2.3.2', new Date(2026, 11, 10)),
     new Changelog(changelogType.NEW, 'Added Egg Step Multiplier.'),
     new Changelog(changelogType.NEW, 'Added Progressive Multipliers.'),
+    new Changelog(changelogType.CHANGE, 'Victory Road Johto now requires all eight Johto Gym Badges.'),
 
     // v0.2.3.1
     new ChangelogUpdate('v0.2.3.1', new Date(2026, 11, 13)),

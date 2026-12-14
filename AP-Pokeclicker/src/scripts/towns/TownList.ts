@@ -2296,7 +2296,17 @@ TownList['Victory Road Johto'] = new DungeonTown(
     'Victory Road Johto',
     GameConstants.Region.johto,
     GameConstants.JohtoSubRegions.Johto,
-    [new RouteKillRequirement(10, GameConstants.Region.johto, 26)]
+    [
+        new RouteKillRequirement(10, GameConstants.Region.johto, 26),
+        new GymBadgeRequirement(BadgeEnums.Zephyr),
+        new GymBadgeRequirement(BadgeEnums.Hive),
+        new GymBadgeRequirement(BadgeEnums.Plain),
+        new GymBadgeRequirement(BadgeEnums.Fog),
+        new GymBadgeRequirement(BadgeEnums.Storm),
+        new GymBadgeRequirement(BadgeEnums.Mineral),
+        new GymBadgeRequirement(BadgeEnums.Glacier),
+        new GymBadgeRequirement(BadgeEnums.Rising),
+    ]
 );
 TownList['Mt. Silver'] = new DungeonTown(
     'Mt. Silver',

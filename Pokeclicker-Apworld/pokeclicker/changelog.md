@@ -4,6 +4,7 @@
 - Added Progressive Multipliers
 
 ## Updates:
+- Victory Road Johto now requires all eight Johto Gym Badges.
 
 ## Fixed Defects:
 
