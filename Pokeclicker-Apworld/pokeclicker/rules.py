@@ -646,6 +646,8 @@ need_safari_script = WorldOptionRule(
 
 def has_script(script_name: str):
     """Checks if the player needs a specific script."""
+    if not script_name.endswith(" Script"):
+        script_name += " Script"
     return WorldOptionRule(
         lambda world, script_name=script_name:
             True_() if world.options.use_scripts.value == 0 else Has(script_name)

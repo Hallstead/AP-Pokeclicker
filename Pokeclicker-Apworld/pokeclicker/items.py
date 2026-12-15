@@ -726,6 +726,11 @@ item_table = {
     "Tanoby Ruins": ItemData(110097, ItemClassification.progression, ['Kanto', 'Mapsanity', 'Not Implemented']),
     "Pinkan Mountain": ItemData(110098, ItemClassification.progression, ['Kanto', 'Mapsanity', 'Not Implemented']),
 
+    # Split Dungeon Tickets (111001 - 111900)
+
+    # Oak Item Levels (111901 - 112000)
+    # - No Items, but reserving the space to keep item IDs consistent with location IDs.
+
     # Codes
     "Farming-Quick-Start Code": ItemData(112001, ItemClassification.filler, ['Codes']),
     "Shiny-Charmer Code": ItemData(112002, ItemClassification.useful, ['Codes']),
@@ -836,7 +841,10 @@ def create_item_with_correct_classification(world: PokeclickerWorld, name: str) 
         id = FILLER_ID_START + filler_items.index(name)
     else:
         item = world.item_table[name]
-        classification = item.classification
+        if "Oak Items" in item.groups and world.options.oak_item_level_sanity:
+            classification = ItemClassification.progression
+        else:
+            classification = item.classification
         id = item.id
 
     return PokeclickerItem(name, classification, id, world.player)
@@ -882,12 +890,10 @@ def create_all_items(world: PokeclickerWorld) -> None:
         if count <= 0:
             continue
 
-        id = item.id
-        classification = item.classification
         for _ in range(count):
             if world.debug:
                 print(f"Adding item: {name}")
-            itempool.append(PokeclickerItem(name, classification, id, world.player))
+            itempool.append(world.create_item(name))
 
     # # Some items may only exist if the player enables certain options.
     # # In our case, If the hammer option is enabled, the sixth item is the Hammer.

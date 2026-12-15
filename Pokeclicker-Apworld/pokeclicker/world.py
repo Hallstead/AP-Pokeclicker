@@ -67,6 +67,12 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     # The main ones are: create_regions, set_rules, create_items.
     # For better structure and readability, we put each of these in their own file.
     def generate_early(self) -> None:
+        slot_data = getattr(self.multiworld, "re_gen_passthrough", {}).get(self.game, {})
+        for key, value in slot_data.items():
+            if key in self.options_dataclass.type_hints:
+                option = getattr(self.options, key)
+                setattr(self.options, key, option.from_any(value))
+
         # Generation mutates this data per player, so each world needs its own copy rather than the shared class attributes.
         self.location_data = copy.deepcopy(locations.location_data)
         self.item_table = copy.deepcopy(items.item_table)
@@ -125,6 +131,10 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "include_codes_as_items",
             "include_palaeontologist_token",
             "include_black_glasses",
+            "oak_item_level_sanity",
+            "shiny_charm_included",
+            "hatchery_needed_for_shiny_charm",
+
             "starting_safari_level",
             "starting_underground_level",
             "roaming_encounter_multiplier_starting_value",
@@ -149,6 +159,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "wanderer_appearance_multiplier_starting_value",
             # "wanderer_appearance_multiplier_ending_value",
             # "wanderer_base_catch_rate",
+
             "starter_logic",
             "early_town_map",
             "early_dungeon_ticket",
@@ -157,6 +168,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "dungeon_logic",
             "safari_zone_logic",
             # "wanderers_in_logic"
+            
             "regional_attack_debuff",
             "require_complete_pokedex",
             "no_click_attack",
@@ -183,15 +195,6 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
         }
         return slot_data
 
-    def interpret_slot_data(self, slot_data: dict[str, any]):
-        #this is called by tools like UT
-        if not slot_data:
-            return False
-
-        regen = False
-        for key, value in slot_data.items():
-            if key in self.options_dataclass.type_hints:
-                getattr(self.options, key).value = value
-                regen = True
-
-        return regen
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        return slot_data

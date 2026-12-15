@@ -20,6 +20,7 @@ import OakItemType from '../../enums/OakItemType';
 import * as GameConstants from '../../GameConstants';
 import Rand from '../../utilities/Rand';
 import BuyKeyItem from '../../items/buyKeyItem';
+import BuyOakItem from '../../items/buyOakItem';
 import PokemonItem from '../../items/PokemonItem';
 import { getPokemonByName } from '../../pokemons/PokemonHelper';
 import { UndergroundController } from '../../underground/UndergroundController';
@@ -470,13 +471,22 @@ class ArchipelagoIntegrationModule {
         };
 
 
-        w.scoutShopItem = (item: Item): Promise<string | undefined> => {
+        w.scoutShopItem = (item: Item, showOakItemName = false): Promise<string | undefined> => {
             if (item instanceof BuyKeyItem && item.locationId !== null) {
                 return w.scout(item.locationId).then(result => {
                     if (this.client.room.checkedLocations.includes(item.locationId)) {
                         item.isPurchased(true);
                     }
-                    return Promise.resolve(`${result.receiver.alias}'s ${result.name}`);
+                    return `${result.receiver.alias}'s ${result.name}`;
+                });
+            }
+            if (item instanceof BuyOakItem && item.locationId !== null) {
+                const locationId = item.locationId;
+                return w.scout(locationId).then(result => {
+                    if (this.client.room.checkedLocations.includes(locationId)) {
+                        item.markPurchased();
+                    }
+                    return showOakItemName ? `${result.receiver.alias}'s ${result.name}` : undefined;
                 });
             }
             if (item instanceof PokemonItem) {

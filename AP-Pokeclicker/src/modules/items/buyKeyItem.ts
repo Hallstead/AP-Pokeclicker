@@ -5,14 +5,23 @@ import { ShopOptions } from './types';
 
 export default class BuyKeyItem extends Item {
     item: KeyItemType;
-    locationId: number | null = null;
     isPurchased: KnockoutObservable<boolean>;
 
-    constructor(item: KeyItemType, basePrice: number, currency: Currency = Currency.questPoint, options?: ShopOptions, displayName?: string, locationId: number | null = null, private silent = false) {
+    constructor(item: KeyItemType, basePrice: number, currency: Currency = Currency.questPoint, options?: ShopOptions, displayName?: string, private locationCheck = false, private silent = false) {
         super(KeyItemType[item], basePrice, currency, { maxAmount: 1, ...options }, displayName);
         this.item = item;
-        this.locationId = locationId;
         this.isPurchased =  ko.observable(false);
+    }
+
+    get locationId(): number | null {
+        if (!this.locationCheck) {
+            return null;
+        }
+        const keyItem = App.game.keyItems.itemList.find(k => k.id === this.item);
+        if (!keyItem || keyItem.locationId === null) {
+            throw new Error(`Missing location ID for key item ${KeyItemType[this.item]}`);
+        }
+        return keyItem.locationId;
     }
 
     totalPrice(amount: number) {
@@ -24,8 +33,9 @@ export default class BuyKeyItem extends Item {
     }
 
     gain(amt: number) {
-        if (this.locationId !== null) {
-            (window as any).sendLocationCheck(this.locationId);
+        const locationId = this.locationId;
+        if (locationId !== null) {
+            (window as any).sendLocationCheck(locationId);
             this.isPurchased(true);
         } else {
             for (let i = 0; i < amt; i++) {

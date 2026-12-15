@@ -180,6 +180,29 @@ class Mapsanity(Choice):
     option_full = 2
     default = option_none
 
+class OakItemLevelSanity(Toggle):
+    """
+    Should Oak Item level purchases be included in the location pool?
+    """
+    display_name = "Oak Item Level Locations"
+    default = False
+
+class ShinyCharmIncluded(Toggle):
+    """
+    Does that include the Shiny Charm level Locations?
+    This does nothing if Oak Item Level locations are disabled.
+    """
+    display_name = "Include a Shiny Charm in the Pool"
+    default = False
+
+class HatcheryNeededForShinyCharm(Toggle):
+    """
+    Should the Hatchery be logically required for Shiny Charm level locations?
+    This does nothing if Oak Item Level locations or Shiny Charm level locations are disabled.
+    """
+    display_name = "Require the Hatchery for Shiny Charm Levels"
+    default = False
+
 class StartingSafariLevel(Range):
     """
     Sets the starting level for the Safari Zone.
@@ -634,8 +657,12 @@ class PokeclickerOptions(PerGameCommonOptions):
     include_codes_as_items: IncludeCodesAsItems
     include_palaeontologist_token: IncludePalaeontologistToken
     include_black_glasses: IncludeBlackGlasses
+    oak_item_level_sanity: OakItemLevelSanity
+    shiny_charm_included: ShinyCharmIncluded
+    hatchery_needed_for_shiny_charm: HatcheryNeededForShinyCharm
     starting_safari_level: StartingSafariLevel
     starting_underground_level: StartingUndergroundLevel
+
     roaming_encounter_multiplier_starting_value: RoamingEncounterMultiplierStartingValue
     roaming_encounter_multiplier_ending_value: RoamingEncounterMultiplierEndingValue
     roaming_encounter_multiplier_route: RoamingEncounterMultiplierRoute
@@ -660,6 +687,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     # wanderer_appearance_multiplier: WandererAppearanceMultiplierStartingValue
     # wanderer_appearance_multiplier_ending_value: WandererAppearanceMultiplierEndingValue
     # wanderer_base_catch_rate: WandererBaseCatchRate
+
     starter_logic: StarterLogic
     early_town_map: EarlyTownMap
     early_dungeon_ticket: EarlyDungeonTicket
@@ -668,6 +696,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     dungeon_logic: DungeonLogic
     safari_zone_logic: SafariZoneLogic
     # wanderers_in_logic: WanderersInLogic
+    
     regional_attack_debuff: RegionalAttackDebuff
     require_complete_pokedex: RequireCompletePokedex
     no_click_attack: NoClickAttack
@@ -684,7 +713,7 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, StartingSafariLevel, StartingUndergroundLevel],
     ),
     OptionGroup(
         "Multiplier Options",

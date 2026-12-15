@@ -5,12 +5,20 @@ import Item from './Item';
 
 export default class BuyOakItem extends Item {
     item: OakItemType;
-    locationId: number | null = null;
-
-    constructor(item: OakItemType, basePrice: number, currency: Currency = Currency.questPoint, locationId: number = 0) {
+    constructor(item: OakItemType, basePrice: number, currency: Currency = Currency.questPoint) {
         super(OakItemType[item], basePrice, currency, { maxAmount: 1 }, undefined, 'Purchase to unlock this Oak Item');
         this.item = item;
-        this.locationId = locationId;
+    }
+
+    get locationId(): number | null {
+        return App.game.oakItems.itemList[this.item].locationID;
+    }
+
+    markPurchased(): void {
+        const oakItem = App.game.oakItems.itemList[this.item];
+        if (oakItem instanceof BoughtOakItem) {
+            oakItem.purchased = true;
+        }
     }
 
     totalPrice(amount: number) {
@@ -25,8 +33,10 @@ export default class BuyOakItem extends Item {
     gain(amt: number) {
         const oakItem = App.game.oakItems.itemList[this.item];
         if (oakItem instanceof BoughtOakItem) {
-            (window as any).sendLocationCheck(this.locationId);
-            oakItem.purchased = true;
+            if (oakItem.locationID !== null) {
+                (window as any).sendLocationCheck(oakItem.locationID);
+            }
+            this.markPurchased();
         }
     }
 

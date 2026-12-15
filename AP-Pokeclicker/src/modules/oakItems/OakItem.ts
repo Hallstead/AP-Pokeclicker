@@ -14,7 +14,7 @@ export default class OakItem extends ExpUpgrade {
 
     private isActiveKO: any;
     private receivedKO: any;
-    private locationID: number | null;
+    public readonly locationID: number | null;
     private locationSent: boolean;
     private levelLocationIds: number[];
 
@@ -32,14 +32,13 @@ export default class OakItem extends ExpUpgrade {
         costList: Amount[] = AmountFactory.createArray([50000, 100000, 250000, 500000, 1000000], Currency.money),
         public bonusSymbol: string = '×',
         locationID: number | null = null,
-        locationSent: boolean = false,
         levelLocationIds: number[] = [],
     ) {
         super(name, displayName, maxLevel, expList, costList, bonusList, increasing);
         this.isActiveKO = ko.observable(false);
         this.receivedKO = ko.observable(false);
         this.locationID = locationID;
-        this.locationSent = locationSent;
+        this.locationSent = false;
         this.levelLocationIds = levelLocationIds;
     }
 

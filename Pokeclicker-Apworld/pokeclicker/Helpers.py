@@ -67,6 +67,15 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
     if category_name == "Wanderers":
         return False
 
+    if category_name == "Oak Item Levels":
+        return bool(world.options.oak_item_level_sanity) and not bool(world.options.no_oak_items)
+
+    if category_name == "Rocky Helmet Levels":
+        return not (bool(world.options.no_oak_items) and not bool(world.options.use_scripts))
+
+    if category_name == "Shiny Charm Levels":
+        return bool(world.options.oak_item_level_sanity) and bool(world.options.shiny_charm_included)
+
     return True
 
 # # Use this if you want to override the default behavior of is_option_enabled

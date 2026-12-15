@@ -2,11 +2,13 @@
 ## Added Features:
 - Added Egg Step Multiplier
 - Added Progressive Multipliers
+- Added Oak Item Level Locations
 
 ## Updates:
 - Victory Road Johto now requires all eight Johto Gym Badges.
 
 ## Fixed Defects:
+- Fixed how UT reads Slot Data.
 
 
 # v0.2.2
