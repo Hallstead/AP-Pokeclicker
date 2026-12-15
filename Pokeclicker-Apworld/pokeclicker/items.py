@@ -1018,6 +1018,12 @@ def set_place_items(world: PokeclickerWorld):
         for location_name in world.location_name_groups["Gyms"]:
             world.location_data[location_name].place_item = world.location_data[location_name].original_item
 
+    # No Click Attack
+    if world.options.no_click_attack and world.options.dexsanity.value >= 2:
+        world.location_data["Capture Bulbasaur"].place_item_category = ["Kanto Pokemon"]
+        world.location_data["Capture Charmander"].place_item_category = ["Kanto Pokemon"]
+        world.location_data["Capture Squirtle"].place_item_category = ["Kanto Pokemon"]
+        world.location_data["Capture Pikachu"].place_item_category = ["Kanto Pokemon"]
 
 def debug(world: PokeclickerWorld):
     """Print the enabled Pokémon locations and Pokémon items for this player."""
