@@ -3,6 +3,7 @@
 - Added Egg Step Multiplier
 - Added Progressive Multipliers
 - Added Oak Item Level Locations
+- Added Option to disable Scripts by name
 
 ## Updates:
 - Victory Road Johto now requires all eight Johto Gym Badges.

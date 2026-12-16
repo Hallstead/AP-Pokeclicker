@@ -57,14 +57,14 @@ item_table = {
     # Scripts
     "Auto Battle Items Script": ItemData(201, ItemClassification.useful, ['Scripts']),
     "Catch Filter Fantasia Script": ItemData(202, ItemClassification.useful, ['Scripts']),
-    "Enhanced Auto Clicker Script": ItemData(203, ItemClassification.useful, ['Scripts', 'Not Progressive Auto Clicker']),
-    "Progressive Auto Clicker Script": ItemData(204, ItemClassification.useful, ['Scripts', 'Progressive Auto Clicker'], 5),
+    "Enhanced Auto Clicker Script": ItemData(203, ItemClassification.progression, ['Scripts', 'Not Progressive Auto Clicker']),
+    "Progressive Auto Clicker Script": ItemData(204, ItemClassification.progression, ['Scripts', 'Progressive Auto Clicker'], 5),
     "Enhanced Auto Hatchery Script": ItemData(205, ItemClassification.useful, ['Scripts']),
     "Enhanced Auto Mine Script": ItemData(206, ItemClassification.progression, ['Scripts']),
     "Simple Auto Farmer Script": ItemData(207, ItemClassification.useful, ['Scripts']),
     "Auto Quest Completer Script": ItemData(208, ItemClassification.useful, ['Scripts']),
     "Auto Safari Zone Script": ItemData(209, ItemClassification.progression, ['Scripts', 'Not Progressive Safari Zone']),
-    "Auto Safari Zone Script (Progressive Fast Animations)": ItemData(210, ItemClassification.progression, ['Scripts', 'Progressive Safari Zone'], 5),
+    "Progressive Auto Safari Zone Script": ItemData(210, ItemClassification.progression, ['Scripts', 'Progressive Safari Zone'], 5),
     "Catch Speed Adjuster Script": ItemData(211, ItemClassification.useful, ['Scripts']),
     "Infinite Seasonal Events Script": ItemData(212, ItemClassification.progression, ['Scripts', 'Seasonal Events']),
     "Oak Items Unlimited Script": ItemData(213, ItemClassification.useful, ['Scripts']),
@@ -830,6 +830,12 @@ def is_item_enabled(world: PokeclickerWorld, item_name: str, ignored_groups: tup
     item = world.item_table.get(item_name)
     if not item:
         return False
+    script_name = {
+        "Progressive Auto Clicker Script": "Enhanced Auto Clicker Script",
+        "Progressive Auto Safari Zone Script": "Auto Safari Zone Script",
+    }.get(item_name, item_name)
+    if "Scripts" in item.groups and script_name in world.options.disable_scripts_by_name.value:
+        return False
     for group in item.groups:
         if group not in ignored_groups and Helpers.is_category_enabled(world, group) is False:
             return False
@@ -864,19 +870,9 @@ def create_all_items(world: PokeclickerWorld) -> None:
     itempool: list[Item] = []
 
     for name, item in world.item_table.items():
-        if item.id is None:
-            continue
-        make_item = True
-        for group in item.groups:
-            if Helpers.is_category_enabled(world, group) == False:
-                make_item = False
-                break
-        if not make_item:
-            continue
 
         if name == "Progressive Auto Clicker Script":
-            num_intervals = world.options.auto_clicker_num_intervals.value
-            count = num_intervals
+            count = world.options.auto_clicker_num_intervals.value
         elif "Multiplier" in name:
             multiplier_option = name.removeprefix("Progressive ").removeprefix("Trap: Regressive ").lower().replace(" ", "_")
             difference = (
@@ -888,6 +884,14 @@ def create_all_items(world: PokeclickerWorld) -> None:
             count = item.count
 
         if count <= 0:
+            world.item_table[name].count = 0
+            continue
+
+        world.item_table[name].count = count
+
+        if item.id is None:
+            continue
+        if not is_item_enabled(world, name):
             continue
 
         for _ in range(count):
@@ -980,7 +984,8 @@ def create_all_items(world: PokeclickerWorld) -> None:
         for item in item_groups.get("Scripts", []):
             # Scripts are excluded from the pool in this mode, but still start unlocked.
             if is_item_enabled(world, item, ignored_groups=("Scripts",)):
-                world.push_precollected(world.create_item(item))
+                for _ in range(world.item_table[item].count):
+                    world.push_precollected(world.create_item(item))
 
 def handle_goal(world: PokeclickerWorld):
     goal = str(world.options.goal).strip("Goal(").strip(")")

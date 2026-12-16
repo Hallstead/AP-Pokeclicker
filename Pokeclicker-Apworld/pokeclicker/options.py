@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, OptionGroup, PerGameCommonOptions, StartInventoryPool, Range, Toggle, TextChoice
+from Options import Choice, OptionGroup, OptionSet, PerGameCommonOptions, StartInventoryPool, Range, Toggle, TextChoice
 
 # In this file, we define the options the player can pick.
 # The most common types of options are Toggle, Range and Choice.
@@ -87,6 +87,42 @@ class IncludeScriptsAsItems(Toggle):
     """
     display_name = "Include QoL Scripts in the Itempool"
     default = False
+
+class DisableScriptsByName(OptionSet):
+    """
+    Disable the named QoL scripts, including their progressive variants.
+    Disabled scripts are neither placed in the item pool nor given at the start.
+    Disabling scripts required by logic may make locations unreachable.
+    Script names:
+    - Auto Battle Items Script
+    - Catch Filter Fantasia Script
+    - Enhanced Auto Clicker Script
+    - Enhanced Auto Hatchery Script
+    - Enhanced Auto Mine Script
+    - Simple Auto Farmer Script
+    - Auto Quest Completer Script
+    - Auto Safari Zone Script
+    - Catch Speed Adjuster Script
+    - Infinite Seasonal Events Script
+    - Oak Items Unlimited Script
+    - Simple Weather Changer Script
+    """
+    display_name = "Disable Scripts by Name"
+    default = []
+    valid_keys = [
+        "Auto Battle Items Script",
+        "Catch Filter Fantasia Script",
+        "Enhanced Auto Clicker Script",
+        "Enhanced Auto Hatchery Script",
+        "Enhanced Auto Mine Script",
+        "Simple Auto Farmer Script",
+        "Auto Quest Completer Script",
+        "Auto Safari Zone Script",
+        "Catch Speed Adjuster Script",
+        "Infinite Seasonal Events Script",
+        "Oak Items Unlimited Script",
+        "Simple Weather Changer Script",
+    ]
 
 class ProgressiveAutoClicker(Toggle):
     """
@@ -649,6 +685,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     badge_randomization: BadgeRandomization
     use_scripts: UseScripts
     include_scripts_as_items: IncludeScriptsAsItems
+    disable_scripts_by_name: DisableScriptsByName
     progressive_autoclicker: ProgressiveAutoClicker
     auto_clicker_interval_size: AutoClickerIntervalSize
     auto_clicker_num_intervals: AutoClickerNumIntervals
@@ -696,7 +733,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     dungeon_logic: DungeonLogic
     safari_zone_logic: SafariZoneLogic
     # wanderers_in_logic: WanderersInLogic
-    
+
     regional_attack_debuff: RegionalAttackDebuff
     require_complete_pokedex: RequireCompletePokedex
     no_click_attack: NoClickAttack
@@ -713,7 +750,7 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, StartingSafariLevel, StartingUndergroundLevel],
     ),
     OptionGroup(
         "Multiplier Options",

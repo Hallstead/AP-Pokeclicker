@@ -123,6 +123,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "badge_randomization",
             "use_scripts",
             "include_scripts_as_items",
+            "disable_scripts_by_name",
             "progressive_autoclicker",
             "auto_clicker_interval_size",
             "auto_clicker_num_intervals",

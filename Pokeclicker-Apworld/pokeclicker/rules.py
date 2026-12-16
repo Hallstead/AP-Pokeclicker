@@ -41,7 +41,7 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             "Black Flute",
             "X Click",
             "Enhanced Auto Clicker Script",
-            "Enhanced Auto Clicker Script (Progressive Clicks/Second)",
+            "Progressive Auto Clicker Script",
             "Mystery Egg",
         ])
 
@@ -53,7 +53,6 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             regional_attack_debuff=world.options.regional_attack_debuff.value,
             no_click_attack=world.options.no_click_attack.value,
             no_oak_items=world.options.no_oak_items.value,
-            use_scripts=world.options.use_scripts.value,
             include_scripts_as_items=world.options.include_scripts_as_items.value,
             clicks_per_second=world.options.clicks_per_second.value,
             auto_clicker_num_intervals = world.options.auto_clicker_num_intervals.value,
@@ -70,7 +69,6 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
         regional_attack_debuff: bool
         no_click_attack: bool
         no_oak_items: bool
-        use_scripts: bool
         include_scripts_as_items: bool
         clicks_per_second: int
         auto_clicker_num_intervals: int
@@ -148,15 +146,15 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
                 "Enhanced Auto Clicker Script", player
             )
 
-            if self.use_scripts and not self.include_scripts_as_items:
-                auto_clicker_count = 1
-
             progressive_clicker_count = state.count(
                 "Progressive Auto Clicker Script",
                 player,
             )
 
-            if progressive_clicker_count > 0:
+            if progressive_clicker_count > 0 and not self.include_scripts_as_items:
+                auto_clicker_count = 1
+                progressive_clicker_count = 0
+            elif progressive_clicker_count > 0:
                 auto_clicker_count = 0
 
             clicks_per_second = max(
@@ -588,48 +586,6 @@ def set_completion_condition(world: PokeclickerWorld) -> None:
 # Generate a few seeds and see if there is a noticeable difference!
 # If you're wondering, author has checked: APQuest is too simple to see any benefits, so we'll stick with "World".
  
-def can_catch_x_pokemon(x: int):
-    """Checks if the player can obtain at least X pokemon."""
-    return HasGroup("Pokemon", x)
-
-def get_party_attack(world: World, state: CollectionState, count_pokemon: int, region: str = "Kanto") -> float:
-    """Returns the attack value of the player's expected current party."""
-    num_regions = len([r for r in ["Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar"] if state.has(r, world.player)]) - 1
-    # count_pokemon = state.count_group("Pokemon", world.player)
-    count_region = state.count_group(f"{region} Pokemon", world.player)
-    count_other_region = count_pokemon - count_region
-    num_badges = state.count_group("Badges", world.player)
-    avgBaseAttack = 70 + 4.2 * num_badges
-    avgLevel = min(100, 20 + 10 * num_badges)
-    base = avgBaseAttack * (avgLevel / 100)
-    return count_region * base + count_other_region * base * (max(0.2, 0.1 + (num_regions / 10)) if world.options.regional_attack_debuff.value else 1)
-
-def get_click_attack(world: World, state: CollectionState, num_pokemon: int) -> float:
-    """Returns the attack value of the player's expected clicker attack."""
-    if world.options.no_click_attack.value:
-        return 0
-    achievement_bonus = 1
-    num_caught = num_pokemon
-    num_shiny = 0
-    num_resistant = 0
-    num_purified = 0
-    has_shiny_code = state.has("Shiny-Charmer Code", world.player)
-    has_rocky_helmet = state.has("Rocky Helmet", world.player) and not world.options.no_oak_items.value
-    has_black_flute = state.has("Black Flute", world.player)
-    has_x_click = state.has("X Click", world.player)
-    if has_shiny_code:
-        num_shiny += 1
-    
-    attack = ((1 + achievement_bonus) * ((num_caught + num_shiny + num_resistant + num_purified + 1) ** 1.4))
-
-    if has_rocky_helmet:
-        attack *= 1.5
-    if has_black_flute:
-        attack *= float(round(.02 * (achievement_bonus + 1) + 1, 4))
-    if has_x_click:
-        attack *= 1.5
-    return attack
-    
 def can_breed(pokemon: str):
     """Checks if the pokemon has been received and can be hatched."""
     return Has(pokemon) & HasGroup("Badges", 8) & Has("Mystery Egg")
@@ -640,17 +596,19 @@ require_complete_pokedex = WorldOptionRule(lambda world: True_() if world.option
 optional_complete_pokedex = WorldOptionRule(lambda world: True_() if not world.options.require_complete_pokedex.value else False_())
 need_safari_script = WorldOptionRule(
     lambda world:
-        True_() if not world.options.use_scripts.value or not world.options.safari_zone_logic.value
-        else (Has("Auto Safari Zone Script") | Has("Auto Safari Zone Script (Progressive Fast Animations)"))
+        True_() if not world.options.safari_zone_logic.value
+        else (has_script("Auto Safari Zone Script") | has_script("Progressive Auto Safari Zone Script"))
 )
 
 def has_script(script_name: str):
-    """Checks if the player needs a specific script."""
+    """Require the script unless scripts or this specific script are disabled."""
     if not script_name.endswith(" Script"):
         script_name += " Script"
     return WorldOptionRule(
         lambda world, script_name=script_name:
-            True_() if world.options.use_scripts.value == 0 else Has(script_name)
+            True_() if not world.options.use_scripts.value
+            or script_name in world.options.disable_scripts_by_name.value
+            else Has(script_name)
     )
 
 def can_wander():
