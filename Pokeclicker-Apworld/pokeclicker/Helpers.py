@@ -76,6 +76,15 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
     if category_name == "Shiny Charm Levels":
         return bool(world.options.oak_item_level_sanity) and bool(world.options.shiny_charm_included)
 
+    if category_name == "Questline Sanity":
+        return world.options.questline_sanity.value > 0
+
+    if category_name == "Questline Steps":
+        return world.options.questline_sanity.value in (1, 3)
+
+    if category_name == "Complete Questlines":
+        return world.options.questline_sanity.value in (2, 3)
+
     return True
 
 # # Use this if you want to override the default behavior of is_option_enabled

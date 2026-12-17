@@ -314,6 +314,7 @@ class ArchipelagoIntegrationModule {
             no_vitamins: boolean,
             // slow_evs: boolean,
             real_evolution: boolean,
+            pirate_treasure_map_dungeon: string,
             event_location_counts: Record<string, number>
 
         } & MultiplierOptions;
@@ -364,6 +365,7 @@ class ArchipelagoIntegrationModule {
             no_vitamins: false,
             // slow_evs: false,
             real_evolution: false,
+            pirate_treasure_map_dungeon: 'Viridian Forest',
             event_location_counts: {},
         };
 

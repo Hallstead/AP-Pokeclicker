@@ -752,6 +752,9 @@ item_table = {
     "Unown (R) Code": ItemData(112108, ItemClassification.progression, ['Codes', 'Johto']),
     "Rotom (Discord) Code": ItemData(112109, ItemClassification.progression, ['Codes', 'Not Implemented']),
 
+    # Questline Sanity (112201 - 112300)
+    # - No Items, but reserving the space to keep item IDs consistent with location IDs.
+
     # Victory
     "Victory!": ItemData(1000000, ItemClassification.progression, ['Victory']),
 }

@@ -51,23 +51,23 @@ class QuestLineHelper {
             'Defeat the Pokémon. Click to deal damage!',
             () => App.game.statistics.totalPokemonDefeated()
         ).withInitialValue(0); // Initial of 0 so it auto completes if bugged
-        tutorial.addQuest(defeatStarter);
+        tutorial.addQuest(defeatStarter, 112201);
 
         // Capture 1 pokemon
         const captureOne = new CapturePokemonsQuest(1, 20).withDescription('Capture 1 Pokémon. When you defeat a Pokémon, a Poké Ball is thrown and you have a chance to capture it.').withInitialValue(1); // Initial of 1 so it auto completes if bugged
-        tutorial.addQuest(captureOne);
+        tutorial.addQuest(captureOne, 112202);
 
         // Kill 10 on Route 2
         const routeTwo = new DefeatPokemonsQuest(10, 20, 2, GameConstants.Region.kanto).withDescription('Defeat 10 Pokémon on Route 2. Click Route 2 on the map to move there and begin fighting.').withInitialValue(0); // Initial of 0 so it auto completes if bugged
-        tutorial.addQuest(routeTwo);
+        tutorial.addQuest(routeTwo, 112203);
 
         // Say bye to mom
         const talkToMom = new TalkToNPCQuest(PalletMom1, 'Go back to Pallet Town and say bye to mom.');
-        tutorial.addQuest(talkToMom);
+        tutorial.addQuest(talkToMom, 112204);
 
         // Buy pokeballs
         const buyPokeballs = new BuyPokeballsQuest(10, 20, GameConstants.Pokeball.Pokeball).withInitialValue(0); // Initial of 0 so it auto completes if bugged
-        tutorial.addQuest(buyPokeballs);
+        tutorial.addQuest(buyPokeballs, 112205);
 
         // Learn about catching from the Old Man
         const OldManReward = () => {
@@ -110,21 +110,21 @@ class QuestLineHelper {
             });
         };
         const talkToOldMan = new TalkToNPCQuest(ViridianCityOldMan2, 'Talk to the Old Man in Viridian City to learn about catching.').withCustomReward(OldManReward);
-        tutorial.addQuest(talkToOldMan);
+        tutorial.addQuest(talkToOldMan, 112206);
 
         const catch5Pidgey = new CaptureSpecificPokemonQuest('Pidgey', 5, false, 30).withDescription('Use what you\'ve learned to catch 5 Pidgey. Talk to the Old Man again if you need a reminder.');
-        tutorial.addQuest(catch5Pidgey);
+        tutorial.addQuest(catch5Pidgey, 112207);
 
         // Buy Dungeon ticket
         const buyDungeonTicket = new CustomQuest(1, 50,
             'Buy the Dungeon Ticket from Viridian City Shop. (Receive the Dungeon Ticket)',
             () => +App.game.keyItems.hasKeyItem(KeyItemType.Dungeon_ticket)
         ).withInitialValue(0);
-        tutorial.addQuest(buyDungeonTicket);
+        tutorial.addQuest(buyDungeonTicket, 112208);
 
         // Clear Viridian Forest
         const clearViridianForest = new DefeatDungeonQuest(1, 50, 'Viridian Forest').withDescription('Gather 50 Dungeon Tokens by (re)capturing Pokémon, then clear the Viridian Forest dungeon.').withInitialValue(0);
-        tutorial.addQuest(clearViridianForest);
+        tutorial.addQuest(clearViridianForest, 112209);
 
         // Defeat Pewter Gym
         const pewterReward = () => {
@@ -143,8 +143,9 @@ class QuestLineHelper {
             });
         };
         const pewter = new DefeatGymQuest(1, 0, 'Pewter City').withDescription('Defeat Pewter City Gym. Click the town on the map to move there, then click the Gym button to start the battle.').withInitialValue(0).withCustomReward(pewterReward);
-        tutorial.addQuest(pewter);
+        tutorial.addQuest(pewter, 112210);
 
+        tutorial.locationID = 112211;
         App.game.quests.questLines.push(tutorial);
     }
 
@@ -153,7 +154,7 @@ class QuestLineHelper {
         const BillsGrandpaQuestLine = new QuestLine('Bill\'s Grandpa Treasure Hunt', 'Check the hints and bring Bill\'s Grandpa the Pokémon he wants to see.', new RouteKillRequirement(10, GameConstants.Region.kanto, 25), GameConstants.BulletinBoards.Kanto);
 
         const talkToBillsGrandpa1 = new TalkToNPCQuest(BillsGrandpa1, 'Talk to Bill\'s Grandpa in Bill\'s House.');
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa1);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa1, 112212);
 
         const pinkBalloon = new CaptureSpecificPokemonQuest('Jigglypuff', 1).withDescription('Catch the desired Pokémon.');
         const punchNormal = new CustomQuest(100, 0, 'Defeat 100 Normal-type Pokémon.', () => {
@@ -163,11 +164,11 @@ class QuestLineHelper {
         BillsGrandpaQuestLine.addQuest(new MultipleQuestsQuest([
             pinkBalloon,
             punchNormal,
-        ],'Bill\'s Grandpa wants you to catch a Pokémon that is pink and like a balloon.'));
+        ],'Bill\'s Grandpa wants you to catch a Pokémon that is pink and like a balloon.'), 112213);
 
         // Talk to Bill's Grandpa after catching a Jigglypuff
         const talkToBillsGrandpa2 = new TalkToNPCQuest(BillsGrandpa2, 'Show your Jigglypuff to Bill\'s Grandpa.').withCustomReward(this.itemReward('Moon_stone', 1, 'Bill\'s Grandpa'));
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa2);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa2, 112214);
 
         const blueRound = new CaptureSpecificPokemonQuest('Oddish', 1).withDescription('Catch the desired Pokémon.');
         const punchGrass = new CustomQuest(100, 0, 'Defeat 100 Grass-type Pokémon.', () => {
@@ -177,11 +178,11 @@ class QuestLineHelper {
         BillsGrandpaQuestLine.addQuest(new MultipleQuestsQuest([
             blueRound,
             punchGrass,
-        ],'Bill\'s Grandpa wants you to catch a Pokémon that is round, blue, and has leaves growing on its head.'));
+        ],'Bill\'s Grandpa wants you to catch a Pokémon that is round, blue, and has leaves growing on its head.'), 112215);
 
         // Talk to Bill's Grandpa after catching an Oddish
         const talkToBillsGrandpa3 = new TalkToNPCQuest(BillsGrandpa3, 'Show your Oddish to Bill\'s Grandpa.').withCustomReward(this.itemReward('Leaf_stone', 1, 'Bill\'s Grandpa'));
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa3);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa3, 112216);
 
         const redSphere = new CaptureSpecificPokemonQuest('Staryu', 1).withDescription('Catch the desired Pokémon.');
         const punchWater = new CustomQuest(100, 0, 'Defeat 100 Water-type Pokémon.', () => {
@@ -191,11 +192,11 @@ class QuestLineHelper {
         BillsGrandpaQuestLine.addQuest(new MultipleQuestsQuest([
             redSphere,
             punchWater,
-        ],'Bill\'s Grandpa wants you to catch a Pokémon that has a red sphere in its body and is shaped like a star.'));
+        ],'Bill\'s Grandpa wants you to catch a Pokémon that has a red sphere in its body and is shaped like a star.'), 112217);
 
         // Talk to Bill's Grandpa after catching a Staryu
         const talkToBillsGrandpa4 = new TalkToNPCQuest(BillsGrandpa4, 'Show your Staryu to Bill\'s Grandpa.').withCustomReward(this.itemReward('Water_stone', 1, 'Bill\'s Grandpa'));
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa4);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa4, 112218);
 
         const loyalRoar = new CaptureSpecificPokemonQuest('Growlithe', 1).withDescription('Catch the desired Pokémon.');
         const punchFire = new CustomQuest(100, 0, 'Defeat 100 Fire-type Pokémon.', () => {
@@ -205,11 +206,11 @@ class QuestLineHelper {
         BillsGrandpaQuestLine.addQuest(new MultipleQuestsQuest([
             loyalRoar,
             punchFire,
-        ],'Bill\'s Grandpa wants you to catch a Pokémon that is very loyal and supposedly roars pretty well.'));
+        ],'Bill\'s Grandpa wants you to catch a Pokémon that is very loyal and supposedly roars pretty well.'), 112219);
 
         // Talk to Bill's Grandpa after catching a Growlithe
         const talkToBillsGrandpa5 = new TalkToNPCQuest(BillsGrandpa5, 'Show your Growlithe to Bill\'s Grandpa.').withCustomReward(this.itemReward('Fire_stone', 1, 'Bill\'s Grandpa'));
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa5);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa5, 112220);
 
         const yellowAndRed = new CaptureSpecificPokemonQuest('Pikachu', 1).withDescription('Catch the desired Pokémon.');
         const punchElectric = new CustomQuest(100, 0, 'Defeat 100 Electric-type Pokémon.', () => {
@@ -219,14 +220,14 @@ class QuestLineHelper {
         BillsGrandpaQuestLine.addQuest(new MultipleQuestsQuest([
             yellowAndRed,
             punchElectric,
-        ],'Bill\'s Grandpa wants you to catch a Pokémon that has a yellow body and red cheeks.'));
+        ],'Bill\'s Grandpa wants you to catch a Pokémon that has a yellow body and red cheeks.'), 112221);
 
         // Talk to Bill's Grandpa after catching a Pikachu
         const talkToBillsGrandpa6 = new TalkToNPCQuest(BillsGrandpa6, 'Show your Pikachu to Bill\'s Grandpa.').withCustomReward(this.itemReward( 'Thunder_stone', 1, 'Bill\'s Grandpa'));
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa6);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa6, 112222);
 
         const fightBillsGrandpa = new DefeatTemporaryBattleQuest('Bill\'s Grandpa', 'Bill\'s Grandpa would like to have a battle with you!');
-        BillsGrandpaQuestLine.addQuest(fightBillsGrandpa);
+        BillsGrandpaQuestLine.addQuest(fightBillsGrandpa, 112223);
 
         // Talk to Bill's Grandpa after battling him
         const EeveeReward = () => {
@@ -241,14 +242,15 @@ class QuestLineHelper {
         };
 
         const talkToBillsGrandpa7 = new TalkToNPCQuest(BillsGrandpa7, 'Talk to Bill\'s Grandpa one last time.').withCustomReward(EeveeReward);
-        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa7);
+        BillsGrandpaQuestLine.addQuest(talkToBillsGrandpa7, 112224);
 
+        BillsGrandpaQuestLine.locationID = 112225;
         App.game.quests.questLines.push(BillsGrandpaQuestLine);
     }
 
     // Started upon defeating Cerulean City's gym.
     public static createRocketKantoQuestLine() {
-        const rocketKantoQuestLine = new QuestLine('Team Rocket', 'Some nasty villains are up to no good.');
+        const rocketKantoQuestLine = new QuestLine('Team Rocket', 'Some nasty villains are up to no good.', undefined, GameConstants.BulletinBoards.Kanto);
 
         const clearRocketGameCorner = new DefeatDungeonQuest(1, 0, 'Rocket Game Corner').withDescription('Illegal activity is afoot. Clear the Rocket Game Corner in Celadon City.')
             .withOptionalArgs({
@@ -256,7 +258,7 @@ class QuestLineHelper {
                 npcDisplayName: 'Team Rocket Boss Giovanni',
                 npcImageName: 'Team Rocket Boss Giovanni',
             });
-        rocketKantoQuestLine.addQuest(clearRocketGameCorner);
+        rocketKantoQuestLine.addQuest(clearRocketGameCorner, 112226);
 
         const clearSilphCo1 = new DefeatDungeonQuest(1, 0, 'Silph Co.').withDescription('Team Rocket has occupied Silph Co. Clear Silph Co. in Saffron City to find the Card Key.')
             .withOptionalArgs({
@@ -264,10 +266,10 @@ class QuestLineHelper {
                 npcDisplayName: 'Rival Blue',
                 npcImageName: 'Rival Blue',
             });
-        rocketKantoQuestLine.addQuest(clearSilphCo1);
+        rocketKantoQuestLine.addQuest(clearSilphCo1, 112227);
 
         const clearBlue = new DefeatTemporaryBattleQuest('Blue 5', 'Blue is getting in your way. Defeat him in Silph Co.');
-        rocketKantoQuestLine.addQuest(clearBlue);
+        rocketKantoQuestLine.addQuest(clearBlue, 112228);
 
         const clearSilphCo2 = new DefeatDungeonQuest(1, 0, 'Silph Co.').withDescription('Team Rocket has occupied Silph Co. Clear Silph Co. in Saffron City once more to foil their plans.')
             .withOptionalArgs({
@@ -275,7 +277,7 @@ class QuestLineHelper {
                 npcDisplayName: 'Team Rocket Boss Giovanni',
                 npcImageName: 'Team Rocket Boss Giovanni',
             });
-        rocketKantoQuestLine.addQuest(clearSilphCo2);
+        rocketKantoQuestLine.addQuest(clearSilphCo2, 112229);
 
         const ViridianGymReward = () => {
             App.game.pokeballs.gainPokeballs(GameConstants.Pokeball.Masterball, 1, false);
@@ -288,18 +290,19 @@ class QuestLineHelper {
         };
 
         const clearViridianGym = new DefeatGymQuest(1, 0, 'Viridian City').withCustomReward(ViridianGymReward).withDescription('If you take down Team Rocket\'s leader one more time they will surely never come back from this! Clear Viridian City Gym.');
-        rocketKantoQuestLine.addQuest(clearViridianGym);
+        rocketKantoQuestLine.addQuest(clearViridianGym, 112230);
 
+        rocketKantoQuestLine.locationID = 112231;
         App.game.quests.questLines.push(rocketKantoQuestLine);
     }
 
     // Started upon defeating Fuchsia City's gym.
     public static createUndergroundQuestLine() {
-        const undergroundQuestLine = new QuestLine('Mining Expedition', 'Explore the underground!');
+        const undergroundQuestLine = new QuestLine('Mining Expedition', 'Explore the underground!', undefined, GameConstants.BulletinBoards.None);
 
         //Buy Explorer Kit (no reward)
         const buyExplorerKit = new CustomQuest(1, 0, 'Buy the Explorer Kit from Cinnabar Island Shop.  (Receive the Explorer Kit)', () => +App.game.keyItems.hasKeyItem(KeyItemType.Explorer_kit)).withInitialValue(0);
-        undergroundQuestLine.addQuest(buyExplorerKit);
+        undergroundQuestLine.addQuest(buyExplorerKit, 112232);
 
         // Mine 5 layers in the Underground
         const oldAmberReward = () => {
@@ -313,36 +316,37 @@ class QuestLineHelper {
             });
         };
         const mineLayers = new MineLayersQuest(5, 0).withDescription('Collect all buried treasure 5 times in the Underground mines.').withCustomReward(oldAmberReward);
-        undergroundQuestLine.addQuest(mineLayers);
+        undergroundQuestLine.addQuest(mineLayers, 112233);
 
+        undergroundQuestLine.locationID = 112234;
         App.game.quests.questLines.push(undergroundQuestLine);
     }
 
     // Started upon defeating Cinnabar Island's gym.
     public static createBillSeviiQuestLine() {
-        const billSeviiQuestLine = new QuestLine('Bill\'s Errand', 'Bill has asked you to journey to the Sevii Islands with him to set up a digital connection to mainland Kanto.');
+        const billSeviiQuestLine = new QuestLine('Bill\'s Errand', 'Bill has asked you to journey to the Sevii Islands with him to set up a digital connection to mainland Kanto.', undefined, GameConstants.BulletinBoards.None);
 
         const talktoCelio1 = new TalkToNPCQuest(OneIslandCelio1, 'Use the Subregional Travel button at the top of the map to travel to the Sevii Islands and speak with Celio on One Island.');
-        billSeviiQuestLine.addQuest(talktoCelio1);
+        billSeviiQuestLine.addQuest(talktoCelio1, 112235);
 
         const talktoGameCornerOwner1 = new TalkToNPCQuest(TwoIslandGameCornerOwner1, 'Ask the Game Corner owner on Two Island about the meteorite.');
-        billSeviiQuestLine.addQuest(talktoGameCornerOwner1);
+        billSeviiQuestLine.addQuest(talktoGameCornerOwner1, 112236);
 
         const clearBikerGangTemporaryBattles = new CustomQuest(3, 0, 'A biker gang has invaded Three island. They will not let you continue to Berry Forest. Defeat the Biker Goons.', () =>
             App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Biker Goon 1')]() +
             App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Biker Goon 2')]() +
             App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Biker Goon 3')]()
         );
-        billSeviiQuestLine.addQuest(clearBikerGangTemporaryBattles);
+        billSeviiQuestLine.addQuest(clearBikerGangTemporaryBattles, 112237);
 
         const clearCueBallPaxtonTemporaryBattle = new DefeatTemporaryBattleQuest('Cue Ball Paxton', 'Defeat the biker gang\'s leader.');
-        billSeviiQuestLine.addQuest(clearCueBallPaxtonTemporaryBattle);
+        billSeviiQuestLine.addQuest(clearCueBallPaxtonTemporaryBattle, 112238);
 
         const clearBerryForest = new DefeatDungeonQuest(1, 0, 'Berry Forest').withDescription('Find Lostelle. Clear Berry Forest.');
-        billSeviiQuestLine.addQuest(clearBerryForest);
+        billSeviiQuestLine.addQuest(clearBerryForest, 112239);
 
         const talktoGameCornerOwner2 = new TalkToNPCQuest(TwoIslandGameCornerOwner2, 'Lostelle has been found. Return to the Game Corner owner on Two Island.').withCustomReward(() => ItemList.Meteorite_Bills_Errand.gain(1));
-        billSeviiQuestLine.addQuest(talktoGameCornerOwner2);
+        billSeviiQuestLine.addQuest(talktoGameCornerOwner2, 112240);
 
         const BillsErrandReward = () => {
             App.game.wallet.gainQuestPoints(1000, true);
@@ -355,21 +359,23 @@ class QuestLineHelper {
         };
 
         const talktoCelio2 = new TalkToNPCQuest(OneIslandCelio2, 'Deliver the meteorite to Celio on One Island.').withCustomReward(BillsErrandReward);
-        billSeviiQuestLine.addQuest(talktoCelio2);
+        billSeviiQuestLine.addQuest(talktoCelio2, 112241);
 
+        billSeviiQuestLine.locationID = 112242;
         App.game.quests.questLines.push(billSeviiQuestLine);
     }
 
     // Started upon defeating Viridian City's gym.
     public static createPersonsofInterestQuestLine() {
-        const personsofInterestQuestLine = new QuestLine('Persons of Interest', 'Some people want to talk to you.');
+        const personsofInterestQuestLine = new QuestLine('Persons of Interest', 'Some people want to talk to you.', undefined, GameConstants.BulletinBoards.None);
 
         const talktoBreeder = new TalkToNPCQuest(SaffronBreeder, 'Talk to the Breeder in Saffron City.', 250);
-        personsofInterestQuestLine.addQuest(talktoBreeder);
+        personsofInterestQuestLine.addQuest(talktoBreeder, 112243);
 
         const talktoGemScientist = new TalkToNPCQuest(PewterScientist, 'Talk to the Gem Scientist in Pewter City.', 250);
-        personsofInterestQuestLine.addQuest(talktoGemScientist);
+        personsofInterestQuestLine.addQuest(talktoGemScientist, 112244);
 
+        personsofInterestQuestLine.locationID = 112245;
         App.game.quests.questLines.push(personsofInterestQuestLine);
     }
 
@@ -380,26 +386,27 @@ class QuestLineHelper {
         const sickAmpharosQuestLine = new QuestLine('The Sick Ampharos', 'Jasmine\'s Ampharos seems to be sick!');
 
         const clearOlivineLighthouse = new DefeatDungeonQuest(1, 0, 'Olivine Lighthouse').withDescription('Clear the Olivine Lighthouse dungeon in Olivine City.');
-        sickAmpharosQuestLine.addQuest(clearOlivineLighthouse);
+        sickAmpharosQuestLine.addQuest(clearOlivineLighthouse, 112246);
 
         const talkToJasmine1 = new TalkToNPCQuest(OlivineLighthouseJasmine1, 'Talk to Jasmine in the Olivine Lighthouse.');
-        sickAmpharosQuestLine.addQuest(talkToJasmine1);
+        sickAmpharosQuestLine.addQuest(talkToJasmine1, 112247);
 
         const talkToHerbalist1 = new TalkToNPCQuest(CianwoodCityPharmacist1, 'Talk to the Pharmacist in Cianwood City.');
-        sickAmpharosQuestLine.addQuest(talkToHerbalist1);
+        sickAmpharosQuestLine.addQuest(talkToHerbalist1, 112248);
 
         const clearCianwoodCityGym = new DefeatGymQuest(1, 0, 'Cianwood City').withDescription('The Pharmacist said he needs some time to finish Amphy\'s medicine. Clear the Cianwood City Gym in the meantime.');
-        sickAmpharosQuestLine.addQuest(clearCianwoodCityGym);
+        sickAmpharosQuestLine.addQuest(clearCianwoodCityGym, 112249);
 
         const talkToHerbalist2 = new TalkToNPCQuest(CianwoodCityPharmacist2, 'Talk to the Pharmacist in Cianwood City.');
-        sickAmpharosQuestLine.addQuest(talkToHerbalist2);
+        sickAmpharosQuestLine.addQuest(talkToHerbalist2, 112250);
 
         const giveMedicineToAmphy = new TalkToNPCQuest(OlivineLighthouseMedicineAmphy, 'Give Amphy their medicine in the Olivine Lighthouse.');
-        sickAmpharosQuestLine.addQuest(giveMedicineToAmphy);
+        sickAmpharosQuestLine.addQuest(giveMedicineToAmphy, 112251);
 
         const talkToJasmine2 = new TalkToNPCQuest(OlivineLighthouseJasmine2, 'Talk to Jasmine in the Olivine Lighthouse.');
-        sickAmpharosQuestLine.addQuest(talkToJasmine2);
+        sickAmpharosQuestLine.addQuest(talkToJasmine2, 112252);
 
+        sickAmpharosQuestLine.locationID = 112253;
         App.game.quests.questLines.push(sickAmpharosQuestLine);
     }
 
@@ -408,10 +415,10 @@ class QuestLineHelper {
         const rocketJohtoQuestLine = new QuestLine('Team Rocket Again', 'Team Rocket is up to no good again!');
 
         const defeatRedGyarados = new DefeatTemporaryBattleQuest('Red Gyarados', 'Defeat the rampaging Red Gyarados!');
-        rocketJohtoQuestLine.addQuest(defeatRedGyarados);
+        rocketJohtoQuestLine.addQuest(defeatRedGyarados, 112254);
 
         const clearTeamRocketHideout = new DefeatDungeonQuest(1, 0, 'Team Rocket\'s Hideout').withDescription('Clear the Team Rocket\'s Hideout dungeon in Mahogany Town');
-        rocketJohtoQuestLine.addQuest(clearTeamRocketHideout);
+        rocketJohtoQuestLine.addQuest(clearTeamRocketHideout, 112255);
 
         const radioTowerReward = () => {
             App.game.pokeballs.gainPokeballs(GameConstants.Pokeball.Masterball, 1, false);
@@ -424,8 +431,9 @@ class QuestLineHelper {
         };
 
         const clearRadioTower = new DefeatDungeonQuest(1, 0, 'Radio Tower').withDescription('Clear the Radio Tower dungeon in Goldenrod City').withCustomReward(radioTowerReward);
-        rocketJohtoQuestLine.addQuest(clearRadioTower);
+        rocketJohtoQuestLine.addQuest(clearRadioTower, 112256);
 
+        rocketJohtoQuestLine.locationID = 112257;
         App.game.quests.questLines.push(rocketJohtoQuestLine);
     }
 
@@ -434,16 +442,16 @@ class QuestLineHelper {
         const johtoBeastsQuestLine = new QuestLine('The Legendary Beasts', 'Investigate the legends surrounding the strange Burned Tower in Ecruteak City.', new RouteKillRequirement(10, GameConstants.Region.johto, 37), GameConstants.BulletinBoards.Johto, true);
 
         const talktoEusine1 = new TalkToNPCQuest(EcruteakEusine, 'Talk to Eusine in Ecruteak City.');
-        johtoBeastsQuestLine.addQuest(talktoEusine1);
+        johtoBeastsQuestLine.addQuest(talktoEusine1, 112258);
 
         const clearBurnedTower = new DefeatDungeonQuest(1, 0, 'Burned Tower').withDescription('Clear the Burned Tower.');
-        johtoBeastsQuestLine.addQuest(clearBurnedTower);
+        johtoBeastsQuestLine.addQuest(clearBurnedTower, 112259);
 
         const clearSilver = new DefeatTemporaryBattleQuest('Silver 3', 'Defeat Silver.');
-        johtoBeastsQuestLine.addQuest(clearSilver);
+        johtoBeastsQuestLine.addQuest(clearSilver, 112260);
 
         const talktoPokéfanDerek = new TalkToNPCQuest(EcruteakPokéfan, 'Talk to Pokéfan Derek in Ecruteak City.').withCustomReward(() => App.game.quests.getQuestLine('Eusine\'s Chase').beginQuest(0, undefined, true));
-        johtoBeastsQuestLine.addQuest(talktoPokéfanDerek);
+        johtoBeastsQuestLine.addQuest(talktoPokéfanDerek, 112261);
 
         const catchRaikou = new CaptureSpecificPokemonQuest('Raikou', 1, true).withDescription('Catch Raikou.');
 
@@ -456,7 +464,9 @@ class QuestLineHelper {
                 catchRaikou,
                 catchEntei,
                 catchSuicune,
-            ], 'Catch the Legendary Beasts.'));
+            ], 'Catch the Legendary Beasts.'), 112262);
+
+        johtoBeastsQuestLine.locationID = 112263;
 
         App.game.quests.questLines.push(johtoBeastsQuestLine);
     }
@@ -464,42 +474,43 @@ class QuestLineHelper {
         const johtoSuicuneQuestLine = new QuestLine('Eusine\'s Chase', 'Eusine is looking for Suicune.');
 
         const clearCianwoodSuicune = new DefeatTemporaryBattleQuest('Suicune 1', 'Find Suicune.');
-        johtoSuicuneQuestLine.addQuest(clearCianwoodSuicune);
+        johtoSuicuneQuestLine.addQuest(clearCianwoodSuicune, 112264);
 
         const talktoEusine2 = new TalkToNPCQuest(CianwoodEusine, 'Talk to Eusine in Cianwood City.');
-        johtoSuicuneQuestLine.addQuest(talktoEusine2);
+        johtoSuicuneQuestLine.addQuest(talktoEusine2, 112265);
 
         const clearEusine = new DefeatTemporaryBattleQuest('Eusine', 'Defeat Eusine.');
-        johtoSuicuneQuestLine.addQuest(clearEusine);
+        johtoSuicuneQuestLine.addQuest(clearEusine, 112266);
 
         const clearRoute42Suicune = new DefeatTemporaryBattleQuest('Suicune 2', 'Find Suicune.');
-        johtoSuicuneQuestLine.addQuest(clearRoute42Suicune);
+        johtoSuicuneQuestLine.addQuest(clearRoute42Suicune, 112267);
 
         const talktoEusine3 = new TalkToNPCQuest(MahoganyEusine, 'Talk to Eusine in Mahogany Town.');
-        johtoSuicuneQuestLine.addQuest(talktoEusine3);
+        johtoSuicuneQuestLine.addQuest(talktoEusine3, 112268);
 
         const clearVermilionSuicune = new DefeatTemporaryBattleQuest('Suicune 3', 'Find Suicune.');
-        johtoSuicuneQuestLine.addQuest(clearVermilionSuicune);
+        johtoSuicuneQuestLine.addQuest(clearVermilionSuicune, 112269);
 
         const talktoEusine4 = new TalkToNPCQuest(VermilionEusine, 'Talk to Eusine in Vermilion City.');
-        johtoSuicuneQuestLine.addQuest(talktoEusine4);
+        johtoSuicuneQuestLine.addQuest(talktoEusine4, 112270);
 
         const clearRoute14Suicune = new DefeatTemporaryBattleQuest('Suicune 4', 'Find Suicune.');
-        johtoSuicuneQuestLine.addQuest(clearRoute14Suicune);
+        johtoSuicuneQuestLine.addQuest(clearRoute14Suicune, 112271);
 
         const talktoEusine5 = new TalkToNPCQuest(FuchsiaEusine, 'Talk to Eusine in Fuchsia City.');
-        johtoSuicuneQuestLine.addQuest(talktoEusine5);
+        johtoSuicuneQuestLine.addQuest(talktoEusine5, 112272);
 
         const clearRoute25Suicune = new DefeatTemporaryBattleQuest('Suicune 5', 'Find Suicune.');
-        johtoSuicuneQuestLine.addQuest(clearRoute25Suicune);
+        johtoSuicuneQuestLine.addQuest(clearRoute25Suicune, 112273);
 
         const talktoEusine6 = new TalkToNPCQuest(BillsHouseEusine, 'Talk to Eusine in Bill\'s House.');
-        johtoSuicuneQuestLine.addQuest(talktoEusine6);
+        johtoSuicuneQuestLine.addQuest(talktoEusine6, 112274);
 
         const catchRoute25Suicune = new CaptureSpecificPokemonQuest('Suicune');
 
-        johtoSuicuneQuestLine.addQuest(catchRoute25Suicune);
+        johtoSuicuneQuestLine.addQuest(catchRoute25Suicune, 112275);
 
+        johtoSuicuneQuestLine.locationID = 112276;
         App.game.quests.questLines.push(johtoSuicuneQuestLine);
     }
 
@@ -508,16 +519,16 @@ class QuestLineHelper {
         const lugiaJohtoQuestLine = new QuestLine('Whirl Guardian', 'The Kimono Girls of Ecruteak City need help.', new QuestLineCompletedRequirement('Team Rocket Again'), GameConstants.BulletinBoards.Johto);
 
         const talktoZuki = new TalkToNPCQuest(Zuki, 'Talk to Kimono Girl Zuki in Violet City.');
-        lugiaJohtoQuestLine.addQuest(talktoZuki);
+        lugiaJohtoQuestLine.addQuest(talktoZuki, 112277);
 
         const helpZuki = new HatchEggsQuest(25, 0);
-        lugiaJohtoQuestLine.addQuest(helpZuki);
+        lugiaJohtoQuestLine.addQuest(helpZuki, 112278);
 
         const talktoNaoko = new TalkToNPCQuest(Naoko, 'Talk to Kimono Girl Naoko in the Ilex Forest.');
-        lugiaJohtoQuestLine.addQuest(talktoNaoko);
+        lugiaJohtoQuestLine.addQuest(talktoNaoko, 112279);
 
         const helpNaoko = new DefeatDungeonQuest(1, 0, 'Ilex Forest').withDescription('Clear Ilex Forest to lead Naoko to safety.');
-        lugiaJohtoQuestLine.addQuest(helpNaoko);
+        lugiaJohtoQuestLine.addQuest(helpNaoko, 112280);
 
         const kimonoReward = () => {
             App.game.pokeballs.gainPokeballs(GameConstants.Pokeball.Ultraball, 50, false);
@@ -530,26 +541,27 @@ class QuestLineHelper {
         };
 
         const talktoMiki = new TalkToNPCQuest(Miki, 'Talk to Kimono Girl Miki at the Ecruteak City Dance Theatre.').withCustomReward(kimonoReward);
-        lugiaJohtoQuestLine.addQuest(talktoMiki);
+        lugiaJohtoQuestLine.addQuest(talktoMiki, 112281);
 
         const talktoSayo = new TalkToNPCQuest(Sayo, 'Talk to Kimono Girl Sayo in the Ice Path.');
-        lugiaJohtoQuestLine.addQuest(talktoSayo);
+        lugiaJohtoQuestLine.addQuest(talktoSayo, 112282);
 
         const helpSayo = new DefeatDungeonQuest(1, 0, 'Ice Path').withDescription('Clear the Ice Path to give Sayo a push.');
-        lugiaJohtoQuestLine.addQuest(helpSayo);
+        lugiaJohtoQuestLine.addQuest(helpSayo, 112283);
 
         const talktoKuni = new TalkToNPCQuest(Kuni, 'Talk to Kimono Girl Kuni in Goldenrod City.');
-        lugiaJohtoQuestLine.addQuest(talktoKuni);
+        lugiaJohtoQuestLine.addQuest(talktoKuni, 112284);
 
         const helpKuni = new DefeatDungeonQuest(1, 0, 'Radio Tower').withDescription('Clear the Radio Tower to get rid of any lingering Team Rocket activity.');
-        lugiaJohtoQuestLine.addQuest(helpKuni);
+        lugiaJohtoQuestLine.addQuest(helpKuni, 112285);
 
         const talktoKimonoGirlsWhirl = new TalkToNPCQuest(KimonoGirlsWhirl, 'Meet the Kimono Girls at the Whirl Islands.').withCustomReward(() => ItemList.Tidal_Bell_Lugia.gain(1));
-        lugiaJohtoQuestLine.addQuest(talktoKimonoGirlsWhirl);
+        lugiaJohtoQuestLine.addQuest(talktoKimonoGirlsWhirl, 112286);
 
         const LugiaCatch = new CaptureSpecificPokemonQuest('Lugia').withDescription('Catch Lugia in the Whirl Islands.');
-        lugiaJohtoQuestLine.addQuest(LugiaCatch);
+        lugiaJohtoQuestLine.addQuest(LugiaCatch, 112287);
 
+        lugiaJohtoQuestLine.locationID = 112288;
         App.game.quests.questLines.push(lugiaJohtoQuestLine);
     }
 
@@ -558,14 +570,15 @@ class QuestLineHelper {
         const hoohJohtoQuestLine = new QuestLine('Rainbow Guardian', 'The Kimono Girls of Ecruteak City wish to speak with you again.', new MultiRequirement([new QuestLineStepCompletedRequirement('Whirl Guardian', 9), new ObtainedPokemonRequirement('Raikou'), new ObtainedPokemonRequirement('Entei'), new ObtainedPokemonRequirement('Suicune')]), GameConstants.BulletinBoards.Johto);
 
         const talkKimonoGirlsEcruteak = new TalkToNPCQuest(KimonoGirlsEcruteak, 'Meet the Kimono Girls at the Ecruteak Dance Theatre.');
-        hoohJohtoQuestLine.addQuest(talkKimonoGirlsEcruteak);
+        hoohJohtoQuestLine.addQuest(talkKimonoGirlsEcruteak, 112289);
 
         const clearKimonoGirls = new DefeatTemporaryBattleQuest('Kimono Girls', 'Prove your abilities as a trainer to the Kimono Girls of Ecruteak City.').withCustomReward(() => ItemList.Clear_Bell_Hooh.gain(1));
-        hoohJohtoQuestLine.addQuest(clearKimonoGirls);
+        hoohJohtoQuestLine.addQuest(clearKimonoGirls, 112290);
 
         const HoohCatch = new CaptureSpecificPokemonQuest('Ho-Oh').withDescription('Catch Ho-Oh in the Tin Tower.');
-        hoohJohtoQuestLine.addQuest(HoohCatch);
+        hoohJohtoQuestLine.addQuest(HoohCatch, 112291);
 
+        hoohJohtoQuestLine.locationID = 112292;
         App.game.quests.questLines.push(hoohJohtoQuestLine);
     }
 
@@ -574,51 +587,52 @@ class QuestLineHelper {
         const celebiJohtoQuestLine = new QuestLine('Unfinished Business', 'A request from Professor Oak.', new QuestLineCompletedRequirement('Bill\'s Errand'), GameConstants.BulletinBoards.Kanto);
 
         const talktoProfOak1 = new TalkToNPCQuest(PalletCelebiProfOak1, 'Talk to Professor Oak in Pallet Town.');
-        celebiJohtoQuestLine.addQuest(talktoProfOak1);
+        celebiJohtoQuestLine.addQuest(talktoProfOak1, 112293);
 
         const talktoProfIvy = new TalkToNPCQuest(CelebiProfIvy, 'Talk to Professor Ivy in her lab in the Sevii Islands.').withCustomReward(() => ItemList.GS_Ball_Celebi.gain(1));
-        celebiJohtoQuestLine.addQuest(talktoProfIvy);
+        celebiJohtoQuestLine.addQuest(talktoProfIvy, 112294);
 
         const talktoProfOak2 = new TalkToNPCQuest(PalletCelebiProfOak2, 'Deliver the GS Ball to Professor Oak in Pallet Town.');
-        celebiJohtoQuestLine.addQuest(talktoProfOak2);
+        celebiJohtoQuestLine.addQuest(talktoProfOak2, 112295);
 
         const talktoKurt1 = new TalkToNPCQuest(AzaleaCelebiKurt2, 'Deliver the GS Ball to Kurt in Azalea Town in Johto.');
-        celebiJohtoQuestLine.addQuest(talktoKurt1);
+        celebiJohtoQuestLine.addQuest(talktoKurt1, 112296);
 
         const talktoKurt2 = new TalkToNPCQuest(AzaleaCelebiKurt4, 'Talk to Kurt again after becoming Champion of Johto.');
-        celebiJohtoQuestLine.addQuest(talktoKurt2);
+        celebiJohtoQuestLine.addQuest(talktoKurt2, 112297);
 
         const talktoProfOak3 = new TalkToNPCQuest(AzaleaCelebiOak1, 'Talk to Professor Oak in Azalea Town.');
-        celebiJohtoQuestLine.addQuest(talktoProfOak3);
+        celebiJohtoQuestLine.addQuest(talktoProfOak3, 112298);
 
         const talktoIlexForestShrine1 = new TalkToNPCQuest(IlexForestShrine1, 'Investigate the shrine in Ilex Forest.');
-        celebiJohtoQuestLine.addQuest(talktoIlexForestShrine1);
+        celebiJohtoQuestLine.addQuest(talktoIlexForestShrine1, 112299);
 
         const clearSpikyEaredPichu = new DefeatTemporaryBattleQuest('Spiky-eared Pichu', 'Defeat the strange Pichu.');
-        celebiJohtoQuestLine.addQuest(clearSpikyEaredPichu);
+        celebiJohtoQuestLine.addQuest(clearSpikyEaredPichu, 112300);
 
         const talktoProfOak4 = new TalkToNPCQuest(AzaleaCelebiOak2, 'Talk to Professor Oak in Azalea Town.');
-        celebiJohtoQuestLine.addQuest(talktoProfOak4);
+        celebiJohtoQuestLine.addQuest(talktoProfOak4, 112301);
 
         const talktoTohjoFallsTimeDistortion = new TalkToNPCQuest(TohjoFallsCelebiTimeDistortion, 'Investigate the Time Distortion in Tohjo Falls.');
-        celebiJohtoQuestLine.addQuest(talktoTohjoFallsTimeDistortion);
+        celebiJohtoQuestLine.addQuest(talktoTohjoFallsTimeDistortion, 112302);
 
         const clearGiovanni = new DefeatTemporaryBattleQuest('Rocket Boss Giovanni', 'Defeat Giovanni.');
-        celebiJohtoQuestLine.addQuest(clearGiovanni);
+        celebiJohtoQuestLine.addQuest(clearGiovanni, 112303);
 
         const talktoProfOak5 = new TalkToNPCQuest(AzaleaCelebiOak3, 'Talk to Professor Oak in Azalea Town.');
-        celebiJohtoQuestLine.addQuest(talktoProfOak5);
+        celebiJohtoQuestLine.addQuest(talktoProfOak5, 112304);
 
         const talktoIlexForestShrine2 = new TalkToNPCQuest(IlexForestShrine2, 'Investigate the shrine in Ilex Forest.');
-        celebiJohtoQuestLine.addQuest(talktoIlexForestShrine2);
+        celebiJohtoQuestLine.addQuest(talktoIlexForestShrine2, 112305);
 
         const CelebiCatch = new CaptureSpecificPokemonQuest('Celebi').withDescription('Play with the Celebi in Ilex Forest.');
 
-        celebiJohtoQuestLine.addQuest(CelebiCatch);
+        celebiJohtoQuestLine.addQuest(CelebiCatch, 112306);
 
         const talktoProfOak6 = new TalkToNPCQuest(AzaleaCelebiOak5, 'Talk to Professor Oak in Azalea Town.');
-        celebiJohtoQuestLine.addQuest(talktoProfOak6);
+        celebiJohtoQuestLine.addQuest(talktoProfOak6, 112307);
 
+        celebiJohtoQuestLine.locationID = 112308;
         App.game.quests.questLines.push(celebiJohtoQuestLine);
     }
 
@@ -4217,8 +4231,9 @@ class QuestLineHelper {
 
         const PikabluCatch = new CaptureSpecificPokemonQuest('Marill', 1, false, 5000).withDescription('Catch Pikablu.');
 
-        hoopaDayPikabluQuestLine.addQuest(PikabluCatch);
+        hoopaDayPikabluQuestLine.addQuest(PikabluCatch, 112309);
 
+        hoopaDayPikabluQuestLine.locationID = 112310;
         App.game.quests.questLines.push(hoopaDayPikabluQuestLine);
     }
 
@@ -4227,17 +4242,18 @@ class QuestLineHelper {
         const easterQuestLine = new QuestLine('Egg Hunt', 'A basket of strange eggs has been spotted, see if you can find it!', new SpecialEventRequirement('Easter'), GameConstants.BulletinBoards.All);
 
         const defeatTogepiInKanto = new DefeatDungeonBossQuest('Viridian Forest', 'Egg Hunter').withDescription('Some strange eggs have been seen around Kanto. Go look for it! Maybe Erika knows more?');
-        easterQuestLine.addQuest(defeatTogepiInKanto);
+        easterQuestLine.addQuest(defeatTogepiInKanto, 112311);
 
         const encounterSurpriseTogepiInJohto = new DefeatDungeonBossQuest('Ilex Forest', 'Egg Hunter').withDescription('Seems like this was just an Easter egg after all... But no time to dwell on that. Another report just came in, there have been sightings of some strange eggs in a forest in Johto!');
-        easterQuestLine.addQuest(encounterSurpriseTogepiInJohto);
+        easterQuestLine.addQuest(encounterSurpriseTogepiInJohto, 112312);
 
         const encounterTogepiInHoenn = new DefeatDungeonBossQuest('Petalburg Woods', 'Egg Hunter').withDescription('That looked like a Togepi!... well, maybe not. Anyway, there is a big Egg Hunt going on in the woods south of Rustboro in Hoenn; maybe you should take a look?');
-        easterQuestLine.addQuest(encounterTogepiInHoenn);
+        easterQuestLine.addQuest(encounterTogepiInHoenn, 112313);
 
         const talkToEggHunter = new TalkToNPCQuest(EasterEggHunter, 'The eggs ran away! Talk to the egg hunter in Petalburg Woods.');
-        easterQuestLine.addQuest(talkToEggHunter);
+        easterQuestLine.addQuest(talkToEggHunter, 112314);
 
+        easterQuestLine.locationID = 112315;
         App.game.quests.questLines.push(easterQuestLine);
     }
 
@@ -4247,6 +4263,7 @@ class QuestLineHelper {
 
     public static rebuildTreasureMapQuestLine(): QuestLine {
         const questLine = new TreasureMapQuestLine();
+        questLine.locationID = 112316;
         App.game.quests.replaceQuestLine(questLine);
         return questLine;
     }

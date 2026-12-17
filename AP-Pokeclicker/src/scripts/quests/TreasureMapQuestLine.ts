@@ -11,10 +11,19 @@ class TreasureMapQuestLine extends QuestLine {
         let amount = saved?.amount;
 
         if (!dungeon || !(amount > 0)) {
-            SeededRand.seedWithDate(new Date());
-            const unlockedDungeons = Object.values(dungeonList).filter(x => x.difficulty == player.highestRegion() && TownList[x.name].isUnlocked());
-            dungeon = SeededRand.fromArray(unlockedDungeons) ?? Object.values(dungeonList)[0];
-            amount = SeededRand.intBetween(1, dungeon.difficulty);
+            const apDungeon = (window as any).APFlags?.get('options')?.pirate_treasure_map_dungeon;
+            if (apDungeon && !App.game.quests.pirateTreasureMapCompleted) {
+                dungeon = dungeonList[apDungeon];
+                if (!dungeon) {
+                    throw new Error(`Invalid pirate treasure map dungeon: ${apDungeon}`);
+                }
+                amount = 1;
+            } else {
+                SeededRand.seedWithDate(new Date());
+                const unlockedDungeons = Object.values(dungeonList).filter(x => x.difficulty == player.highestRegion() && TownList[x.name].isUnlocked());
+                dungeon = SeededRand.fromArray(unlockedDungeons) ?? Object.values(dungeonList)[0];
+                amount = SeededRand.intBetween(1, dungeon.difficulty);
+            }
         }
 
         this.dungeon = dungeon.name;
@@ -23,6 +32,7 @@ class TreasureMapQuestLine extends QuestLine {
         const rewardTotal = 90 + 6 * player.highestRegion();
 
         this.addQuest(new DefeatDungeonQuest(amount, undefined, dungeon.name).withDescription(`The map you obtained says there is a treasure waiting in ${dungeon.name}. Go clear it out.`).withCustomReward(() => {
+            App.game.quests.pirateTreasureMapCompleted = true;
             BagHandler.gainItem({ type: ItemType.item, id: 'Relic_gold' }, rewardTotal);
             Notifier.notify({
                 message: `You found the pirate treasure containing ${rewardTotal} Pirate Coins!`,

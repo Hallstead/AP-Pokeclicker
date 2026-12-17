@@ -10,6 +10,7 @@ from rule_builder.cached_world import CachedRuleBuilderWorld
 # Imports of your world's files must be relative.
 from . import generate_basic, items, locations, regions, rules, web_world
 from . import options as pokeclicker_options  # rename due to a name conflict with World.options
+from .misc_functions import get_random_pirate_treasure_map_dungeon
 
 import copy
 
@@ -78,6 +79,11 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
         self.item_table = copy.deepcopy(items.item_table)
         self.location_id_to_alias = {}
 
+        if "pirate_treasure_map_dungeon" in slot_data:
+            self.pirate_treasure_map_dungeon = slot_data["pirate_treasure_map_dungeon"]
+        else:
+            self.pirate_treasure_map_dungeon = get_random_pirate_treasure_map_dungeon(self)
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
@@ -135,6 +141,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "oak_item_level_sanity",
             "shiny_charm_included",
             "hatchery_needed_for_shiny_charm",
+            "questline_sanity",
 
             "starting_safari_level",
             "starting_underground_level",
@@ -181,6 +188,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "slow_evs",
             "real_evolution",
         )
+        slot_data["pirate_treasure_map_dungeon"] = self.pirate_treasure_map_dungeon
         
         slot_data["event_location_counts"] = {
             'lunar_new_year': 0,

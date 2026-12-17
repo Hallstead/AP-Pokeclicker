@@ -18,6 +18,7 @@ class Quests implements Saveable {
     public freeRefresh = ko.observable(false);
     public questList: KnockoutObservableArray<Quest> = ko.observableArray();
     public questLines: KnockoutObservableArray<QuestLine> = ko.observableArray();
+    public pirateTreasureMapCompleted = false;
     private questLineMap: Map<QuestLineNameType, QuestLine> = new Map();
     public level: KnockoutComputed<number> = ko.pureComputed((): number => {
         return this.xpToLevel(this.xp());
@@ -377,10 +378,15 @@ class Quests implements Saveable {
             freeRefresh: this.freeRefresh(),
             questList: this.questList().map(quest => quest.toJSON()),
             questLines: this.questLines().filter(q => q.state()),
+            pirateTreasureMapCompleted: this.pirateTreasureMapCompleted,
         };
     }
 
     fromJSON(json: any) {
+        this.pirateTreasureMapCompleted = json?.pirateTreasureMapCompleted
+            ?? json?.questLines?.some(questLine => questLine.name == 'Pirate Treasure Map' && questLine.state == QuestLineState.ended)
+            ?? false;
+
         // Generate the questLines (statistics not yet loaded when constructing)
         QuestLineHelper.loadQuestLines(json?.questLines);
 

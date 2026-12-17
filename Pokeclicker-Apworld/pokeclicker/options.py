@@ -29,7 +29,6 @@ class Goal(Choice):
 
     default = option_travel_to_hoenn
 
-
 class Dexsanity(Choice):
     """
     Pokemon join the pool of locations and items.
@@ -238,6 +237,17 @@ class HatcheryNeededForShinyCharm(Toggle):
     """
     display_name = "Require the Hatchery for Shiny Charm Levels"
     default = False
+
+class QuestlineSanity(Choice):
+    """
+    Should questlines be included in the location pool?
+    """
+    display_name = "Questline Locations"
+    option_none = 0
+    option_questline_steps = 1
+    option_complete_questlines = 2
+    option_both = 3
+    default = option_none
 
 class StartingSafariLevel(Range):
     """
@@ -697,6 +707,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     oak_item_level_sanity: OakItemLevelSanity
     shiny_charm_included: ShinyCharmIncluded
     hatchery_needed_for_shiny_charm: HatcheryNeededForShinyCharm
+    questline_sanity: QuestlineSanity
     starting_safari_level: StartingSafariLevel
     starting_underground_level: StartingUndergroundLevel
 
@@ -750,7 +761,7 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, QuestlineSanity, StartingSafariLevel, StartingUndergroundLevel],
     ),
     OptionGroup(
         "Multiplier Options",

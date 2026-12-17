@@ -10,6 +10,7 @@ from worlds.AutoWorld import World
 from BaseClasses import CollectionState
 
 from .Helpers import is_category_enabled, is_option_enabled
+from .misc_functions import functionify
 
 if TYPE_CHECKING:
     from .world import PokeclickerWorld
@@ -637,10 +638,10 @@ has_seasonal_events = has_script("Infinite Seasonal Events Script") | (Has("Even
 # Kanto
 kanto_route_1 = True_()
 pallet_town = Has("Town Map") & kanto_route_1
-kanto_route_22 = kanto_route_1
+kanto_route_22 = Has("Town Map") & kanto_route_1
 blue1 = kanto_route_22 & has_attack(2718, "Kanto")
-kanto_route_2 = kanto_route_1
-viridian_city = kanto_route_1
+kanto_route_2 = Has("Town Map") & kanto_route_1
+viridian_city = Has("Town Map") & kanto_route_1
 viridian_forest = kanto_route_2
 viridian_forest_entry = viridian_forest & dungeon_attack_needed(102, 0, False, "Kanto")
 viridian_forest_clear = viridian_forest & dungeon_attack_needed(102, 0, True, "Kanto")
@@ -724,26 +725,26 @@ one_island = Has("Volcano Badge")
 bills_errand0 = started_bills_errand & one_island
 two_island = bills_errand0
 cape_brink = two_island
-bills_errand1 = bills_errand0 & two_island
+bills_errand1 = two_island
 three_island = bills_errand1
-biker_goon = bills_errand1 & has_attack(396954, "Kanto") & three_island
-cueball_paxton = bills_errand1 & has_attack(443328, "Kanto") & three_island
-bills_errand2 = bills_errand1 & three_island & biker_goon
-bills_errand3 = bills_errand2 & three_island & cueball_paxton
-bond_bridge = three_island & has_attack(443328, "Kanto")
+biker_goon = three_island & has_attack(396954, "Kanto")
+bills_errand2 = biker_goon
+cueball_paxton = bills_errand2 & has_attack(443328, "Kanto")
+bills_errand3 = cueball_paxton
+bond_bridge = cueball_paxton
 berry_forest = bond_bridge
 berry_forest_entry = berry_forest & dungeon_attack_needed(18120, 0, False, "Kanto")
 berry_forest_clear = berry_forest & dungeon_attack_needed(18120, 0, True, "Kanto")
-completed_bills_errand = bills_errand3 & berry_forest_clear
+completed_bills_errand = berry_forest_clear
 
 
 started_team_rocket = cerulean_city & has_attack(10800, "Kanto") # Misty
 team_rocket0 = started_team_rocket & rocket_game_corner_clear  # Rocket Game Corner
 team_rocket1 = team_rocket0 & silph_co_clear  # Silph Co
 blue5 = team_rocket1 & has_attack(203971, "Kanto")
-team_rocket2 = team_rocket1 & blue5  # blue 5
-team_rocket3 = team_rocket2 & silph_co_clear & has_attack(52576, "Kanto")  # Beat Giovanni
-completed_team_rocket = team_rocket3 & viridian_city & HasAll("Thunder Badge", "Rainbow Badge", "Marsh Badge") & completed_bills_errand & has_attack(244850, "Kanto")
+team_rocket2 = blue5  # blue 5
+team_rocket3 = team_rocket2 & silph_co & dungeon_attack_needed(10515, 52576, True, "Kanto")  # Beat Giovanni
+completed_team_rocket = team_rocket3 & viridian_city & HasAll("Thunder Badge", "Rainbow Badge", "Marsh Badge") & completed_bills_errand & has_attack(244850, "Kanto", 30)
 
 blue6 = kanto_route_22 & Has("Earth Badge") & has_attack(426771, "Kanto")
 kanto_route_23 = blue6
@@ -773,8 +774,8 @@ mt_ember_summit_entry = mt_ember_summit & dungeon_attack_needed(18120, 0, False,
 mt_ember_summit_clear = mt_ember_summit & dungeon_attack_needed(18120, 0, True, "Kanto")
 
 started_unfinished_business = pallet_town & completed_bills_errand
-unfinished_business0 = started_unfinished_business
-professor_ivys_lab = started_unfinished_business
+unfinished_business0 = started_unfinished_business # Talk to Professor Oak in Pallet Town
+professor_ivys_lab = unfinished_business0
 
 fighting_dojo = (Has("Rainbow Badge") | rocket_game_corner_clear) & has_attack(217970, "Kanto")
 
@@ -828,8 +829,8 @@ team_rockets_hideout = johto & red_gyarados
 team_rockets_hideout_entry = team_rockets_hideout & dungeon_attack_needed(104100, 0, False, "Johto")
 team_rockets_hideout_clear = team_rockets_hideout & dungeon_attack_needed(104100, 0, True, "Johto")
 
-team_rocket_again0 = started_team_rocket_again & johto_route_43
-team_rocket_again1 = team_rocket_again0 & team_rockets_hideout_clear
+team_rocket_again0 = started_team_rocket_again & johto_route_43 # Defeat Red Gyarados
+team_rocket_again1 = team_rockets_hideout_clear # Clear Team Rocket's Hideout
 silver4 = Has("Mineral Badge") & Has("Glacier Badge") & goldenrod_city & team_rocket_again1 & has_attack(1372600, "Johto")
 radio_tower = johto & silver4
 radio_tower_entry = radio_tower & dungeon_attack_needed(112000, 0, False, "Johto")
@@ -871,7 +872,7 @@ slowpoke_well_entry = slowpoke_well & dungeon_attack_needed(67900, 0, False, "Jo
 slowpoke_well_clear = slowpoke_well & dungeon_attack_needed(67900, 0, True, "Johto")
 
 started_the_legendary_beasts = new_bark_town & johto_route_37
-the_legendary_beasts0 = started_the_legendary_beasts & ecruteak_city
+the_legendary_beasts0 = started_the_legendary_beasts & ecruteak_city # Talk to Eusine in Ecruteak City
 burned_tower = johto & the_legendary_beasts0
 burned_tower_entry = burned_tower & dungeon_attack_needed(88500, 0, False, "Johto")
 burned_tower_clear = burned_tower & dungeon_attack_needed(88500, 0, True, "Johto")
@@ -892,77 +893,77 @@ mt_silver_entry = mt_silver & dungeon_attack_needed(130500, 0, False, "Johto")
 mt_silver_clear = mt_silver & dungeon_attack_needed(130500, 0, True, "Johto")
 
 
-the_legendary_beasts1 = the_legendary_beasts0 & burned_tower_clear
+the_legendary_beasts1 = burned_tower_clear # Clear Burned Tower
 silver3 = the_legendary_beasts1 & has_attack(930600, "Johto")
 
-the_legendary_beasts2 = the_legendary_beasts1
-the_legendary_beasts3 = the_legendary_beasts2
+the_legendary_beasts2 = silver3 # Defeat Silver
+the_legendary_beasts3 = the_legendary_beasts2 # Talk to Pokefan Derek
 started_eusines_chase = the_legendary_beasts3
 suicune1 = started_eusines_chase & johto_route_41 & has_attack(1044000, "Johto")
 
-eusines_chase0 = started_eusines_chase & johto_route_41
-eusines_chase1 = eusines_chase0 & cianwood_city
+eusines_chase0 = suicune1 # Defeat Suicune Near Cianwood City
+eusines_chase1 = eusines_chase0 & cianwood_city # Talk to Eusine in Cianwood City
 eusine = eusines_chase1 & has_attack(1055000, "Johto")
 
-eusines_chase2 = eusines_chase1
+eusines_chase2 = eusine # Defeat Eusine
 suicune2 = eusines_chase2 & johto_route_42 & has_attack(1115500, "Johto")
 
-eusines_chase3 = eusines_chase2 & johto_route_42
-eusines_chase4 = eusines_chase3 & mahogany_town
+eusines_chase3 = suicune2 # Defeat Suicune near Mahogany Town
+eusines_chase4 = eusines_chase3 & mahogany_town # Talk to Eusine in Mahogany Town
 suicune3 = Has("Johto Elite Champion Badge") & eusines_chase4 & has_attack(3269100, "Kanto")
 
-eusines_chase5 = eusines_chase4 & Has("Johto Elite Champion Badge")
-eusines_chase6 = eusines_chase5 & vermilion_city
+eusines_chase5 = suicune3 # Defeat Suicune Near Vermilion City
+eusines_chase6 = eusines_chase5 & vermilion_city # Talk to Eusine in Vermilion City
 suicune4 = eusines_chase6 & kanto_route_14 & has_attack(3359100, "Kanto")
 
-eusines_chase7 = eusines_chase6 & kanto_route_14
-eusines_chase8 = eusines_chase7 & fuchsia_city
+eusines_chase7 = suicune4 # Defeat Suicune Near Fuchsia City
+eusines_chase8 = eusines_chase7 & fuchsia_city # Talk to Eusine in Fuchsia City
 suicune5 = eusines_chase8 & has_attack(3449100, "Kanto")
 
-eusines_chase9 = eusines_chase8
-eusines_chase10 = eusines_chase9 & bills_house
+eusines_chase9 = suicune5 # Defeat Suicune Near Bill's House
+eusines_chase10 = eusines_chase9 & bills_house # Talk to Eusine in Bill's House
 suicune6 = eusines_chase10 & has_attack(3539100, "Kanto")
 
-team_rocket_again2 = team_rocket_again1 & radio_tower_clear
+team_rocket_again2 = radio_tower_clear # Clear Radio Tower
 completed_team_rocket_again = team_rocket_again2
 started_whirl_guardian = completed_team_rocket_again & new_bark_town
-whirl_guardian0 = started_whirl_guardian & violet_city # talk to kimono girl
-whirl_guardian1 = whirl_guardian0 & Has("Mystery Egg") # hatch 25 eggs
-whirl_guardian2 = whirl_guardian1 & ilex_forest # talk to Kimono Girl
+whirl_guardian0 = started_whirl_guardian & violet_city # Talk to Kimono Girl Zuki in Violet City
+whirl_guardian1 = whirl_guardian0 & Has("Mystery Egg") # Hatch 25 eggs
+whirl_guardian2 = whirl_guardian1 & ilex_forest # Talk to Kimono Girl Naoko in the Ilex Forest
 whirl_guardian3 = whirl_guardian2 & ilex_forest_clear # Clear Ilex Forest
-whirl_guardian4 = whirl_guardian3 & ecruteak_city #Talk to Kimono Girl
-whirl_guardian5 = whirl_guardian4 & ice_path # Talk to Kimono Girl
+whirl_guardian4 = whirl_guardian3 & ecruteak_city # Talk to Kimono Girl Miki at the Ecruteak City Dance Theatre
+whirl_guardian5 = whirl_guardian4 & ice_path # Talk to Kimono Girl Sayo in Ice Path
 whirl_guardian6 = whirl_guardian5 & ice_path_clear # Clear Ice Path
-whirl_guardian7 = whirl_guardian6 & goldenrod_city # Talk to Kimono Girl
+whirl_guardian7 = whirl_guardian6 & goldenrod_city # Talk to Kimono Girl Kuni in Goldenrod City
 whirl_guardian8 = whirl_guardian7 & radio_tower_clear # Clear Radio Tower
-whirl_guardian9 = whirl_guardian8 & whirl_islands # Talk to Kimono Girls
+whirl_guardian9 = whirl_guardian8 & whirl_islands # Meet the Kimono Girls at the Whirl Islands
 whirl_guardian10 = whirl_guardian9 & make_pokemon_rule("Lugia", allow_breed=False) # Catch Lugia
 completed_whirl_guardian = whirl_guardian10
-eusines_chase11 = eusines_chase10
+eusines_chase11 = suicune6 # Catch Suicune
 completed_eusines_chase = eusines_chase11
-the_legendary_beasts4 = the_legendary_beasts3 & johto_roamer & eusines_chase11
+the_legendary_beasts4 = johto_roamer & eusines_chase11 # Catch the Legendary Beasts
 completed_the_legendary_beasts = the_legendary_beasts4
 started_rainbow_guardian = completed_whirl_guardian & completed_the_legendary_beasts & new_bark_town
-rainbow_guardian0 = started_rainbow_guardian & ecruteak_city
-kimono_girls = rainbow_guardian0 & ecruteak_city & has_attack(3300000, "Johto")
+rainbow_guardian0 = started_rainbow_guardian & ecruteak_city # 'Meet the Kimono Girls at the Ecruteak Dance Theatre
+kimono_girls = rainbow_guardian0 & ecruteak_city & has_attack(3300000, "Johto") 
 
-unfinished_business1 = unfinished_business0 & professor_ivys_lab
-unfinished_business2 = unfinished_business1
-unfinished_business3 = unfinished_business2 & azalea_town
-unfinished_business4 = unfinished_business3 & Has("Johto Elite Champion Badge")
-unfinished_business5 = unfinished_business4
-unfinished_business6 = unfinished_business5 & ilex_forest
-spiky_eared_pichu = unfinished_business6 & has_attack(3178500, "Johto")
+unfinished_business1 = professor_ivys_lab # Talk to Professor Ivy in her lab
+unfinished_business2 = unfinished_business1 # Deliver the GS Ball to Professor Oak in Pallet Town
+unfinished_business3 = unfinished_business2 & azalea_town # Deliver the GS Ball to Kurt in Azalea Town
+unfinished_business4 = unfinished_business3 & Has("Johto Elite Champion Badge") # Talk to Kurt again after becoming Champion of Johto
+unfinished_business5 = unfinished_business4 # Talk to Professor Oak in Azalea Town
+unfinished_business6 = unfinished_business5 & ilex_forest # Investigate the shrine in Ilex Forest
+spiky_eared_pichu = unfinished_business6 & has_attack(3178500, "Johto") 
 
-unfinished_business7 = unfinished_business6
-unfinished_business8 = unfinished_business7
-unfinished_business9 = unfinished_business8 & tohjo_falls
+unfinished_business7 = spiky_eared_pichu # Defeat the strange Pichu
+unfinished_business8 = unfinished_business7 # Talk to Professor Oak in Azalea Town
+unfinished_business9 = unfinished_business8 & tohjo_falls # Investigate the Time Distortion in Tohjo Falls
 rocket_boss_giovanni = unfinished_business9 & tohjo_falls & has_attack(3459100, "Johto")
-unfinished_business10 = unfinished_business9
-unfinished_business11 = unfinished_business10
-unfinished_business12 = unfinished_business11
-unfinished_business13 = unfinished_business12
-unfinished_business14 = unfinished_business13
+unfinished_business10 = rocket_boss_giovanni # Defeat Rocket Boss Giovanni
+unfinished_business11 = unfinished_business10 # Talk to Professor Oak in Azalea Town
+unfinished_business12 = unfinished_business11 # Investigate the shrine in Ilex Forest
+unfinished_business13 = unfinished_business12 # Capture Celebi
+unfinished_business14 = unfinished_business13 # Talk to Professor Oak in Azalea Town
 completed_unfinished_business = unfinished_business14
 
 silver6 = Has("Johto Elite Champion Badge") & mt_moon & has_attack(3326791, "Kanto")
@@ -1118,7 +1119,10 @@ completed_tutorial_quests = tutorial_quests8 & pewter_city & has_attack(2092, "K
 
 
 started_mining_expedition = fuchsia_city & has_attack(137100, "Kanto")  # Beat Koga
-mining_expedition = started_mining_expedition & Has("Explorer Kit")
+mining_expedition0 = started_mining_expedition & Has("Explorer Kit")
+mining_expedition1 = mining_expedition0 & has_script("Enhanced Auto Mine Script")
+completed_mining_expedition = mining_expedition1
+
 
 started_bills_grandpa_treasure_hunt = pallet_town & kanto_route_25
 bills_grandpa_treasure_hunt0 = started_bills_grandpa_treasure_hunt & bills_house
@@ -1133,24 +1137,31 @@ bills_grandpa = completed_bills_grandpa_treasure_hunt
 started_persons_of_interest = completed_team_rocket
 persons_of_interest0 = started_persons_of_interest & saffron_city
 persons_of_interest1 = started_persons_of_interest & pewter_city
+completed_persons_of_interest = persons_of_interest1
 
 started_sick_ampharos = ecruteak_city & Has("Plain Badge") & has_attack(517000, "Johto")
-sick_ampharos1 = started_sick_ampharos & olivine_lighthouse_clear
-sick_ampharos2 = sick_ampharos1 & cianwood_city
-completed_sick_ampharos = sick_ampharos2
+sick_ampharos0 = started_sick_ampharos & olivine_lighthouse_clear
+sick_ampharos1 = sick_ampharos0 # Talk to Jasmine in the lighthouse
+sick_ampharos2 = sick_ampharos1 & cianwood_city # Talk to the Pharmacist in Cianwood City
+sick_ampharos3 = sick_ampharos2 & has_attack(360000, "Johto", 30) #  Defeat Chuck
+sick_ampharos4 = sick_ampharos3 # Talk to the Pharmacist again
+sick_ampharos5 = sick_ampharos4 # Give Amphy the Medicine
+sick_ampharos6 = sick_ampharos5 # Talk to Jasmine
+completed_sick_ampharos = sick_ampharos6
 
-rainbow_guardian1 = rainbow_guardian0 & kimono_girls
-rainbow_guardian2 = rainbow_guardian1 & make_pokemon_rule("Ho-Oh", allow_breed=False)
+rainbow_guardian1 = kimono_girls # Defeat the Kimono Girls
+rainbow_guardian2 = rainbow_guardian1 & make_pokemon_rule("Ho-Oh", allow_breed=False) # Catch Ho-Oh
 completed_rainbow_guardian = rainbow_guardian2
 
 started_how_blue_mouse = has_seasonal_events & any_bulletin_board()
 how_blue_mouse = started_how_blue_mouse & make_pokemon_rule("Marill", allow_breed=False)
+completed_how_blue_mouse = how_blue_mouse
 
 started_egg_hunt = has_seasonal_events & any_bulletin_board()
-egg_hunt0 = started_egg_hunt & viridian_forest & dungeon_attack_needed(102, 300000, True, "Kanto")
-egg_hunt1 = egg_hunt0 & ilex_forest & dungeon_attack_needed(82200, 900000, True, "Johto")
-egg_hunt2 = egg_hunt1 #& petalburg_woods & dungeon_attack_needed(380000, 2700000, True, "Hoenn")
-egg_hunt3 = egg_hunt2
+egg_hunt0 = started_egg_hunt & viridian_forest & dungeon_attack_needed(102, 300000, True, "Kanto") # Defeat the Egg Pokemon in Viridian Forest
+egg_hunt1 = egg_hunt0 & ilex_forest & dungeon_attack_needed(82200, 900000, True, "Johto") # Defeat the Egg Pokemon in Ilex Forest
+egg_hunt2 = egg_hunt1 #& petalburg_woods & dungeon_attack_needed(380000, 2700000, True, "Hoenn") # Defeat the Egg Pokemon in Petalburg Woods
+egg_hunt3 = egg_hunt2 # Talk to the Egg Hunter in Petalburg Woods
 completed_egg_hunt = egg_hunt3
 
 # Special Conditions
@@ -1238,3 +1249,12 @@ def region_safari(region: str):
     if region not in SAFARI_REGIONS:
         return False_()
     return SAFARI_REGIONS[region]
+
+def get_pirate_treasure_map_dungeon():
+    from .dungeon_data import DUNGEON_RULES
+
+    return WorldOptionRule(
+        lambda world: DUNGEON_RULES[
+            functionify(world.pirate_treasure_map_dungeon)
+        ]["clear"]
+    )
