@@ -37,6 +37,8 @@ class ArchipelagoIntegrationModule {
     public connected = false;
     public disconnected = true;
     public lastError: any = null;
+    private hasConnected = false;
+    private disconnectWarningActive = false;
     // Queue outbound location checks until we're connected
     private pendingLocationChecks: number[] = [];
     // Queue inbound item packets until the game is ready
@@ -252,11 +254,32 @@ class ArchipelagoIntegrationModule {
         this.applyMultiplierOverridesFromOptions();
     }
 
+    private async showDisconnectWarning() {
+        if (!this.hasConnected || this.disconnectWarningActive) return;
+        this.disconnectWarningActive = true;
+        try {
+            while (this.disconnected) {
+                const reconnect = await Notifier.warning({
+                    title: 'Disconnected',
+                    message: 'Your client has lost connection to the server. Location checks will be queued until you reconnect.',
+                    type: NotificationConstants.NotificationOption.danger,
+                    confirm: 'Reconnect',
+                });
+                if (!reconnect || !this.disconnected) return;
+                await (window as any).apLoginFromSaveSelector();
+            }
+        } finally {
+            this.disconnectWarningActive = false;
+        }
+    }
+
     // Initialize and optionally auto-connect. We dynamically import the runtime
     // package so the modules bundle doesn't crash at build time if unavailable.
     public async init(serverUrl = 'ws://localhost:38281', playerName = 'Player', password?: string) {
 
         this.client = new Client();
+        const client = this.client;
+        this.lastError = null;
 
         type Players = Record<number, {
             slot: number,
@@ -621,21 +644,18 @@ class ArchipelagoIntegrationModule {
         });
         
         this.client.socket.on('connected', () => {
+            if (this.client !== client) return;
+            this.hasConnected = true;
             this.disconnected = false;
         });
 
-        this.client.socket.on('disconnected', async () => {
+        this.client.socket.on('disconnected', () => {
+            if (this.client !== client) return;
+            const wasConnected = !this.disconnected;
+            this.connected = false;
             this.disconnected = true;
-            while (this.disconnected) {
-                if (await Notifier.warning({
-                    title: 'Disconnected',
-                    message: 'Your client has lost connection to the server. Location checks will be queued until you reconnect.',
-                    type: NotificationConstants.NotificationOption.danger,
-                    confirm: 'Reconnect',
-                })) {
-                    (window as any).apLoginFromSaveSelector();
-                    await new Promise(resolve => setTimeout(resolve, 1500));
-                }
+            if (wasConnected) {
+                this.showDisconnectWarning().catch(error => console.error('Failed to show disconnect warning:', error));
             }
         });
 
@@ -658,22 +678,27 @@ class ArchipelagoIntegrationModule {
             ? { password: effectivePassword }
             : undefined;
 
-        const loginPromise = this.client.login(normalizedUrl, playerName, game, loginOptions);
-
-        await loginPromise.then(() => {
+        let success = false;
+        try {
+            await client.login(normalizedUrl, playerName, game, loginOptions);
+            success = true;
             Notifier.notify({
                 message: `Archipelago: connected to ${serverUrl} as '${playerName}'`,
                 type: NotificationConstants.NotificationOption.success,
             });
-            // console.log('Connected to the server');
-            // login resolves once the socket is opened, but we mark connected in the event as well
-        }).catch(error => {
+        } catch (error) {
             console.error('Failed to connect:', error);
             this.lastError = error;
             this.connected = false;
-        });
+            client.socket.disconnect();
+            if (this.client === client) {
+                this.disconnected = true;
+                this.showDisconnectWarning().catch(warningError => console.error('Failed to show disconnect warning:', warningError));
+            }
+        }
         // Start async wait for App.game; when ready flush queued items & checks.
         this.ensureGameReady().catch(() => { /* ignore */ });
+        return success;
     }
 
     // Public wrapper that prefers the archipelago.js login(host:port, player, game[, password])
@@ -681,12 +706,11 @@ class ArchipelagoIntegrationModule {
     public async login(serverOrHostPort: string, playerName: string, gameName = 'Pokeclicker', password?: string) {
         this.preferLoginCall = { server: serverOrHostPort, player: playerName, game: gameName, password };
         try {
-            await this.init(serverOrHostPort, playerName, password);
+            return await this.init(serverOrHostPort, playerName, password);
         } finally {
             // clear preference regardless of success so future init() calls behave normally
             this.preferLoginCall = null;
         }
-        return this.connected;
     }
 
     public connect() {
@@ -1108,23 +1132,15 @@ if (typeof window !== 'undefined') {
                 type: NotificationConstants.NotificationOption.info,
             });
 
-            if (typeof instance.login === 'function') {
-                await (instance as any).login(url, name, gameName || 'Pokeclicker', normalizedPassword);
-            } else {
-                await instance.init(url, name, normalizedPassword);
+            const connected = await instance.login(url, name, gameName || 'Pokeclicker', normalizedPassword);
+            if (!connected) {
+                const errMsg = instance.lastError?.message || String(instance.lastError);
+                Notifier.notify({
+                    message: `Archipelago connection failed: ${errMsg}`,
+                    type: NotificationConstants.NotificationOption.danger,
+                });
             }
-
-            // Delay-check error state
-            setTimeout(() => {
-                if (!instance.connected && instance.lastError) {
-                    const errMsg = instance.lastError?.message || String(instance.lastError);
-                    Notifier.notify({
-                        message: `Archipelago connection failed: ${errMsg}`,
-                        type: NotificationConstants.NotificationOption.danger,
-                    });
-                }
-            }, 500);
-            return true;
+            return connected;
         } catch (e: any) {
             Notifier.notify({
                 message: `Archipelago connect failed: ${e?.message ?? e}`,
@@ -1134,7 +1150,7 @@ if (typeof window !== 'undefined') {
         }
     };
 
-    (window as any).apLoginFromSaveSelector = function (): boolean {
+    (window as any).apLoginFromSaveSelector = async function (): Promise<boolean> {
         try {
             const hostEl = document.getElementById('ap-host') as HTMLInputElement | null;
             const portEl = document.getElementById('ap-port') as HTMLInputElement | null;
@@ -1173,11 +1189,10 @@ if (typeof window !== 'undefined') {
                 }
             }
             if ((window as any).archipelagoConnect) {
-                (window as any).archipelagoConnect(url, s, 'Pokeclicker', password);
                 localStorage.setItem('ap-last-host', h);
                 localStorage.setItem('ap-last-port', p);
                 localStorage.setItem('ap-last-slot', s);
-                return true;
+                return await (window as any).archipelagoConnect(url, s, 'Pokeclicker', password);
             }
             Notifier.notify({ message: 'Archipelago module not available yet', type: NotificationConstants.NotificationOption.warning });
         } catch (e: any) {
