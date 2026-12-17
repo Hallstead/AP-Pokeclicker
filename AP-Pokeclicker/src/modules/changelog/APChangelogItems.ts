@@ -16,9 +16,11 @@ const APChangelogItems = [
     new Changelog(changelogType.NEW, 'Added Egg Step Multiplier.'),
     new Changelog(changelogType.NEW, 'Added Progressive Multipliers.'),
     new Changelog(changelogType.NEW, 'Added Oak Item Level Locations.'),
+    new Changelog(changelogType.NEW, 'Added Quest Line Locations.'),
     new Changelog(changelogType.CHANGE, 'Victory Road Johto now requires all eight Johto Gym Badges.'),
     new Changelog(changelogType.CHANGE, 'Consolidated Oak Item and Key Item Location definitions into their respective files.'),
     new Changelog(changelogType.CHANGE, 'Changed how scripts are activated, specifically to item reception.'),
+    new Changelog(changelogType.CHANGE, 'Pirate Treasure Map questline now uses an apworld chosen dungeon for the first quest.'),
 
     // v0.2.3.1
     new ChangelogUpdate('v0.2.3.1', new Date(2026, 11, 13)),
