@@ -171,14 +171,18 @@ class Party implements Feature, TmpPartyType {
     }
 
     // Called when AP server grants a Pokémon (receive path)
-    receivePokemonById(id: number) {
+    receivePokemonById(id: number,
+        shiny = false,
+        gender: GameConstants.BattlePokemonGender = PokemonFactory.generateGenderById(id),
+        shadow: GameConstants.ShadowStatus = GameConstants.ShadowStatus.None
+    ) {
         const dexsanity = (window as any)?.APFlags?.dexsanity === true;
         const existing = this._caughtPokemon().find(p => p.id === id);
         if (existing) {
             existing.received = true;
             return;
         }
-        const created = PokemonFactory.generatePartyPokemon(id);
+        const created = PokemonFactory.generatePartyPokemon(id, shiny, gender, shadow);
         created.received = true;
 
         // If the player is receiving a Pokémon before it has been counted as caught (edge case), leave caught=false
