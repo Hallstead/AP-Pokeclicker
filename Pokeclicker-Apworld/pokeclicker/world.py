@@ -59,6 +59,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     location_name_to_id = {name: location.id for name, location in location_data.items()}
     location_id_to_alias = {}
     item_table = copy.deepcopy(items.item_table)
+    ut_can_gen_without_yaml = True
 
     # There is always one region that the generator starts from & assumes you can always go back to.
     # This defaults to "Menu", but you can change it by overriding origin_region_name.

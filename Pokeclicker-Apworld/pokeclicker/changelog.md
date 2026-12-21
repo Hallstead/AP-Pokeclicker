@@ -7,6 +7,7 @@
 - Added Questline Locations
 - Added dungeon selector for Pirate Treasure Map questline.
 - Added Berry Locations and Items
+- Added support for YAMLless UT generation
 
 ## Updates:
 - Victory Road Johto now requires all eight Johto Gym Badges.
