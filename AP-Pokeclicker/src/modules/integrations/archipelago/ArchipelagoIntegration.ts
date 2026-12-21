@@ -957,14 +957,14 @@ class ArchipelagoIntegrationModule {
                 // Pokemon
                 let id = item.id - pokemonOffset + 1;
                 if (!App.game.party.alreadyReceived(id)) {
-                    App.game.party.receivePokemonById(id, false, false);
+                    App.game.party.receivePokemonById(id);
                     this.displayItemReceived(item, '', 'pokemon/' + id + '.png');
                 }
             } else if (item.id > altPokemonOffset && item.id < mapsanityOffset) {
                 // Alternate Form Pokemon
                 let id = (item.id - altPokemonOffset + 1) / 100;
                 if (!App.game.party.alreadyReceived(id)) {
-                    App.game.party.receivePokemonById(id, false, false);
+                    App.game.party.receivePokemonById(id);
                     this.displayItemReceived(item, '', 'pokemon/' + id + '.png');
                 }
             } else if (item.id >= mapsanityOffset && item.id < splitDungeonTicketsOffset) {
