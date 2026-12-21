@@ -829,6 +829,7 @@ class ArchipelagoIntegrationModule {
                 if (!App.game.keyItems.hasKeyItem(keyItems[index])) {
                     App.game.keyItems.gainKeyItem(keyItems[index], false);
                     const itemName = Object.keys(KeyItemType).find((key) => KeyItemType[key] === keyItems[index]);
+                    if (alreadyApplied) continue;
                     this.displayItemReceived(item, 'the', 'keyitems/' + itemName + '.png');
                 }
             } else if (item.id >= oakItemsOffset && item.id < scriptsOffset) {
@@ -851,6 +852,7 @@ class ArchipelagoIntegrationModule {
                 if (!App.game.oakItems.isUnlocked(oakItems[index])) {
                     const itemName = Object.keys(OakItemType).find((key) => OakItemType[key] === oakItems[index]);
                     App.game.oakItems.itemList[oakItems[index]].received = true;
+                    if (alreadyApplied) continue;
                     this.displayItemReceived(item, 'the', 'oakitems/' + itemName + '.png');
                 }
             } else if (item.id >= scriptsOffset && item.id < badgesOffset) {
@@ -891,6 +893,7 @@ class ArchipelagoIntegrationModule {
                         break;
                 }
 
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'npcs/other/signpost-no-bg.png');
             } else if (item.id >= badgesOffset && item.id < otherItemsOffset) {
                 // Badges
@@ -906,6 +909,7 @@ class ArchipelagoIntegrationModule {
                     const badgename = Object.keys(BadgeEnums).find((key) => BadgeEnums[key] === index);
                     App.game.badgeCase.gainBadge(index as BadgeEnums);
                     const image = badgename?.includes('Elite') ? '' : ('badges/' + badgename + '.svg');
+                    if (alreadyApplied) continue;
                     this.displayItemReceived(item, 'the', image);
                 }
                 // }
@@ -973,16 +977,20 @@ class ArchipelagoIntegrationModule {
                 // Redeemable Codes
                 let id = item.id - codeOffset + 1;
                 setFlag(`redeemableCode${id}`, true);
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
             } else if (item.id >= discordCodeOffset && item.id < questlineOffset - 1) {
                 // Discord Codes
                 let id = item.id - discordCodeOffset;
                 setFlag(`discordCode${id}`, true);
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'discord_logo.svg');
+                
             } else if (item.id >= questlineOffset && item.id < berryOffset) {
                 // Questlines
                 let id = item.id - questlineOffset;
                 setFlag(`questline${id}`, true);
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
             } else if (item.id >= berryOffset && item.id < fillerOffset - 1) {
                 // Berries
