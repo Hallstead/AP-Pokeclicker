@@ -56,7 +56,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     item_name_groups = copy.deepcopy(items.item_groups)
     location_name_groups = copy.deepcopy(locations.location_name_groups)
     location_data = copy.deepcopy(locations.location_data)
-    location_name_to_id = {location.name: location.id for location in location_data.values()}
+    location_name_to_id = {name: location.id for name, location in location_data.items()}
     location_id_to_alias = {}
     item_table = copy.deepcopy(items.item_table)
 

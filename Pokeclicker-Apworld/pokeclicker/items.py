@@ -1146,7 +1146,7 @@ def pre_place_items(world):
         return [value]
 
     # Handle item forbidding
-    manual_locations_with_forbid = {location.name: location for location in world.location_data.values() if location.dont_place_item or location.dont_place_item_category}
+    manual_locations_with_forbid = {name: location for name, location in world.location_data.items() if location.dont_place_item or location.dont_place_item_category}
     locations_with_forbid = [l for l in world.multiworld.get_unfilled_locations(player=world.player) if l.name in manual_locations_with_forbid.keys()]
     for location in locations_with_forbid:
         manual_location = manual_locations_with_forbid[location.name]
@@ -1166,7 +1166,7 @@ def pre_place_items(world):
             forbid_items_for_player(location, set(forbidden_item_names), world.player)
 
     # Handle specific item placements using fill_restrictive
-    manual_locations_with_placements = {location.name: location for location in world.location_data.values() if location.place_item or location.place_item_category}
+    manual_locations_with_placements = {name: location for name, location in world.location_data.items() if location.place_item or location.place_item_category}
     locations_with_placements = [l for l in world.multiworld.get_unfilled_locations(player=world.player) if l.name in manual_locations_with_placements.keys()]
     for location in locations_with_placements:
         location_data = manual_locations_with_placements[location.name]
@@ -1214,12 +1214,12 @@ def pre_place_items(world):
         if len(eligible_items) == 0:
             nl = "\n"
             if forbidden_item_names:
-                raise Exception(f'Could not find a suitable item to place at "{location_data.name}".\n    No items that match "{f"{nl}     or ".join(place_messages)}"\n    Maybe because of forbidden "{f"{nl}     or ".join(forbid_messages)}"')
-            raise Exception(f'Could not find a suitable item to place at "{location_data.name}". \n    No items that match "{f"{nl}     or ".join(place_messages)}"')
+                raise Exception(f'Could not find a suitable item to place at "{location.name}".\n    No items that match "{f"{nl}     or ".join(place_messages)}"\n    Maybe because of forbidden "{f"{nl}     or ".join(forbid_messages)}"')
+            raise Exception(f'Could not find a suitable item to place at "{location.name}". \n    No items that match "{f"{nl}     or ".join(place_messages)}"')
 
         item_to_place = world.random.choice(eligible_items)
         if world.debug:
-            print(f'Placing {item_to_place} at location "{location_data.name}"')
+            print(f'Placing {item_to_place} at location "{location.name}"')
         location.place_locked_item(item_to_place)
 
         # remove the item we're about to place from the pool so it isn't placed twice

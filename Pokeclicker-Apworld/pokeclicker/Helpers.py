@@ -82,7 +82,7 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
     if category_name == "Questline Steps":
         return world.options.questline_sanity.value in (1, 3)
 
-    if category_name == "Complete Questlines":
+    if category_name == "Complete Questline":
         return world.options.questline_sanity.value in (2, 3)
 
     if category_name in ["Mutate Only", "Temporary Mutate Only"]:

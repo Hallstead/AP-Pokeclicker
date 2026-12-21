@@ -560,13 +560,13 @@ def set_all_entrance_rules(world: PokeclickerWorld) -> None:
 
 def set_all_location_rules(world: PokeclickerWorld) -> None:
         
-    for location_data_entry in world.location_data.values():
+    for name, location_data_entry in world.location_data.items():
         if location_data_entry.rule is None:
             continue
         if not location_data_entry.inclusion:
             continue
 
-        location = world.get_location(location_data_entry.name)
+        location = world.get_location(name)
         if location is None:
             continue
 
