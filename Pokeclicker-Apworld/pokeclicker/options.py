@@ -249,6 +249,39 @@ class QuestlineSanity(Choice):
     option_both = 3
     default = option_none
 
+class BerrySanity(Toggle):
+    """
+    With this enabled, finding new berries sends a location, and berry unlock items are added to
+        the pool. You will be able to collect berries as you find them, but you will not be able
+        to plant them until they are unlocked.
+    """
+    display_name = "Berry Sanity"
+    default = False
+
+class BerryMutationsIncluded(Toggle):
+    """
+    Should berry mutations be expecited in logic as a way to get berries?
+    This does nothing if Berry Items are disabled.
+    """
+    display_name = "Include Berry Mutations as a Way to get Berries"
+    default = False
+
+class BerryGenerations(Choice):
+    """
+    Which generations of berries should be included?
+    Assume generations beneath the selected generation are included as well.
+    For the time being, only the first three generations are supported.
+    This does nothing if Berry Items are disabled.
+    """
+    display_name = "Berry Generations to Include"
+    option_first_gen_berries = 1
+    option_second_gen_berries = 2
+    option_third_gen_berries = 3
+    # option_fourth_gen_berries = 4
+    # option_all = 5
+    default = option_second_gen_berries
+
+
 class StartingSafariLevel(Range):
     """
     Sets the starting level for the Safari Zone.
@@ -708,6 +741,9 @@ class PokeclickerOptions(PerGameCommonOptions):
     shiny_charm_included: ShinyCharmIncluded
     hatchery_needed_for_shiny_charm: HatcheryNeededForShinyCharm
     questline_sanity: QuestlineSanity
+    berry_sanity: BerrySanity
+    berry_mutations_included: BerryMutationsIncluded
+    berry_generations: BerryGenerations
     starting_safari_level: StartingSafariLevel
     starting_underground_level: StartingUndergroundLevel
 
@@ -761,7 +797,7 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, QuestlineSanity, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, QuestlineSanity, BerrySanity, BerryMutationsIncluded, BerryGenerations, StartingSafariLevel, StartingUndergroundLevel],
     ),
     OptionGroup(
         "Multiplier Options",

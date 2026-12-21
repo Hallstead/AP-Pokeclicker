@@ -26,6 +26,7 @@ import { getPokemonByName } from '../../pokemons/PokemonHelper';
 import { UndergroundController } from '../../underground/UndergroundController';
 import UndergroundItems from '../../underground/UndergroundItems';
 import { Underground } from '../../underground/Underground';
+import BerryType from '../../enums/BerryType';
 
 // Modules-side Archipelago integration. This file keeps all Archipelago client
 // logic inside the modules build (webpack) and exposes a runtime global that
@@ -301,6 +302,7 @@ class ArchipelagoIntegrationModule {
             progressive_auto_safari_zone: number,
             include_seasonal_events: boolean,
             include_codes_as_items: boolean,
+            berry_sanity: number,
             underground_starting_level: number,
             safari_starting_level: number,
             roaming_encounter_multiplier_starting_value: number,
@@ -352,6 +354,7 @@ class ArchipelagoIntegrationModule {
             progressive_auto_safari_zone: 0,
             include_seasonal_events: true,
             include_codes_as_items: false,
+            berry_sanity: 0,
             underground_starting_level: 0,
             safari_starting_level: 1,
             roaming_encounter_multiplier_starting_value: 2,
@@ -787,6 +790,8 @@ class ArchipelagoIntegrationModule {
         const splitDungeonTicketsOffset = 111001; // 111001 - 111222
         const codeOffset = 112001; // 112001 - 112009
         const discordCodeOffset = 112101; // 112101 - 112108
+        const questlineOffset = 112201;
+        const berryOffset = 114001;
         const fillerOffset = 1000001;
 
         for (let i: number = 0; i < items.length; i++) {
@@ -969,11 +974,22 @@ class ArchipelagoIntegrationModule {
                 let id = item.id - codeOffset + 1;
                 setFlag(`redeemableCode${id}`, true);
                 this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
-            } else if (item.id >= discordCodeOffset && item.id < fillerOffset - 1) {
+            } else if (item.id >= discordCodeOffset && item.id < questlineOffset - 1) {
                 // Discord Codes
                 let id = item.id - discordCodeOffset;
                 setFlag(`discordCode${id}`, true);
                 this.displayItemReceived(item, 'the', 'discord_logo.svg');
+            } else if (item.id >= questlineOffset && item.id < berryOffset) {
+                // Questlines
+                let id = item.id - questlineOffset;
+                setFlag(`questline${id}`, true);
+                this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
+            } else if (item.id >= berryOffset && item.id < fillerOffset - 1) {
+                // Berries
+                let id = item.id - berryOffset;
+                App.game.farming.unlockBerry(id as BerryType);
+                if (alreadyApplied) continue;
+                this.displayItemReceived(item, 'a', `items/berry/${BerryType[id]}.png`);
             } else {
                 // Filler
                 if (alreadyApplied) continue;

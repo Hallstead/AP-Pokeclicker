@@ -6,6 +6,7 @@
 - Added Option to disable Scripts by name
 - Added Questline Locations
 - Added dungeon selector for Pirate Treasure Map questline.
+- Added Berry Locations and Items
 
 ## Updates:
 - Victory Road Johto now requires all eight Johto Gym Badges.

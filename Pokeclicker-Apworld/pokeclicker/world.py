@@ -35,7 +35,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     """
     rule_caching_enabled = True
 
-    debug = False
+    debug = True
 
     # The docstring should contain a description of the game, to be displayed on the WebHost.
 
@@ -83,6 +83,11 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             self.pirate_treasure_map_dungeon = slot_data["pirate_treasure_map_dungeon"]
         else:
             self.pirate_treasure_map_dungeon = get_random_pirate_treasure_map_dungeon(self)
+
+        if self.options.berry_sanity.value == 0:
+            self.options.berry_generations.value = 3
+            self.options.berry_mutations_included.value = 1
+
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -142,6 +147,9 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "shiny_charm_included",
             "hatchery_needed_for_shiny_charm",
             "questline_sanity",
+            "berry_sanity",
+            "berry_mutations_included",
+            "berry_generations",
 
             "starting_safari_level",
             "starting_underground_level",

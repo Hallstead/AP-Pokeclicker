@@ -303,7 +303,7 @@ def make_pokemon_rule(
 
     # Farm Wandering
     # for berry in pokemon.get("farm wandering", ()):
-    #     pass
+    #     add_or(Has(Berry) & can_get_item(berry))
 
     # Temporary Battles
     for battle in pokemon.get("temporary battle", ()):
@@ -1021,6 +1021,32 @@ can_get_farm_point = Has("Wailmer Pail")
 can_get_contest_token = national_park
 can_get_diamond = Has("Explorer Kit") & has_script("Enhanced Auto Mine Script")
 
+plot_berries = ["Cheri", "Chesto", "Pecha", "Rawst", "Aspear", "Leppa", "Oran", "Sitrus", "Persim", "Razz", "Bluk", "Nanab", "Wepear", "Pinap", "Figy", "Wiki", "Mago", "Aguav", "Iapapa", "Lum", "Pomeg", "Kelpsy", "Qualot", "Hondew"]
+
+def all_plots_unlocked():
+    rule = True_()
+    for berry in plot_berries:
+        rule &= has_berry(berry)
+    return rule
+
+def has_berry(berry: str):
+    """Checks if the player can obtain a specific berry."""
+    return WorldOptionRule(lambda world: can_get_item(berry) & Has(f"{berry} Berry Unlock"))
+
+def can_mutate(berries: list, num_plots: int):
+    """Checks if the player has enough berry plots unlocked/unlockable to mutate"""
+    
+    rule = Has("Wailmer Pail")
+    if num_plots - 1 <= 8:
+        rule &= HasGroup("First Gen Berries", num_plots - 1)
+    else:
+        rule &= all_plots_unlocked()
+    
+    for berry in berries:
+        rule &= has_berry(berry)
+    return WorldOptionRule(lambda world: rule if world.options.berry_mutations_included else False_())
+
+
 ITEM_TYPES = {
     "Moon Stone": can_get_moon_stone,
     "Leaf Stone": can_get_leaf_stone,
@@ -1035,6 +1061,7 @@ ITEM_TYPES = {
     "Upgrade": can_get_upgrade,
     "Dragon Scale": can_get_dragon_scale,
     "Ice Stone": can_get_ice_stone,
+    "Gracidea": False_(),
     "Black Glasses": can_get_black_glasses,
     "Pinkan Berry": False_(),
     "Palaeontologist Token": can_get_palaeontologist_token,
@@ -1043,7 +1070,7 @@ ITEM_TYPES = {
     "Old Amber": Has("Kanto") & can_get_fossil,
     "Root Fossil": Has("Hoenn") & can_get_fossil,
     "Claw Fossil": Has("Hoenn") & can_get_fossil,
-    "Snover Berry": False_(),
+    "Snover Berry": can_mutate(["Babiri"], 20),
     "Skull Fossil": Has("Sinnoh") & can_get_fossil,
     "Armor Fossil": Has("Sinnoh") & can_get_fossil,
     "Odd Keystone": False_(),
@@ -1094,7 +1121,80 @@ ITEM_TYPES = {
     'Dark Gems': False_(),
     'Steel Gems': False_(),
     'Fairy Gems': False_(),
-    'Relic Gold': has_seasonal_events
+    'Relic Gold': has_seasonal_events,
+    'Cheri': True_(),
+    'Chesto': True_(),
+    'Pecha': True_(),
+    'Rawst': True_(),
+    'Aspear': True_(),
+    'Leppa': True_(),
+    'Oran': True_(),
+    'Sitrus': True_(),
+    'Persim': berry_forest_entry | radio_tower_entry | can_mutate(["Pecha", "Oran"], 3), # More locations
+    'Razz': berry_forest_entry | safari_zone | radio_tower_entry | can_mutate(["Cheri", "Leppa"], 3), # More locations
+    'Bluk': berry_forest_entry | radio_tower_entry | can_mutate(["Chesto", "Leppa"], 3), # More locations
+    'Nanab': berry_forest_entry | safari_zone | radio_tower_entry | can_mutate(["Pecha", "Aspear"], 3), # More locations
+    'Wepear': berry_forest_entry | radio_tower_entry | can_mutate(["Rawst", "Oran"], 3), # More locations
+    'Pinap': radio_tower_entry | safari_zone | can_mutate(["Aspear", "Sitrus"], 3), # More locations
+    'Figy': pokemon_mansion_entry | radio_tower_entry | can_mutate(["Cheri"], 4), # More locations
+    'Wiki': digletts_cave_entry | radio_tower_entry | can_mutate(["Chesto"], 4), # More locations
+    'Mago': radio_tower_entry | can_mutate(["Pecha"], 4), # More locations
+    'Aguav': radio_tower_entry | can_mutate(["Rawst"], 4), # More locations
+    'Iapapa': berry_forest_entry | radio_tower_entry | can_mutate(["Aspear"], 4), # More locations
+    'Lum': berry_forest_entry | radio_tower_entry | WorldOptionRule(lambda world:
+        make_pokemon_rule("Mew") | make_pokemon_rule("Celebi") | make_pokemon_rule("Flowering Celebi")
+        | make_pokemon_rule("Grinch Celebi") | make_pokemon_rule("Shaymin (Land)") | make_pokemon_rule("Shaymin (Sky)")
+    ) | can_mutate(["Sitrus", "Oran", "Aspear", "Leppa", "Pecha", "Rawst", "Chesto", "Cheri"], 9), # More locations
+    'Pomeg': can_mutate(["Mago", "Iapapa"], 3),
+    'Kelpsy': can_mutate(["Chesto", "Persim"], 3), # Hoppy Town Fishing Pond
+    'Qualot': can_mutate(["Pinap", "Mago"], 3), # Pinkan Mountain
+    'Hondew': can_mutate(["Aguav", "Figy", "Wiki"], 4), # More locations
+    'Grepa': can_mutate(["Figy", "Aguav"], 3),
+    'Tamato': can_mutate(["Razz", "Pomeg"], 2), # More locations
+    'Cornn': can_mutate(["Leppa", "Bluk", "Wiki"], 4),
+    'Magost': can_mutate(["Pecha", "Nanab", "Mago"], 4), # Pinkan Mountain
+    'Rabuta': can_mutate(["Aspear", "Aguav"], 2),
+    'Nomel': can_mutate(["Pinap", "Wepear"], 3),
+    'Spelon': can_mutate(["Tamato"], 9),
+    'Pamtre': can_mutate(["Cornn"], 9),
+    'Watmel': can_mutate(["Magost"], 9), # Pinkan Mountain
+    'Durin': can_mutate(["Rabuta"], 9), # Hoppy Town Fishing Pond
+    'Belue': can_mutate(["Nomel"], 9), # Hoppy Town Fishing Pond
+    'Pinkan': can_mutate(["Nanab", "Pecha", "Mago", "Persim", "Qualot", "Magost", "Watmel"], 8),
+    'Occa': can_mutate(["Razz", "Figy", "Tamato", "Spelon"], 5),
+    'Passho': can_mutate(["Chesto", "Oran", "Kelpsy", "Coba"], 5),
+    'Wacan': can_mutate(["Pinap", "Iapapa", "Qualot", "Grepa"], 5),
+    'Rindo': can_mutate(["Figy", "Aguav"], 3),
+    'Yache': can_mutate(["Passho"], 1),
+    'Chople': can_mutate(["Spelon"], 4),
+    'Kebia': can_mutate(["Pamtre"], 4),
+    'Shuca': can_mutate(["Watmel"], 4),
+    'Coba': can_mutate(["Wiki", "Aguav"], 3) | can_mutate(["Chesto", "Aguav"], 3),
+    'Payapa': can_mutate(["Wiki", "Cornn", "Bluk", "Pamtre"], 5),
+    'Tanga': can_mutate(["Rindo"], 9),
+    'Charti': can_mutate(["Cornn"], 4),
+    'Kasib': (HasGroup("Fourth Gen Berries", 1) | HasGroup("Fifth Gen Berries", 1)) & can_mutate(["Cheri"], 1),
+    'Haban': can_mutate(["Occa", "Passho", "Rindo", "Wacan"], 5),
+    'Colbur': can_mutate(["Rabuta", "Kasib", "Payapa"], 4),
+    'Babiri': can_mutate(["Charti", "Shuca"], 9),
+    'Chilan': can_mutate(["Chople"], 4),
+    'Roseli': can_mutate(["Mago", "Magost", "Nanab", "Watmel"], 5),
+    'Snover': can_mutate(["Babiri"], 21),
+    'Micle': can_mutate(["Pamtre"], 21),
+    'Custap': Has("Watmel Berry Unlock") & (can_mutate(["Watmel"], 21) | can_mutate(["Pinkan"], 19)),
+    'Jaboca': can_mutate(["Durin"], 21),
+    'Rowap': can_mutate(["Belue"], 21),
+    'Kee':  can_mutate(["Liechi", "Ganlon"], 3),
+    'Maranga':  can_mutate(["Salac", "Petaya"], 3),
+    'Liechi': can_mutate(["Passho"], 23), # Hoenn Questline
+    'Ganlon': can_mutate(["Shuca"], 23), # Hoenn Questline
+    'Salac': can_mutate(["Coba"], 23), # Hoenn Questline
+    'Petaya': can_mutate(["Kasib", "Payapa", "Yache", "Shuca", "Wacan", "Chople", "Coba", "Kebia", "Haban", "Colbur", "Babiri", "Charti", "Tanga", "Occa", "Rindo", "Passho", "Roseli", "Chilan"], 25),
+    'Apicot': can_mutate(["Chilan"], 23), # Sinnoh QuestLine
+    'Lansat': can_mutate(["Roseli"], 23), # Sinnoh QuestLine
+    'Starf': can_mutate(["Roseli"], 22) | can_mutate(["Haban", "Enigma"], 22),
+    'Enigma': HasGroup("Berries", 69) & can_mutate([], 8),
+    'Hopo': False_(),
 }
 
 def can_get_item(item_type: str):
@@ -1102,7 +1202,6 @@ def can_get_item(item_type: str):
     if item_type not in ITEM_TYPES:
         raise ValueError(f"Invalid item type: {item_type}")
     return ITEM_TYPES[item_type]
-
 
 # Questlines
 tutorial_quests0 = True_()  # defeat starter

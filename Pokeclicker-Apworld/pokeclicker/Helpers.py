@@ -85,6 +85,20 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
     if category_name == "Complete Questlines":
         return world.options.questline_sanity.value in (2, 3)
 
+    if category_name in ["Mutate Only", "Temporary Mutate Only"]:
+        return bool(world.options.berry_mutations_included)
+
+    if category_name == "First Gen Berries":
+        return world.options.berry_generations.value >= 1
+    if category_name == "Second Gen Berries":
+        return world.options.berry_generations.value >= 2
+    if category_name == "Third Gen Berries":
+        return world.options.berry_generations.value >= 3
+    if category_name == "Fourth Gen Berries":
+        return world.options.berry_generations.value >= 4
+    if category_name == "Fifth Gen Berries":
+        return world.options.berry_generations.value >= 5
+
     return True
 
 # # Use this if you want to override the default behavior of is_option_enabled
