@@ -797,7 +797,27 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm, QuestlineSanity, BerrySanity, BerryMutationsIncluded, BerryGenerations, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, BadgeRandomization, IncludeSeasonalEvents, StartingUndergroundLevel],
+    ),
+    OptionGroup(
+        "QoL Script Settings",
+        [UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, SafariZoneLogic],
+    ),
+    OptionGroup(
+        "Dexsanity Options",
+        [Dexsanity, IncludeAltPokemon],
+    ),
+    OptionGroup(
+        "Oak Item Level Sanity Options",
+        [OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm],
+    ),
+    OptionGroup(
+        "QuestlineSanity Options",
+        [QuestlineSanity],
+    ),
+    OptionGroup(
+        "BerrySanity Options",
+        [BerrySanity, BerryMutationsIncluded, BerryGenerations],
     ),
     OptionGroup(
         "Multiplier Options",
@@ -805,8 +825,12 @@ option_groups = [
         # [WandererAppearanceMultiplier, WandererBaseCatchRate],
     ),
     OptionGroup(
-        "Logic Options",
-        [StarterLogic, EarlyTownMap, EarlyDungeonTicket, MysteryEggInLogic, ClicksPerSecond, DungeonLogic, SafariZoneLogic],
+        "Item Options",
+        [EarlyTownMap, EarlyDungeonTicket, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, StartingSafariLevel]
+    ),
+    OptionGroup(
+        "Other Logic Options",
+        [StarterLogic, MysteryEggInLogic, ClicksPerSecond, DungeonLogic],
     ),
     OptionGroup(
         "Challenges",

@@ -12,6 +12,7 @@
 ## Updates:
 - Victory Road Johto now requires all eight Johto Gym Badges.
 - When No Click Attack challenge is active, starter locations are guaranteed to give Kanto Pokemon.
+- Reorganized Option Groups
 
 ## Fixed Defects:
 - Fixed how UT reads Slot Data.
