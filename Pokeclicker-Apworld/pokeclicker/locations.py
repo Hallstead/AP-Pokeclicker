@@ -1367,7 +1367,7 @@ location_data = {
                 rule=bills_grandpa_treasure_hunt1),
     "Bill's Grandpa Treasure Hunt - Defeat 100 Normal Pokemon": LocationData(112214, None, "Kanto", ["Questline Sanity", "Questline Step"],
                 rule=bills_grandpa_treasure_hunt1),
-    "Bill's Grandpa Treasure Hunt - Catch Pink Baloon Pokemon": LocationData(112215, None, "Kanto", ["Questline Sanity", "Questline Step"],
+    "Bill's Grandpa Treasure Hunt - Catch Pink Balloon Pokemon": LocationData(112215, None, "Kanto", ["Questline Sanity", "Questline Step"],
                 rule=bills_grandpa_treasure_hunt1),
     "Bill's Grandpa Treasure Hunt - Show Jigglypuff to Bill's Grandpa": LocationData(112216, None, "Kanto", ["Questline Sanity", "Questline Step"],
                 rule=bills_grandpa_treasure_hunt1),
