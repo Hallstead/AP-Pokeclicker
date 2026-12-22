@@ -1212,7 +1212,11 @@ class Farming implements Feature {
                 if (emptyPlots.length) {
                     const chosenPlot = emptyPlots[Rand.floor(emptyPlots.length)];
                     chosenPlot.plant(BerryType.Starf);
-                    App.game.farming.unlockBerry(BerryType.Starf);
+                    if ((window as any).APFlags?.options?.berry_sanity && (window as any).APFlags?.allLocations.includes(BerryType.Starf + 114001)) {
+                        (window as any).sendLocationCheck(BerryType.Starf + 114001);
+                    } else {
+                        App.game.farming.unlockBerry(BerryType.Starf);
+                    }
                 }
             }
 

@@ -431,7 +431,11 @@ class Plot implements Saveable {
                         this.notifications.push(FarmNotificationType.Mutated);
                         this.berry = BerryType.Kasib;
                         this.age = 0;
-                        App.game.farming.unlockBerry(BerryType.Kasib);
+                        if ((window as any).APFlags?.options?.berry_sanity && (window as any).APFlags?.allLocations.includes(BerryType.Kasib + 114001)) {
+                            (window as any).sendLocationCheck(BerryType.Kasib + 114001);
+                        } else {
+                            App.game.farming.unlockBerry(BerryType.Kasib);
+                        }
                         return;
                     }
                 }
