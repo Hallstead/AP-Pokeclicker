@@ -1086,7 +1086,7 @@ location_data = {
     "Capture Crystal Steelix": LocationData(25802, "Crystal Steelix", "Hoenn Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Hisuian Qwilfish": LocationData(26101, "Hisuian Qwilfish", "Hisui Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Hisui Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Mega Scizor": LocationData(26201, "Mega Scizor", "Kalos Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented'], inclusion=False),
-    "Capture Shuckle (Corked)": LocationData(26301, "Shuckle (Corked)", "Johto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Johto Pokemon', "Wanderers"],
+    "Capture Shuckle (Corked)": LocationData(26301, "Shuckle (Corked)", "Johto Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Johto Pokemon', "Wanderers", "Fourth Gen Berries"],
                 rule=make_pokemon_rule("Shuckle (Corked)")),
     "Capture Mega Heracross": LocationData(26401, "Mega Heracross", "Kalos Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented'], inclusion=False),
     "Capture Hisuian Sneasel": LocationData(26501, "Hisuian Sneasel", "Hisui Pokemon", ['Pokemon Locations', 'Alt Pokemon', 'Hisui Pokemon', 'Not Implemented'], inclusion=False),
