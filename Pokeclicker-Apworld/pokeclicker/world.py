@@ -89,7 +89,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             self.pirate_treasure_map_dungeon = get_random_pirate_treasure_map_dungeon(self)
 
         if self.options.berry_sanity.value == 0:
-            self.options.berry_generations.value = 3
+            self.options.berry_generations.value = 5
             self.options.berry_mutations_included.value = 1
 
         if self.options.berry_mutations_included.value == 0:

@@ -270,15 +270,14 @@ class BerryGenerations(Choice):
     """
     Which generations of berries should be included?
     Assume generations beneath the selected generation are included as well.
-    For the time being, only the first three generations are supported.
     This does nothing if Berry Items are disabled.
     """
     display_name = "Berry Generations to Include"
     option_first_gen_berries = 1
     option_second_gen_berries = 2
     option_third_gen_berries = 3
-    # option_fourth_gen_berries = 4
-    # option_all = 5
+    option_fourth_gen_berries = 4
+    option_all = 5
     default = option_second_gen_berries
 
 
