@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import dataclasses
 from collections.abc import Callable
+from functools import cached_property
 from typing import TYPE_CHECKING, ClassVar
 
 from rule_builder.rules import Has, HasAll, HasGroup, HasGroupUnique, Rule, CanReachLocation, False_, True_
 
 from worlds.AutoWorld import World
 from BaseClasses import CollectionState
+from NetUtils import JSONMessagePart
 
 from .Helpers import is_category_enabled, is_option_enabled
 from .misc_functions import functionify
@@ -246,6 +248,84 @@ class WorldOptionRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
         return rule.resolve(world)
 
 
+class _RuleDependencies:
+    def __init__(self, rule: Rule.Resolved):
+        self.rule = rule
+
+    # Resolved rules are globally interned, so identical children can share their dependency cache.
+    def __hash__(self) -> int:
+        return id(self.rule)
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, _RuleDependencies):
+            return NotImplemented
+        return self.rule is other.rule
+
+    @cached_property
+    def items(self) -> dict[str, set[int]]:
+        return self.rule.item_dependencies()
+
+    @cached_property
+    def regions(self) -> dict[str, set[int]]:
+        return self.rule.region_dependencies()
+
+    @cached_property
+    def locations(self) -> dict[str, set[int]]:
+        return self.rule.location_dependencies()
+
+    @cached_property
+    def entrances(self) -> dict[str, set[int]]:
+        return self.rule.entrance_dependencies()
+
+
+@dataclasses.dataclass
+class DependencyCachedRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
+    rule: Rule
+
+    def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        return self.Resolved(
+            dependencies=_RuleDependencies(self.rule.resolve(world)),
+            player=world.player,
+            caching_enabled=world.rule_caching_enabled,
+        )
+
+    class Resolved(Rule.Resolved):
+        dependencies: _RuleDependencies
+
+        def __post_init__(self) -> None:
+            object.__setattr__(
+                self, "force_recalculate", self.force_recalculate or self.dependencies.rule.force_recalculate
+            )
+            super().__post_init__()
+
+        def _with_self(self, dependencies: dict[str, set[int]]) -> dict[str, set[int]]:
+            return {name: rule_ids | {id(self)} for name, rule_ids in dependencies.items()}
+
+        def item_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.items)
+
+        def region_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.regions)
+
+        def location_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.locations)
+
+        def entrance_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.entrances)
+
+        def _evaluate(self, state: CollectionState) -> bool:
+            return self.dependencies.rule(state)
+
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            return self.dependencies.rule.explain_json(state)
+
+        def explain_str(self, state: CollectionState | None = None) -> str:
+            return self.dependencies.rule.explain_str(state)
+
+        def __str__(self) -> str:
+            return str(self.dependencies.rule)
+
+
 @dataclasses.dataclass
 class BerryRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
     berry: str
@@ -253,7 +333,7 @@ class BerryRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
     def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
         if self.berry not in world.berry_rule_cache:
             rule = can_get_item(self.berry) & Has(f"{self.berry} Berry Unlock")
-            world.berry_rule_cache[self.berry] = rule.resolve(world)
+            world.berry_rule_cache[self.berry] = DependencyCachedRule(rule).resolve(world)
         return world.berry_rule_cache[self.berry]
 
 
@@ -268,7 +348,8 @@ class WandererRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             berry_rule = False_()
             for berry in self.berries:
                 berry_rule |= has_berry(berry.replace(" Berry", ""))
-            world.wanderer_rule_cache[self.berries] = (can_wander() & berry_rule).resolve(world)
+            rule = can_wander() & berry_rule
+            world.wanderer_rule_cache[self.berries] = DependencyCachedRule(rule).resolve(world)
         return world.wanderer_rule_cache[self.berries]
 
 
