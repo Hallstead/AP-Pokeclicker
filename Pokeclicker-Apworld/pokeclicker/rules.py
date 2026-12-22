@@ -245,9 +245,37 @@ class WorldOptionRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
 
         return rule.resolve(world)
 
+
+@dataclasses.dataclass
+class BerryRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
+    berry: str
+
+    def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        if self.berry not in world.berry_rule_cache:
+            rule = can_get_item(self.berry) & Has(f"{self.berry} Berry Unlock")
+            world.berry_rule_cache[self.berry] = rule.resolve(world)
+        return world.berry_rule_cache[self.berry]
+
+
+@dataclasses.dataclass
+class WandererRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
+    berries: tuple[str, ...]
+
+    def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        if not world.options.wanderers_in_logic.value:
+            return False_().resolve(world)
+        if self.berries not in world.wanderer_rule_cache:
+            berry_rule = False_()
+            for berry in self.berries:
+                berry_rule |= has_berry(berry.replace(" Berry", ""))
+            world.wanderer_rule_cache[self.berries] = (can_wander() & berry_rule).resolve(world)
+        return world.wanderer_rule_cache[self.berries]
+
+
 def make_pokemon_rule(
     name,
     allow_breed=True,
+    allow_wandering=True,
 ):
     # Import here to avoid the rules <-> pokemon_data module import cycle.
     from .pokemon_data import POKEMON_RULES
@@ -302,8 +330,9 @@ def make_pokemon_rule(
         add_or(region_safari(region))
 
     # Farm Wandering
-    # for berry in pokemon.get("farm wandering", ()):
-    #     add_or(Has(Berry) & can_get_item(berry))
+    berries = pokemon.get("farm wandering", ())
+    if allow_wandering and berries:
+        add_or(WandererRule(tuple(berries)))
 
     # Temporary Battles
     for battle in pokemon.get("temporary battle", ()):
@@ -381,7 +410,19 @@ def make_pokemon_rule(
         # Self Breeding
         add_or(can_breed(name))
 
-    return access_rule
+    return access_rule if access_rule is not None else False_()
+
+def make_multi_pokemon_rule(names, allow_breed=False, allow_wandering=False):
+    access_rule = None
+    for name in names:
+        rule = make_pokemon_rule(
+            name,
+            allow_breed=allow_breed,
+            allow_wandering=allow_wandering,
+        )
+        if rule is not None:
+            access_rule = rule if access_rule is None else (access_rule | rule)
+    return access_rule if access_rule is not None else False_()
 
 def route_rules(routes: dict):
     if not routes:
@@ -616,7 +657,8 @@ def can_wander():
     """Checks if wanderer pokemon are in logic."""
     return WorldOptionRule(
         lambda world:
-            False_() if not world.options.wanderers_in_logic.value else Has("Wailmer Pail")
+            False_() if not world.options.wanderers_in_logic.value
+            else Has("Wailmer Pail") & HasGroup("Berries", world.options.plots_needed_to_wander.value - 1)
     )
 
 def discord_pokemon(name: str, region: str):
@@ -1021,17 +1063,17 @@ can_get_farm_point = Has("Wailmer Pail")
 can_get_contest_token = national_park
 can_get_diamond = Has("Explorer Kit") & has_script("Enhanced Auto Mine Script")
 
-plot_berries = ["Cheri", "Chesto", "Pecha", "Rawst", "Aspear", "Leppa", "Oran", "Sitrus", "Persim", "Razz", "Bluk", "Nanab", "Wepear", "Pinap", "Figy", "Wiki", "Mago", "Aguav", "Iapapa", "Lum", "Pomeg", "Kelpsy", "Qualot", "Hondew"]
+def has_berry(berry: str):
+    """Checks if the player can obtain a specific berry."""
+    return BerryRule(berry)
 
+plot_berries = ["Cheri", "Chesto", "Pecha", "Rawst", "Aspear", "Leppa", "Oran", "Sitrus", "Persim", "Razz", "Bluk", "Nanab", "Wepear", "Pinap", "Figy", "Wiki", "Mago", "Aguav", "Iapapa", "Lum", "Pomeg", "Kelpsy", "Qualot", "Hondew"]
+cheri_rule = has_berry("Cheri")
 def all_plots_unlocked():
     rule = True_()
     for berry in plot_berries:
         rule &= has_berry(berry)
     return rule
-
-def has_berry(berry: str):
-    """Checks if the player can obtain a specific berry."""
-    return WorldOptionRule(lambda world: can_get_item(berry) & Has(f"{berry} Berry Unlock"))
 
 def can_mutate(berries: list, num_plots: int):
     """Checks if the player has enough berry plots unlocked/unlockable to mutate"""
@@ -1142,8 +1184,14 @@ ITEM_TYPES = {
     'Aguav': radio_tower_entry | can_mutate(["Rawst"], 4), # More locations
     'Iapapa': berry_forest_entry | radio_tower_entry | can_mutate(["Aspear"], 4), # More locations
     'Lum': berry_forest_entry | radio_tower_entry | WorldOptionRule(lambda world:
-        make_pokemon_rule("Mew") | make_pokemon_rule("Celebi") | make_pokemon_rule("Flowering Celebi")
-        | make_pokemon_rule("Grinch Celebi") | make_pokemon_rule("Shaymin (Land)") | make_pokemon_rule("Shaymin (Sky)")
+        make_multi_pokemon_rule([
+            "Mew",
+            "Celebi",
+            "Flowering Celebi",
+            "Grinch Celebi",
+            "Shaymin (Land)",
+            "Shaymin (Sky)",
+        ])
     ) | can_mutate(["Sitrus", "Oran", "Aspear", "Leppa", "Pecha", "Rawst", "Chesto", "Cheri"], 9), # More locations
     'Pomeg': can_mutate(["Mago", "Iapapa"], 3),
     'Kelpsy': can_mutate(["Chesto", "Persim"], 3), # Hoppy Town Fishing Pond

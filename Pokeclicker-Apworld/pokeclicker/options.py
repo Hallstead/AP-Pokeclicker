@@ -126,9 +126,9 @@ class DisableScriptsByName(OptionSet):
 class ProgressiveAutoClicker(Toggle):
     """
     Should the Auto Clicker speed be progressive?
-    With this enabled, The first Enhanced Auto Clicker unlocks the Auto Clicker script,
-    and each Enhanced Auto Clicker you find after will increase your clicks/second
-    by 20 to a maximum of 100.
+    With this enabled, The first Progressive Auto Clicker Script unlocks the Auto Clicker script,
+    and each Progressive Auto Clicker Script you find after will increase your clicks/second
+    by the Auto Clicker Interval Size to a maximum of Auto Clicker Interval Size * Auto Clicker Number of Intervals.
     This does nothing if use_scripts is false.
     """
     display_name = "Progressive Auto Clicker"
@@ -136,7 +136,7 @@ class ProgressiveAutoClicker(Toggle):
 
 class AutoClickerIntervalSize(Range):
     """
-    Sets the interval size for the Auto Clicker.
+    Sets the interval size for the Auto Clicker Script.
     This determines how many clicks/second each "Progressive Auto Clicker Script" increases.
     """
     display_name = "Auto Clicker Interval Size"
@@ -147,7 +147,7 @@ class AutoClickerIntervalSize(Range):
 
 class AutoClickerNumIntervals(Range):
     """
-    Sets the number of intervals for the Auto Clicker Slider.
+    Sets the number of intervals for the Auto Clicker Script Slider.
     This also determines how many Progressive Auto Clicker Script items are included in the pool.
     This, combined with the Auto Clicker Interval Size, determines the max click speed for the Auto Clicker Script.
         Max Click Speed = interval_size * num_intervals
@@ -568,6 +568,16 @@ class WandererBaseCatchRate(Range):
     range_end = 100
     default = 0
 
+class PlotsNeededToWander(Range):
+    """
+    Sets the minimum number of farm plots logically needed for a Wandering pokemon to be in logic.
+    """
+    display_name = "Plots Needed For Wandering Pokemon to be in Logic"
+    range_start = 1
+    range_end = 25
+    default = 1
+
+
 class StarterLogic(Toggle):
     """
     Are starter Pokemon considered in logic at the beginning of the region?
@@ -768,9 +778,9 @@ class PokeclickerOptions(PerGameCommonOptions):
     exp_multiplier_ending_value: ExpMultiplierEndingValue
     egg_step_multiplier_starting_value: EggStepMultiplierStartingValue
     egg_step_multiplier_ending_value: EggStepMultiplierEndingValue
-    # wanderer_appearance_multiplier: WandererAppearanceMultiplierStartingValue
-    # wanderer_appearance_multiplier_ending_value: WandererAppearanceMultiplierEndingValue
-    # wanderer_base_catch_rate: WandererBaseCatchRate
+    wanderer_appearance_multiplier_starting_value: WandererAppearanceMultiplierStartingValue
+    wanderer_appearance_multiplier_ending_value: WandererAppearanceMultiplierEndingValue
+    wanderer_base_catch_rate: WandererBaseCatchRate
 
     starter_logic: StarterLogic
     early_town_map: EarlyTownMap
@@ -779,7 +789,8 @@ class PokeclickerOptions(PerGameCommonOptions):
     clicks_per_second: ClicksPerSecond
     dungeon_logic: DungeonLogic
     safari_zone_logic: SafariZoneLogic
-    # wanderers_in_logic: WanderersInLogic
+    wanderers_in_logic: WanderersInLogic
+    plots_needed_to_wander: PlotsNeededToWander
 
     regional_attack_debuff: RegionalAttackDebuff
     require_complete_pokedex: RequireCompletePokedex
@@ -797,7 +808,7 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, BadgeRandomization, IncludeSeasonalEvents, StartingUndergroundLevel],
+        [Goal, BadgeRandomization, IncludeSeasonalEvents, StartingUndergroundLevel, StartingSafariLevel],
     ),
     OptionGroup(
         "QoL Script Settings",
@@ -820,13 +831,17 @@ option_groups = [
         [BerrySanity, BerryMutationsIncluded, BerryGenerations],
     ),
     OptionGroup(
+        "Farm Wanderer Options",
+        [WanderersInLogic, WandererAppearanceMultiplierStartingValue, WandererAppearanceMultiplierEndingValue, WandererBaseCatchRate, PlotsNeededToWander],
+    ),
+    OptionGroup(
         "Multiplier Options",
         [PokedollarMultiplierStartingValue, PokedollarMultiplierEndingValue, DungeonTokenMultiplierStartingValue, DungeonTokenMultiplierEndingValue, QuestPointMultiplierStartingValue, QuestPointMultiplierEndingValue, DiamondMultiplierStartingValue, DiamondMultiplierEndingValue, FarmPointMultiplierStartingValue, FarmPointMultiplierEndingValue, ContestTokenMultiplierStartingValue, ContestTokenMultiplierEndingValue, ExpMultiplierStartingValue, ExpMultiplierEndingValue, EggStepMultiplierStartingValue, EggStepMultiplierEndingValue, RoamingEncounterMultiplierStartingValue, RoamingEncounterMultiplierEndingValue, RoamingEncounterMultiplierRoute],
         # [WandererAppearanceMultiplier, WandererBaseCatchRate],
     ),
     OptionGroup(
         "Item Options",
-        [EarlyTownMap, EarlyDungeonTicket, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, StartingSafariLevel]
+        [EarlyTownMap, EarlyDungeonTicket, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses]
     ),
     OptionGroup(
         "Other Logic Options",

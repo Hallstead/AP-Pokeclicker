@@ -6,6 +6,7 @@ from dataclasses import dataclass, fields
 # Imports of base Archipelago modules must be absolute.
 # from worlds.AutoWorld import World
 from rule_builder.cached_world import CachedRuleBuilderWorld
+from rule_builder.rules import Rule
 
 # Imports of your world's files must be relative.
 from . import generate_basic, items, locations, regions, rules, web_world
@@ -35,7 +36,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     """
     rule_caching_enabled = True
 
-    debug = True
+    debug = False
 
     # The docstring should contain a description of the game, to be displayed on the WebHost.
 
@@ -79,6 +80,8 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
         self.location_data = copy.deepcopy(locations.location_data)
         self.item_table = copy.deepcopy(items.item_table)
         self.location_id_to_alias = {}
+        self.berry_rule_cache: dict[str, Rule.Resolved] = {}
+        self.wanderer_rule_cache: dict[tuple[str, ...], Rule.Resolved] = {}
 
         if "pirate_treasure_map_dungeon" in slot_data:
             self.pirate_treasure_map_dungeon = slot_data["pirate_treasure_map_dungeon"]
@@ -88,6 +91,9 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
         if self.options.berry_sanity.value == 0:
             self.options.berry_generations.value = 3
             self.options.berry_mutations_included.value = 1
+
+        if self.options.berry_mutations_included.value == 0:
+            self.options.plots_needed_to_wander.value = min(self.options.plots_needed_to_wander.value, 21)
 
 
     def create_regions(self) -> None:
@@ -173,9 +179,9 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "exp_multiplier_ending_value",
             "egg_step_multiplier_starting_value",
             "egg_step_multiplier_ending_value",
-            # "wanderer_appearance_multiplier_starting_value",
-            # "wanderer_appearance_multiplier_ending_value",
-            # "wanderer_base_catch_rate",
+            "wanderer_appearance_multiplier_starting_value",
+            "wanderer_appearance_multiplier_ending_value",
+            "wanderer_base_catch_rate",
 
             "starter_logic",
             "early_town_map",
@@ -184,7 +190,8 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "clicks_per_second",
             "dungeon_logic",
             "safari_zone_logic",
-            # "wanderers_in_logic"
+            "wanderers_in_logic",
+            "plots_needed_to_wander",
             
             "regional_attack_debuff",
             "require_complete_pokedex",

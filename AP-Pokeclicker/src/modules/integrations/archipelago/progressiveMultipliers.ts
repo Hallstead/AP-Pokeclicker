@@ -17,6 +17,8 @@ export const multiplierItemEffects = {
     521: { key: 'exp_multiplier', delta: -1 },
     522: { key: 'egg_step_multiplier', delta: 1 },
     523: { key: 'egg_step_multiplier', delta: -1 },
+    524: { key: 'wanderer_appearance_multiplier', delta: 1 },
+    525: { key: 'wanderer_appearance_multiplier', delta: -1 },
 } as const;
 
 export type MultiplierOption = typeof multiplierItemEffects[keyof typeof multiplierItemEffects]['key'];

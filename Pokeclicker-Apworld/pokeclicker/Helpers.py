@@ -65,7 +65,7 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
         return bool(world.options.progressive_auto_safari_zone)
 
     if category_name == "Wanderers":
-        return False
+        return world.options.wanderers_in_logic.value > 0
 
     if category_name == "Oak Item Levels":
         return bool(world.options.oak_item_level_sanity) and not bool(world.options.no_oak_items)
