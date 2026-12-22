@@ -616,7 +616,7 @@ item_table = {
     "Crystal Steelix": ItemData(25802, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented']),
     "Hisuian Qwilfish": ItemData(26101, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hisui Pokemon', 'Not Implemented']),
     "Mega Scizor": ItemData(26201, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
-    "Shuckle (Corked)": ItemData(26301, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Johto Pokemon', 'Johto Alt Pokemon', 'Wanderers']),
+    "Shuckle (Corked)": ItemData(26301, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Johto Pokemon', 'Johto Alt Pokemon', 'Wanderers', 'Fourth Gen Berries']),
     "Mega Heracross": ItemData(26401, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
     "Hisuian Sneasel": ItemData(26501, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hisui Pokemon', 'Not Implemented']),
     "Galarian Corsola": ItemData(27201, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
