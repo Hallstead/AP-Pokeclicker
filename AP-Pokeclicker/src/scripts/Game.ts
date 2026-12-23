@@ -475,41 +475,7 @@ class Game implements TmpGameType {
                     player._timeTraveller = true;
                 }
 
-                GameHelper.updateDay();
-                (App.game.farming.mutations.find(m => m instanceof EnigmaMutation) as EnigmaMutation).resetIndex();
-
-                SeededDateRand.seedWithDate(now);
-                // Give the player a free quest refresh
-                this.quests.freeRefresh(true);
-                //Refresh the Underground deals
-                BerryDeal.generateDeals(now);
-                if (App.game.quests.isDailyQuestsUnlocked()) {
-                    Notifier.notify({
-                        title: 'It\'s a new day!',
-                        message: `${App.game.quests.isDailyQuestsUnlocked() ? '<i>You have a free quest refresh.</i>' : ''}`,
-                        type: NotificationConstants.NotificationOption.info,
-                        timeout: 3e4,
-                    });
-                }
-                GenericDeal.generateDeals(now);
-                // Give the players more Battle Cafe spins
-                if (this.party.getPokemonByName('Milcery')) {
-                    BattleCafeController.accumulateSpins();
-                }
-
-                // Generate the weather forecast
-                WeatherApp.initialize();
-                // Refresh Friend Safari Pokemon List
-                SafariPokemonList.generateKalosSafariList();
-
-                QuestLineHelper.rebuildTreasureMapQuestLine();
-                player.itemList.Pirate_receipt(0);
-                // Reset some temporary battles
-                Object.values(TemporaryBattleList).forEach(t => {
-                    if (t.optionalArgs?.resetDaily) {
-                        this.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex(t.name)](0);
-                    }
-                });
+                this.new_day(now);
             }
 
             // Check if it's a new hour
@@ -566,6 +532,44 @@ class Game implements TmpGameType {
         if (this.specialEvents.counter >= GameConstants.SPECIAL_EVENT_TICK) {
             this.specialEvents.tick();
         }
+    }
+
+    new_day(now: Date) {
+        GameHelper.updateDay();
+        (App.game.farming.mutations.find(m => m instanceof EnigmaMutation) as EnigmaMutation).resetIndex();
+
+        SeededDateRand.seedWithDate(now);
+        // Give the player a free quest refresh
+        this.quests.freeRefresh(true);
+        //Refresh the Underground deals
+        BerryDeal.generateDeals(now);
+        if (App.game.quests.isDailyQuestsUnlocked()) {
+            Notifier.notify({
+                title: 'It\'s a new day!',
+                message: `${App.game.quests.isDailyQuestsUnlocked() ? '<i>You have a free quest refresh.</i>' : ''}`,
+                type: NotificationConstants.NotificationOption.info,
+                timeout: 3e4,
+            });
+        }
+        GenericDeal.generateDeals(now);
+        // Give the players more Battle Cafe spins
+        if (this.party.getPokemonByName('Milcery')) {
+            BattleCafeController.accumulateSpins();
+        }
+
+        // Generate the weather forecast
+        WeatherApp.initialize();
+        // Refresh Friend Safari Pokemon List
+        SafariPokemonList.generateKalosSafariList();
+
+        QuestLineHelper.rebuildTreasureMapQuestLine();
+        player.itemList.Pirate_receipt(0);
+        // Reset some temporary battles
+        Object.values(TemporaryBattleList).forEach(t => {
+            if (t.optionalArgs?.resetDaily) {
+                this.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex(t.name)](0);
+            }
+        });
     }
 
     save() {
