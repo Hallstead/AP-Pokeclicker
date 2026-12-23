@@ -7,8 +7,11 @@
 - Added Questline Locations
 - Added dungeon selector for Pirate Treasure Map questline.
 - Added Berry Locations and Items
+- Added selection for Enigma Berry requirements
 - Added support for YAMLless UT generation
 - Added Wanderer Logic and Accessories
+- Added Option for Auto Catch Pokeballs
+- Added Option to make breeding to catch optional
 
 ## Updates:
 - Victory Road Johto now requires all eight Johto Gym Badges.
