@@ -9,7 +9,7 @@ from rule_builder.cached_world import CachedRuleBuilderWorld
 from rule_builder.rules import Rule
 
 # Imports of your world's files must be relative.
-from . import generate_basic, items, locations, regions, rules, web_world
+from . import generate_early, items, locations, regions, rules, web_world
 from . import options as pokeclicker_options  # rename due to a name conflict with World.options
 from .misc_functions import get_random_pirate_treasure_map_dungeon
 
@@ -70,31 +70,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     # The main ones are: create_regions, set_rules, create_items.
     # For better structure and readability, we put each of these in their own file.
     def generate_early(self) -> None:
-        slot_data = getattr(self.multiworld, "re_gen_passthrough", {}).get(self.game, {})
-        for key, value in slot_data.items():
-            if key in self.options_dataclass.type_hints:
-                option = getattr(self.options, key)
-                setattr(self.options, key, option.from_any(value))
-
-        # Generation mutates this data per player, so each world needs its own copy rather than the shared class attributes.
-        self.location_data = copy.deepcopy(locations.location_data)
-        self.item_table = copy.deepcopy(items.item_table)
-        self.location_id_to_alias = {}
-        self.berry_rule_cache: dict[str, Rule.Resolved] = {}
-        self.wanderer_rule_cache: dict[tuple[str, ...], Rule.Resolved] = {}
-
-        if "pirate_treasure_map_dungeon" in slot_data:
-            self.pirate_treasure_map_dungeon = slot_data["pirate_treasure_map_dungeon"]
-        else:
-            self.pirate_treasure_map_dungeon = get_random_pirate_treasure_map_dungeon(self)
-
-        if self.options.berry_sanity.value == 0:
-            self.options.berry_generations.value = 5
-            self.options.berry_mutations_included.value = 1
-
-        if self.options.berry_mutations_included.value == 0:
-            self.options.plots_needed_to_wander.value = min(self.options.plots_needed_to_wander.value, 21)
-
+        generate_early.generate_early(self)
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -192,6 +168,8 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "safari_zone_logic",
             "wanderers_in_logic",
             "plots_needed_to_wander",
+            "self_breeding_in_logic",
+            "pokeballs_auto_catch",
             
             "regional_attack_debuff",
             "require_complete_pokedex",
@@ -205,6 +183,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "real_evolution",
         )
         slot_data["pirate_treasure_map_dungeon"] = self.pirate_treasure_map_dungeon
+        slot_data["enigma_berries"] = self.enigma_berries
         
         slot_data["event_location_counts"] = {
             'lunar_new_year': 0,

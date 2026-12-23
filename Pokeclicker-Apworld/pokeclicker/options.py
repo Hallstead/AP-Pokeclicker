@@ -642,11 +642,27 @@ class SafariZoneLogic(Toggle):
 class WanderersInLogic(Toggle):
     """
     Are Wanderers considered in logic for obtaining Pokemon?
-    This will remove wandering in the farm from logic. It does not remove those Pokemon from the pool.
-    **At this time wanderers are not implemented in logic and this option has no effect.**
+    This will remove wandering in the farm from logic.
+    It does not remove those Pokemon from the pool, unless wandering is the only way to get that pokemon.
     """
     display_name = "Include Farm Wandering Logic"
     default = False
+
+class SelfBreedingInLogic(Toggle):
+    """
+    Should a Pokemon be expected to breed in the Hatchery to count the catch?
+    """
+    display_name = "Include Breeding for Self-Capture Logic"
+    default = False
+
+class PokeballsAutoCatch(Toggle):
+    """
+    Should Pokeballs have 100% catch rate?
+    In essence they would function as Master Balls.
+    """
+    display_name = "Pokeballs Have 100% Catch Rate"
+    default = False
+
 
 class RegionalAttackDebuff(Toggle):
     """
@@ -790,6 +806,8 @@ class PokeclickerOptions(PerGameCommonOptions):
     safari_zone_logic: SafariZoneLogic
     wanderers_in_logic: WanderersInLogic
     plots_needed_to_wander: PlotsNeededToWander
+    self_breeding_in_logic: SelfBreedingInLogic
+    pokeballs_auto_catch: PokeballsAutoCatch
 
     regional_attack_debuff: RegionalAttackDebuff
     require_complete_pokedex: RequireCompletePokedex
@@ -840,11 +858,11 @@ option_groups = [
     ),
     OptionGroup(
         "Item Options",
-        [EarlyTownMap, EarlyDungeonTicket, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses]
+        [EarlyTownMap, EarlyDungeonTicket, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, PokeballsAutoCatch]
     ),
     OptionGroup(
         "Other Logic Options",
-        [StarterLogic, MysteryEggInLogic, ClicksPerSecond, DungeonLogic],
+        [StarterLogic, MysteryEggInLogic, SelfBreedingInLogic, ClicksPerSecond, DungeonLogic],
     ),
     OptionGroup(
         "Challenges",

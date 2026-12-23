@@ -329,6 +329,8 @@ class ArchipelagoIntegrationModule {
             wanderer_appearance_multiplier_starting_value: number,
             wanderer_appearance_multiplier_ending_value: number,
             wanderer_catch_rate: number,
+            pokeballs_auto_catch: boolean,
+            self_breeding_in_logic: boolean,
             regional_attack_debuff: boolean,
             require_complete_pokedex: boolean,
             no_click_attack: boolean,
@@ -340,6 +342,7 @@ class ArchipelagoIntegrationModule {
             // slow_evs: boolean,
             real_evolution: boolean,
             pirate_treasure_map_dungeon: string,
+            enigma_berries?: string[];
             event_location_counts: Record<string, number>
 
         } & MultiplierOptions;
@@ -381,6 +384,8 @@ class ArchipelagoIntegrationModule {
             wanderer_appearance_multiplier_starting_value: 1,
             wanderer_appearance_multiplier_ending_value: 1,
             wanderer_catch_rate: 1,
+            pokeballs_auto_catch: false,
+            self_breeding_in_logic: false,
             regional_attack_debuff: true,
             require_complete_pokedex: true,
             no_click_attack: false,
@@ -554,10 +559,10 @@ class ArchipelagoIntegrationModule {
             });
 
             const receivedOptions = await player.fetchSlotData() as Partial<GameOptions>;
-
             options = {
                 ...options,
                 ...receivedOptions,
+                enigma_berries: receivedOptions?.enigma_berries,
                 event_location_counts: receivedOptions?.event_location_counts ?? {},
             };
 

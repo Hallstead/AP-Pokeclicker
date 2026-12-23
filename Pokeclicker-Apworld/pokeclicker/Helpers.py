@@ -96,7 +96,7 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
         return world.options.berry_generations.value >= 3
     if category_name == "Fourth Gen Berries":
         return world.options.berry_generations.value >= 4
-    if category_name == "Fifth Gen Berries":
+    if category_name in ["Fifth Gen Berries", "Fifth Gen Berry Pokemon"]:
         return world.options.berry_generations.value >= 5
 
     return True

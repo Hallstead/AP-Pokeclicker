@@ -486,14 +486,20 @@ def make_pokemon_rule(
 
         # Breeding Other Pokemon (for babys)
         for mon in pokemon.get("breeding", ()):
-            add_or((Has(region) if region is not None else True_()) & can_breed(mon))
+            add_or((Has(region) if region is not None else True_()) & Has(mon) & HasGroup("Badges", 8) & Has("Mystery Egg"))
 
         # Self Breeding
-        add_or(can_breed(name))
+        add_or(WorldOptionRule(
+            lambda world:
+                False_() if not world.options.self_breeding_in_logic.value else (
+                    Has(name) & HasGroup("Badges", 8) & Has("Mystery Egg")
+                )
+            )
+        )
 
     return access_rule if access_rule is not None else False_()
 
-def make_multi_pokemon_rule(names, allow_breed=False, allow_wandering=False):
+def make_multi_pokemon_rule(names, allow_breed=True, allow_wandering=False):
     access_rule = None
     for name in names:
         rule = make_pokemon_rule(
@@ -1144,6 +1150,174 @@ can_get_farm_point = Has("Wailmer Pail")
 can_get_contest_token = national_park
 can_get_diamond = Has("Explorer Kit") & has_script("Enhanced Auto Mine Script")
 
+can_get_cheri_berry = True_()
+can_plant_cheri_berry = BerryRule("Cheri")
+can_get_chesto_berry = True_()
+can_plant_chesto_berry = BerryRule("Chesto")
+can_get_pecha_berry = True_()
+can_plant_pecha_berry = BerryRule("Pecha")
+can_get_rawst_berry = True_()
+can_plant_rawst_berry = BerryRule("Rawst")
+can_get_aspear_berry = True_()
+can_plant_aspear_berry = BerryRule("Aspear")
+can_get_leppa_berry = True_()
+can_plant_leppa_berry = BerryRule("Leppa")
+can_get_oran_berry = True_()
+can_plant_oran_berry = BerryRule("Oran")
+can_get_sitrus_berry = True_()
+can_plant_sitrus_berry = BerryRule("Sitrus")
+has_2_plots = HasGroup("Plot Berries", 1)
+has_3_plots = HasGroup("Plot Berries", 2)
+has_4_plots = HasGroup("Plot Berries", 3)
+has_5_plots = HasGroup("Plot Berries", 4)
+has_6_plots = HasGroup("Plot Berries", 5)
+has_7_plots = HasGroup("Plot Berries", 6)
+has_8_plots = HasGroup("Plot Berries", 7)
+has_9_plots = HasGroup("Plot Berries", 8)
+has_19_plots = HasGroup("Plot Berries", 18)
+has_20_plots = HasGroup("Plot Berries", 19)
+has_21_plots = HasGroup("Plot Berries", 20)
+has_22_plots = HasGroup("Plot Berries", 21)
+has_23_plots = HasGroup("Plot Berries", 22)
+has_24_plots = HasGroup("Plot Berries", 23)
+has_25_plots = HasGroup("Plot Berries", 24)
+
+can_get_persim_berry = berry_forest_entry | radio_tower_entry | (can_plant_oran_berry & can_plant_pecha_berry) # More locations
+can_plant_persim_berry = BerryRule("Persim")
+can_get_razz_berry =  berry_forest_entry | safari_zone | radio_tower_entry | (can_plant_cheri_berry & can_plant_leppa_berry) # More locations
+can_plant_razz_berry = BerryRule("Razz")
+can_get_bluk_berry = berry_forest_entry | radio_tower_entry | (can_plant_chesto_berry & can_plant_leppa_berry) # More locations
+can_plant_bluk_berry = BerryRule("Bluk")
+can_get_nanab_berry = berry_forest_entry | safari_zone | radio_tower_entry | (can_plant_pecha_berry & can_plant_aspear_berry) # More locations
+can_plant_nanab_berry = BerryRule("Nanab")
+can_get_wepear_berry = berry_forest_entry | radio_tower_entry | (can_plant_rawst_berry & can_plant_oran_berry) # More locations
+can_plant_wepear_berry = BerryRule("Wepear")
+can_get_pinap_berry = radio_tower_entry | safari_zone | (can_plant_aspear_berry & can_plant_sitrus_berry) # More locations
+can_plant_pinap_berry = BerryRule("Pinap")
+can_get_figy_berry = pokemon_mansion_entry | radio_tower_entry | (can_plant_cheri_berry & has_4_plots) # More locations
+can_plant_figy_berry = BerryRule("Figy")
+can_get_wiki_berry = digletts_cave_entry | radio_tower_entry | (can_plant_chesto_berry & has_4_plots) # More locations
+can_plant_wiki_berry = BerryRule("Wiki")
+can_get_mago_berry = radio_tower_entry | (can_plant_pecha_berry & has_4_plots) # More locations
+can_plant_mago_berry = BerryRule("Mago")
+can_get_aguav_berry = radio_tower_entry | (can_plant_rawst_berry & has_4_plots) # More locations
+can_plant_aguav_berry = BerryRule("Aguav")
+can_get_iapapa_berry = berry_forest_entry | radio_tower_entry | (can_plant_aspear_berry & has_4_plots) # More locations
+can_plant_iapapa_berry = BerryRule("Iapapa")
+can_get_lum_berry = (
+    berry_forest_entry | radio_tower_entry
+    | WorldOptionRule(lambda world: make_multi_pokemon_rule(["Mew", "Celebi", "Flowering Celebi", "Grinch Celebi", "Shaymin (Land)", "Shaymin (Sky)",], False, False))
+    | (can_plant_sitrus_berry & can_plant_oran_berry & can_plant_aspear_berry & can_plant_leppa_berry & can_plant_pecha_berry & can_plant_rawst_berry & can_plant_chesto_berry & can_plant_cheri_berry) # More locations
+)
+can_plant_lum_berry = BerryRule("Lum")
+can_get_pomeg_berry = can_plant_mago_berry & can_plant_iapapa_berry & has_3_plots
+can_plant_pomeg_berry = BerryRule("Pomeg")
+can_get_kelpsy_berry = can_plant_chesto_berry & can_plant_persim_berry & has_3_plots # Hoppy Town Fishing Pond
+can_plant_kelpsy_berry = BerryRule("Kelpsy")
+can_get_qualot_berry = can_plant_pinap_berry & can_plant_mago_berry & has_3_plots # Pinkan Mountain
+can_plant_qualot_berry = BerryRule("Qualot")
+can_get_hondew_berry = can_plant_aguav_berry & can_plant_figy_berry & can_plant_wiki_berry & has_4_plots # More locations
+can_plant_hondew_berry = BerryRule("Hondew")
+can_get_grepa_berry = can_plant_figy_berry & can_plant_aguav_berry & has_3_plots
+can_plant_grepa_berry = BerryRule("Grepa")
+can_get_tamato_berry = can_plant_razz_berry & can_plant_pomeg_berry & has_2_plots # More locations
+can_plant_tamato_berry = BerryRule("Tamato")
+can_get_cornn_berry = can_plant_leppa_berry & can_plant_bluk_berry & can_plant_wiki_berry & has_4_plots
+can_plant_cornn_berry = BerryRule("Cornn")
+can_get_magost_berry = can_plant_pecha_berry & can_plant_nanab_berry & can_plant_mago_berry & has_4_plots # Pinkan Mountain
+can_plant_magost_berry = BerryRule("Magost")
+can_get_rabuta_berry = can_plant_aspear_berry & can_plant_aguav_berry & has_2_plots
+can_plant_rabuta_berry = BerryRule("Rabuta")
+can_get_nomel_berry = can_plant_pinap_berry & can_plant_wepear_berry & has_3_plots
+can_plant_nomel_berry = BerryRule("Nomel")
+can_get_spelon_berry = can_plant_tamato_berry & has_9_plots
+can_plant_spelon_berry = BerryRule("Spelon")
+can_get_pamtre_berry = can_plant_cornn_berry & has_9_plots
+can_plant_pamtre_berry = BerryRule("Pamtre")
+can_get_watmel_berry = can_plant_magost_berry & has_9_plots # Pinkan Mountain
+can_plant_watmel_berry = BerryRule("Watmel")
+can_get_durin_berry = can_plant_rabuta_berry & has_9_plots # Hoppy Town Fishing Pond
+can_plant_durin_berry = BerryRule("Durin")
+can_get_belue_berry = can_plant_nomel_berry & has_9_plots # Hoppy Town Fishing Pond
+can_plant_belue_berry = BerryRule("Belue")
+can_get_pinkan_berry = can_plant_nanab_berry & can_plant_pecha_berry & can_plant_mago_berry & can_plant_persim_berry & can_plant_qualot_berry & can_plant_magost_berry & can_plant_watmel_berry & has_8_plots
+can_plant_pinkan_berry = BerryRule("Pinkan")
+can_get_occa_berry = can_plant_razz_berry & can_plant_figy_berry & can_plant_tamato_berry & can_plant_spelon_berry & has_5_plots
+can_plant_occa_berry = BerryRule("Occa")
+can_get_wacan_berry = can_plant_pinap_berry & can_plant_iapapa_berry & can_plant_qualot_berry & can_plant_grepa_berry & has_5_plots
+can_plant_wacan_berry = BerryRule("Wacan")
+can_get_rindo_berry = can_plant_figy_berry & can_plant_aguav_berry & has_3_plots
+can_plant_rindo_berry = BerryRule("Rindo")
+can_get_chople_berry = can_plant_spelon_berry & has_4_plots
+can_plant_chople_berry = BerryRule("Chople")
+can_get_kebia_berry = can_plant_pamtre_berry & has_4_plots
+can_plant_kebia_berry = BerryRule("Kebia")
+can_get_shuca_berry = can_plant_watmel_berry & has_4_plots
+can_plant_shuca_berry = BerryRule("Shuca")
+can_get_coba_berry = can_plant_wiki_berry & can_plant_aguav_berry & has_3_plots | can_plant_chesto_berry & can_plant_aguav_berry & has_3_plots
+can_plant_coba_berry = BerryRule("Coba")
+can_get_passho_berry = can_plant_chesto_berry & can_plant_oran_berry & can_plant_kelpsy_berry & can_plant_coba_berry & has_5_plots
+can_plant_passho_berry = BerryRule("Passho")
+can_get_yache_berry = can_plant_passho_berry
+can_plant_yache_berry = BerryRule("Yache")
+can_get_payapa_berry = can_plant_wiki_berry & can_plant_cornn_berry & can_plant_bluk_berry & can_plant_pamtre_berry & has_5_plots
+can_plant_payapa_berry = BerryRule("Payapa")
+can_get_tanga_berry = can_plant_rindo_berry & has_9_plots
+can_plant_tanga_berry = BerryRule("Tanga")
+can_get_charti_berry = can_plant_cornn_berry & has_4_plots
+can_plant_charti_berry = BerryRule("Charti")
+can_get_kasib_berry = (HasGroup("Fourth Gen Berries", 1) | HasGroup("Fifth Gen Berries", 1)) & can_plant_cheri_berry
+can_plant_kasib_berry = BerryRule("Kasib")
+can_get_haban_berry = can_plant_occa_berry & can_plant_passho_berry & can_plant_rindo_berry & can_plant_wacan_berry & has_5_plots
+can_plant_haban_berry = BerryRule("Haban")
+can_get_colbur_berry = can_plant_rabuta_berry & can_plant_kasib_berry & can_plant_payapa_berry & has_4_plots
+can_plant_colbur_berry = BerryRule("Colbur")
+can_get_babiri_berry = can_plant_charti_berry & can_plant_shuca_berry & has_9_plots
+can_plant_babiri_berry = BerryRule("Babiri")
+can_get_chilan_berry = can_plant_chople_berry & has_4_plots
+can_plant_chilan_berry = BerryRule("Chilan")
+can_get_roseli_berry = can_plant_mago_berry & can_plant_magost_berry & can_plant_nanab_berry & can_plant_watmel_berry & has_5_plots
+can_plant_roseli_berry = BerryRule("Roseli")
+can_get_snover_berry = can_plant_babiri_berry & has_21_plots
+can_plant_snover_berry = BerryRule("Snover")
+can_get_micle_berry = can_plant_pamtre_berry & has_21_plots
+can_plant_micle_berry = BerryRule("Micle")
+can_get_custap_berry = Has("Watmel Berry Unlock") & ((can_plant_watmel_berry & has_21_plots) | (can_plant_pinkan_berry & has_19_plots))
+can_plant_custap_berry = BerryRule("Custap")
+can_get_jaboca_berry = can_plant_durin_berry & has_21_plots
+can_plant_jaboca_berry = BerryRule("Jaboca")
+can_get_rowap_berry = can_plant_belue_berry & has_21_plots
+can_plant_rowap_berry = BerryRule("Rowap")
+can_get_liechi_berry = can_plant_passho_berry & has_23_plots # Hoenn Questline
+can_plant_liechi_berry = BerryRule("Liechi")
+can_get_ganlon_berry = can_plant_shuca_berry & has_23_plots # Hoenn Questline
+can_plant_ganlon_berry = BerryRule("Ganlon")
+can_get_salac_berry = can_plant_coba_berry & has_23_plots # Hoenn Questline
+can_plant_salac_berry = BerryRule("Salac")
+can_get_kee_berry = can_plant_liechi_berry & can_plant_ganlon_berry & has_3_plots # needs Hoenn Quest Berries
+can_plant_kee_berry = BerryRule("Kee")
+can_get_petaya_berry = can_plant_kasib_berry & can_plant_payapa_berry & can_plant_yache_berry & can_plant_shuca_berry & can_plant_wacan_berry & can_plant_chople_berry & can_plant_coba_berry & can_plant_kebia_berry & can_plant_haban_berry & can_plant_colbur_berry & can_plant_babiri_berry & can_plant_charti_berry & can_plant_tanga_berry & can_plant_occa_berry & can_plant_rindo_berry & can_plant_passho_berry & can_plant_roseli_berry & can_plant_chilan_berry & has_25_plots
+can_plant_petaya_berry = BerryRule("Petaya")
+can_get_maranga_berry = can_plant_salac_berry & can_plant_petaya_berry & has_3_plots # needs Hoenn Quest Berries
+can_plant_maranga_berry = BerryRule("Maranga")
+can_get_apicot_berry = can_plant_chilan_berry & has_23_plots # Sinnoh QuestLine
+can_plant_apicot_berry = BerryRule("Apicot")
+can_get_lansat_berry = can_plant_roseli_berry & has_23_plots # Sinnoh QuestLine
+can_plant_lansat_berry = BerryRule("Lansat")
+
+def enigma_berry_rule(world: "PokeclickerWorld") -> Rule:
+    rule = has_9_plots
+    for berry in world.enigma_berries:
+        rule &= BerryRule(berry)
+    return rule
+
+can_get_enigma_berry = WorldOptionRule(enigma_berry_rule)
+can_plant_enigma_berry = BerryRule("Enigma")
+can_get_starf_berry = can_plant_roseli_berry & has_22_plots | can_plant_haban_berry & can_plant_enigma_berry & has_22_plots
+can_plant_starf_berry = BerryRule("Starf")
+can_get_hopo_berry = False_()
+can_plant_hopo_berry = BerryRule("Hopo")
+
 def has_berry(berry: str):
     """Checks if the player can obtain a specific berry."""
     return BerryRule(berry)
@@ -1253,77 +1427,68 @@ ITEM_TYPES = {
     'Leppa': True_(),
     'Oran': True_(),
     'Sitrus': True_(),
-    'Persim': berry_forest_entry | radio_tower_entry | can_mutate(["Pecha", "Oran"], 3), # More locations
-    'Razz': berry_forest_entry | safari_zone | radio_tower_entry | can_mutate(["Cheri", "Leppa"], 3), # More locations
-    'Bluk': berry_forest_entry | radio_tower_entry | can_mutate(["Chesto", "Leppa"], 3), # More locations
-    'Nanab': berry_forest_entry | safari_zone | radio_tower_entry | can_mutate(["Pecha", "Aspear"], 3), # More locations
-    'Wepear': berry_forest_entry | radio_tower_entry | can_mutate(["Rawst", "Oran"], 3), # More locations
-    'Pinap': radio_tower_entry | safari_zone | can_mutate(["Aspear", "Sitrus"], 3), # More locations
-    'Figy': pokemon_mansion_entry | radio_tower_entry | can_mutate(["Cheri"], 4), # More locations
-    'Wiki': digletts_cave_entry | radio_tower_entry | can_mutate(["Chesto"], 4), # More locations
-    'Mago': radio_tower_entry | can_mutate(["Pecha"], 4), # More locations
-    'Aguav': radio_tower_entry | can_mutate(["Rawst"], 4), # More locations
-    'Iapapa': berry_forest_entry | radio_tower_entry | can_mutate(["Aspear"], 4), # More locations
-    'Lum': berry_forest_entry | radio_tower_entry | WorldOptionRule(lambda world:
-        make_multi_pokemon_rule([
-            "Mew",
-            "Celebi",
-            "Flowering Celebi",
-            "Grinch Celebi",
-            "Shaymin (Land)",
-            "Shaymin (Sky)",
-        ])
-    ) | can_mutate(["Sitrus", "Oran", "Aspear", "Leppa", "Pecha", "Rawst", "Chesto", "Cheri"], 9), # More locations
-    'Pomeg': can_mutate(["Mago", "Iapapa"], 3),
-    'Kelpsy': can_mutate(["Chesto", "Persim"], 3), # Hoppy Town Fishing Pond
-    'Qualot': can_mutate(["Pinap", "Mago"], 3), # Pinkan Mountain
-    'Hondew': can_mutate(["Aguav", "Figy", "Wiki"], 4), # More locations
-    'Grepa': can_mutate(["Figy", "Aguav"], 3),
-    'Tamato': can_mutate(["Razz", "Pomeg"], 2), # More locations
-    'Cornn': can_mutate(["Leppa", "Bluk", "Wiki"], 4),
-    'Magost': can_mutate(["Pecha", "Nanab", "Mago"], 4), # Pinkan Mountain
-    'Rabuta': can_mutate(["Aspear", "Aguav"], 2),
-    'Nomel': can_mutate(["Pinap", "Wepear"], 3),
-    'Spelon': can_mutate(["Tamato"], 9),
-    'Pamtre': can_mutate(["Cornn"], 9),
-    'Watmel': can_mutate(["Magost"], 9), # Pinkan Mountain
-    'Durin': can_mutate(["Rabuta"], 9), # Hoppy Town Fishing Pond
-    'Belue': can_mutate(["Nomel"], 9), # Hoppy Town Fishing Pond
-    'Pinkan': can_mutate(["Nanab", "Pecha", "Mago", "Persim", "Qualot", "Magost", "Watmel"], 8),
-    'Occa': can_mutate(["Razz", "Figy", "Tamato", "Spelon"], 5),
-    'Passho': can_mutate(["Chesto", "Oran", "Kelpsy", "Coba"], 5),
-    'Wacan': can_mutate(["Pinap", "Iapapa", "Qualot", "Grepa"], 5),
-    'Rindo': can_mutate(["Figy", "Aguav"], 3),
-    'Yache': can_mutate(["Passho"], 1),
-    'Chople': can_mutate(["Spelon"], 4),
-    'Kebia': can_mutate(["Pamtre"], 4),
-    'Shuca': can_mutate(["Watmel"], 4),
-    'Coba': can_mutate(["Wiki", "Aguav"], 3) | can_mutate(["Chesto", "Aguav"], 3),
-    'Payapa': can_mutate(["Wiki", "Cornn", "Bluk", "Pamtre"], 5),
-    'Tanga': can_mutate(["Rindo"], 9),
-    'Charti': can_mutate(["Cornn"], 4),
-    'Kasib': (HasGroup("Fourth Gen Berries", 1) | HasGroup("Fifth Gen Berries", 1)) & can_mutate(["Cheri"], 1),
-    'Haban': can_mutate(["Occa", "Passho", "Rindo", "Wacan"], 5),
-    'Colbur': can_mutate(["Rabuta", "Kasib", "Payapa"], 4),
-    'Babiri': can_mutate(["Charti", "Shuca"], 9),
-    'Chilan': can_mutate(["Chople"], 4),
-    'Roseli': can_mutate(["Mago", "Magost", "Nanab", "Watmel"], 5),
-    'Snover': can_mutate(["Babiri"], 21),
-    'Micle': can_mutate(["Pamtre"], 21),
-    'Custap': Has("Watmel Berry Unlock") & (can_mutate(["Watmel"], 21) | can_mutate(["Pinkan"], 19)),
-    'Jaboca': can_mutate(["Durin"], 21),
-    'Rowap': can_mutate(["Belue"], 21),
-    'Kee':  can_mutate(["Liechi", "Ganlon"], 3),
-    'Maranga':  can_mutate(["Salac", "Petaya"], 3),
-    'Liechi': can_mutate(["Passho"], 23), # Hoenn Questline
-    'Ganlon': can_mutate(["Shuca"], 23), # Hoenn Questline
-    'Salac': can_mutate(["Coba"], 23), # Hoenn Questline
-    'Petaya': can_mutate(["Kasib", "Payapa", "Yache", "Shuca", "Wacan", "Chople", "Coba", "Kebia", "Haban", "Colbur", "Babiri", "Charti", "Tanga", "Occa", "Rindo", "Passho", "Roseli", "Chilan"], 25),
-    'Apicot': can_mutate(["Chilan"], 23), # Sinnoh QuestLine
-    'Lansat': can_mutate(["Roseli"], 23), # Sinnoh QuestLine
-    'Starf': can_mutate(["Roseli"], 22) | can_mutate(["Haban", "Enigma"], 22),
-    'Enigma': HasGroup("Berries", 69) & can_mutate([], 8),
-    'Hopo': False_(),
+    'Persim': can_get_persim_berry,
+    'Razz': can_get_razz_berry,
+    'Bluk': can_get_bluk_berry,
+    'Nanab': can_get_nanab_berry,
+    'Wepear': can_get_wepear_berry,
+    'Pinap': can_get_pinap_berry,
+    'Figy': can_get_figy_berry,
+    'Wiki': can_get_wiki_berry,
+    'Mago': can_get_mago_berry,
+    'Aguav': can_get_aguav_berry,
+    'Iapapa': can_get_iapapa_berry,
+    'Lum': can_get_lum_berry,
+    'Pomeg': can_get_pomeg_berry,
+    'Kelpsy': can_get_kelpsy_berry, # Hoppy Town Fishing Pond
+    'Qualot': can_get_qualot_berry, # Pinkan Mountain
+    'Hondew': can_get_hondew_berry, # More locationss
+    'Grepa': can_get_grepa_berry,
+    'Tamato': can_get_tamato_berry, # More locations
+    'Cornn': can_get_cornn_berry,
+    'Magost': can_get_magost_berry,
+    'Rabuta': can_get_rabuta_berry,
+    'Nomel': can_get_nomel_berry,
+    'Spelon': can_get_spelon_berry,
+    'Pamtre': can_get_pamtre_berry,
+    'Watmel': can_get_watmel_berry,
+    'Durin': can_get_durin_berry,
+    'Belue': can_get_belue_berry,
+    'Pinkan': can_get_pinkan_berry,
+    'Occa': can_get_occa_berry,
+    'Passho': can_get_passho_berry,
+    'Wacan': can_get_wacan_berry,
+    'Rindo': can_get_rindo_berry,
+    'Yache': can_get_yache_berry,
+    'Chople': can_get_chople_berry,
+    'Kebia': can_get_kebia_berry,
+    'Shuca': can_get_shuca_berry,
+    'Coba': can_get_coba_berry,
+    'Payapa': can_get_payapa_berry,
+    'Tanga': can_get_tanga_berry,
+    'Charti': can_get_charti_berry,
+    'Kasib': can_get_kasib_berry,
+    'Haban': can_get_haban_berry,
+    'Colbur': can_get_colbur_berry,
+    'Babiri': can_get_babiri_berry,
+    'Chilan': can_get_chilan_berry,
+    'Roseli': can_get_roseli_berry,
+    'Snover': can_get_snover_berry,
+    'Micle': can_get_micle_berry,
+    'Custap': can_get_custap_berry,
+    'Jaboca': can_get_jaboca_berry,
+    'Rowap': can_get_rowap_berry,
+    'Kee': can_get_kee_berry,
+    'Maranga': can_get_maranga_berry,
+    'Liechi': can_get_liechi_berry,
+    'Ganlon': can_get_ganlon_berry,
+    'Salac': can_get_salac_berry,
+    'Petaya': can_get_petaya_berry,
+    'Apicot': can_get_apicot_berry,
+    'Lansat': can_get_lansat_berry,
+    'Starf': can_get_starf_berry,
+    'Enigma': can_get_enigma_berry,
+    'Hopo': can_get_hopo_berry,
 }
 
 def can_get_item(item_type: str):

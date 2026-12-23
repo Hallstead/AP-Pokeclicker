@@ -5,15 +5,27 @@
  */
 class EnigmaMutation extends GrowMutation {
 
+    private static readonly optionsChanged = ko.observable(0);
+    private static listeningForOptions = false;
     hintsSeen: KnockoutObservable<boolean>[];
     private lastIndex: KnockoutObservable<number>;
 
     constructor(mutationChance: number) {
         super(mutationChance, BerryType.Enigma, {
             unlockReq: function(): boolean {
-                return EnigmaMutation.getReqs().every(req => App.game.farming.unlockedBerries[req]());
+                const reqs = EnigmaMutation.getReqs();
+                return reqs !== null && reqs.every(req => App.game.farming.unlockedBerries[req]());
             },
         });
+
+        if (!EnigmaMutation.listeningForOptions) {
+            window.addEventListener('ap:flag-changed', (event: CustomEvent) => {
+                if (event.detail?.key === 'options') {
+                    EnigmaMutation.optionsChanged(EnigmaMutation.optionsChanged() + 1);
+                }
+            });
+            EnigmaMutation.listeningForOptions = true;
+        }
 
         this.hintsSeen = Array<boolean>(4).fill(false).map(val => ko.observable(val));
         this.lastIndex = ko.observable(null);
@@ -24,9 +36,11 @@ class EnigmaMutation extends GrowMutation {
      * @return The plot indices that can mutate
      */
     getMutationPlots(): number[] {
-        const plots = super.getMutationPlots();
-
         const reqs = EnigmaMutation.getReqs();
+        if (reqs === null) {
+            return [];
+        }
+        const plots = super.getMutationPlots();
 
         return plots.filter((idx) => {
             const nearPlots = Plot.findPlusPlots(idx);
@@ -55,7 +69,25 @@ class EnigmaMutation extends GrowMutation {
     /**
      * Returns a list of 4 Berry types to cause the mutation
      */
-    static getReqs(): BerryType[] {
+    static getReqs(): BerryType[] | null {
+        EnigmaMutation.optionsChanged();
+        const flags = (window as any).APFlags;
+        const enigmaBerries: unknown = flags?.options?.enigma_berries;
+        if (flags && !flags.options) {
+            return null;
+        }
+        if (enigmaBerries !== undefined) {
+            if (!Array.isArray(enigmaBerries) || enigmaBerries.length !== 4) {
+                throw new Error('Archipelago enigma_berries must contain exactly four berry names.');
+            }
+            return enigmaBerries.map((name: unknown) => {
+                if (typeof name !== 'string' || typeof BerryType[name] !== 'number' || BerryType[name] < 0) {
+                    throw new Error(`Invalid Archipelago Enigma Berry: ${String(name)}`);
+                }
+                return BerryType[name];
+            });
+        }
+
         SeededRand.seed(+player.trainerId);
         // Getting possible Berries
         // Only Gen 3 and 4 Berries so there isn't as big of a growth discrepancy (e.g. Cheri and Haban)
@@ -84,6 +116,9 @@ class EnigmaMutation extends GrowMutation {
     }
 
     get partialHint(): string {
+        if (EnigmaMutation.getReqs() === null) {
+            return 'The Enigma Berry requirements are not available yet.';
+        }
         if (this.lastIndex() === null) {
             if (this.hintsSeen.every(s => s())) {
                 return this.hint;
@@ -117,6 +152,9 @@ class EnigmaMutation extends GrowMutation {
      * Handles getting the full hint for the BerryDex
      */
     get hint(): string {
+        if (EnigmaMutation.getReqs() === null) {
+            return 'The Enigma Berry requirements are not available yet.';
+        }
         const hints = [];
         const unlocked = App.game.farming.unlockedBerries[this.mutatedBerry]();
         this.hintsSeen.forEach((hintSeen, idx) => {
