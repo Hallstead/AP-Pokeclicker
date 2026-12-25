@@ -25,34 +25,40 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
     time: int = 30
 
     def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
-        dependencies = set()
+        key = (self.attack, self.region, self.time)
+        if key in world.attack_rule_cache:
+            return world.attack_rule_cache[key]
 
-        # All Pokemon and badges affect the attack calculation.
-        for group in ("Pokemon", "Badges", f"{self.region} Pokemon"):
-            dependencies.update(world.item_name_groups.get(group, ()))
+        if self.region not in world.attack_dependency_cache:
+            dependencies = set()
 
-        # Region unlocks affect the regional attack multiplier.
-        dependencies.update([
-            "Kanto", "Johto", "Hoenn", "Sinnoh",
-            "Unova", "Kalos", "Alola", "Galar",
-        ])
+            # All Pokemon and badges affect the attack calculation.
+            for group in ("Pokemon", "Badges", f"{self.region} Pokemon"):
+                dependencies.update(world.item_name_groups.get(group, ()))
 
-        # Click attack modifiers and clicker upgrades.
-        dependencies.update([
-            "Shiny-Charmer Code",
-            "Rocky Helmet",
-            "Black Flute",
-            "X Click",
-            "Enhanced Auto Clicker Script",
-            "Progressive Auto Clicker Script",
-            "Mystery Egg",
-        ])
+            # Region unlocks affect the regional attack multiplier.
+            dependencies.update([
+                "Kanto", "Johto", "Hoenn", "Sinnoh",
+                "Unova", "Kalos", "Alola", "Galar",
+            ])
 
-        return self.Resolved(
+            # Click attack modifiers and clicker upgrades.
+            dependencies.update([
+                "Shiny-Charmer Code",
+                "Rocky Helmet",
+                "Black Flute",
+                "X Click",
+                "Enhanced Auto Clicker Script",
+                "Progressive Auto Clicker Script",
+                "Mystery Egg",
+            ])
+            world.attack_dependency_cache[self.region] = tuple(sorted(dependencies))
+
+        resolved = self.Resolved(
             attack=self.attack,
             region=self.region,
             time=self.time,
-            dependency_items=tuple(sorted(dependencies)),
+            dependency_items=world.attack_dependency_cache[self.region],
             regional_attack_debuff=world.options.regional_attack_debuff.value,
             no_click_attack=world.options.no_click_attack.value,
             no_oak_items=world.options.no_oak_items.value,
@@ -63,6 +69,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             player=world.player,
             caching_enabled=world.rule_caching_enabled,
         )
+        world.attack_rule_cache[key] = resolved
+        return resolved
 
     class Resolved(Rule.Resolved):
         attack: int
@@ -186,6 +194,15 @@ class DungeonAttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
     region: str = "Kanto"
 
     def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        key = (
+            self.minion_attack,
+            self.special_boss_attack,
+            self.complete_dungeon,
+            self.region,
+        )
+        if key in world.dungeon_attack_rule_cache:
+            return world.dungeon_attack_rule_cache[key]
+
         boss_attack = 0
 
         if self.complete_dungeon:
@@ -209,7 +226,9 @@ class DungeonAttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             60
         )
 
-        return rule.resolve(world)
+        resolved = rule.resolve(world)
+        world.dungeon_attack_rule_cache[key] = resolved
+        return resolved
 
 
 def has_attack(attack: int, region: str = "Kanto", time: int = 60):

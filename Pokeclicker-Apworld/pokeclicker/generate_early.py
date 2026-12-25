@@ -19,6 +19,9 @@ def generate_early(world):
     world.location_id_to_alias = {}
     world.berry_rule_cache: dict[str, Rule.Resolved] = {}
     world.wanderer_rule_cache: dict[tuple[str, ...], Rule.Resolved] = {}
+    world.attack_rule_cache: dict[tuple[int, str, int], Rule.Resolved] = {}
+    world.dungeon_attack_rule_cache: dict[tuple[int, int, bool, str], Rule.Resolved] = {}
+    world.attack_dependency_cache: dict[str, tuple[str, ...]] = {}
 
     if "pirate_treasure_map_dungeon" in slot_data:
         world.pirate_treasure_map_dungeon = slot_data["pirate_treasure_map_dungeon"]

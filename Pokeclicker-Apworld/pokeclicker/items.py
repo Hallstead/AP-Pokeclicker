@@ -1141,6 +1141,28 @@ def debug(world: PokeclickerWorld):
 
     print(f"Pokémon location/item difference: {len(pokemon_locations) - len(pokemon_items):+d}")
 
+def _evolution_predecessor_forbids(world: PokeclickerWorld) -> dict[str, set[str]]:
+    from .pokemon_data import POKEMON_RULES
+
+    forbids: dict[str, set[str]] = {}
+    for location_name, location in world.location_data.items():
+        if "Pokemon Locations" not in location.groups or not location.original_item:
+            continue
+
+        pokemon = POKEMON_RULES.get(location.original_item)
+        if pokemon is None:
+            continue
+
+        predecessors = set()
+        for evolution in pokemon.get("evolution", ()):
+            predecessor = evolution.get("prev")
+            if isinstance(predecessor, str) and predecessor in world.item_table:
+                predecessors.add(predecessor)
+        if predecessors:
+            forbids[location_name] = predecessors
+
+    return forbids
+
 def pre_place_items(world):
     def _as_list(value):
         if value is None:
@@ -1149,25 +1171,31 @@ def pre_place_items(world):
             return value
         return [value]
 
+    evolution_predecessor_forbids = _evolution_predecessor_forbids(world)
+
     # Handle item forbidding
     manual_locations_with_forbid = {name: location for name, location in world.location_data.items() if location.dont_place_item or location.dont_place_item_category}
-    locations_with_forbid = [l for l in world.multiworld.get_unfilled_locations(player=world.player) if l.name in manual_locations_with_forbid.keys()]
+    locations_with_forbid = [
+        location
+        for location in world.multiworld.get_unfilled_locations(player=world.player)
+        if location.name in manual_locations_with_forbid or location.name in evolution_predecessor_forbids
+    ]
     for location in locations_with_forbid:
-        manual_location = manual_locations_with_forbid[location.name]
-        forbidden_item_names = []
+        manual_location = manual_locations_with_forbid.get(location.name)
+        forbidden_item_names = set(evolution_predecessor_forbids.get(location.name, ()))
 
-        if manual_location.dont_place_item:
-            forbidden_item_names.extend([i for i in world.item_table.keys() if i in manual_location.dont_place_item])
+        if manual_location and manual_location.dont_place_item:
+            forbidden_item_names.update(i for i in world.item_table.keys() if i in manual_location.dont_place_item)
 
-        if manual_location.dont_place_item_category:
-            forbidden_item_names.extend([
+        if manual_location and manual_location.dont_place_item_category:
+            forbidden_item_names.update(
                 item_name
                 for item_name, item_data in world.item_table.items()
                 if set(item_data.groups).intersection(manual_location.dont_place_item_category)
-            ])
+            )
 
         if forbidden_item_names:
-            forbid_items_for_player(location, set(forbidden_item_names), world.player)
+            forbid_items_for_player(location, forbidden_item_names, world.player)
 
     # Handle specific item placements using fill_restrictive
     manual_locations_with_placements = {name: location for name, location in world.location_data.items() if location.place_item or location.place_item_category}
@@ -1176,7 +1204,7 @@ def pre_place_items(world):
         location_data = manual_locations_with_placements[location.name]
         eligible_items = []
         eligible_item_names = []
-        forbidden_item_names = []
+        forbidden_item_names = list(evolution_predecessor_forbids.get(location.name, ()))
         place_messages = []
         forbid_messages = []
 
