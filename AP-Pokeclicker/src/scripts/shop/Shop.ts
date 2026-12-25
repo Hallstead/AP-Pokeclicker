@@ -1,6 +1,42 @@
 ///<reference path="../towns/TownContent.ts"/>
 
 class Shop extends TownContent {
+    private itemAppearances = new Map<Item, { image: string, displayName?: string, description?: string }>();
+
+    public makeAPItem(item: Item): void {
+        this.setItemAppearance(item, 'assets/images/keyitems/AP_logo.png', 'AP Item', 'Buy this to check the AP location associated with this purchase.');
+    }
+
+    public setItemAppearance(item: Item, image: string, displayName?: string, description?: string): void {
+        this.itemAppearances.set(item, { image, displayName, description });
+    }
+
+    public itemImage(item: Item): string {
+        return this.itemAppearances.get(item)?.image ?? item.image;
+    }
+
+    public itemDisplayName(item: Item): string {
+        return this.itemAppearances.get(item)?.displayName ?? item.displayName;
+    }
+
+    public itemTooltip(item: Item): string {
+        if (this.itemAppearances.get(item)?.displayName === undefined) {
+            return item.shopTooltip;
+        }
+        if (!this.itemAppearances.get(item)?.description && !item.description && !item.showBagAmount()) {
+            return '';
+        }
+        let tooltip = `<u>${this.itemDisplayName(item)}:</u>`;
+        const description = this.itemAppearances.get(item)?.description ?? item.description;
+        if (description) {
+            tooltip += `<br/>${description}`;
+        }
+        if (item.showBagAmount()) {
+            tooltip += `<br/><br/>In Bag: ${item.getBagAmount().toLocaleString('en-US')}`;
+        }
+        return tooltip;
+    }
+
     public cssClass() {
         return 'btn btn-secondary';
     }
@@ -18,12 +54,15 @@ class Shop extends TownContent {
 
         for (const item of this.items) {
             chain = chain.then(() =>
-                (window as any).scoutShopItem(item)
+                (window as any).scoutShopItem(item, this.itemAppearances.get(item)?.displayName !== undefined)
                     .then((name: string) => {
                         if (name) {
-                            //console.log('Changing name');
-                            item.displayName = name;
-                            //console.log(item.displayName);
+                            const appearance = this.itemAppearances.get(item);
+                            if (appearance) {
+                                appearance.displayName = name;
+                            } else {
+                                item.displayName = name;
+                            }
                         }
                     })
             );

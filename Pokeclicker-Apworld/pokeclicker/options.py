@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, OptionGroup, PerGameCommonOptions, StartInventoryPool, Range, Toggle, TextChoice
+from Options import Choice, OptionGroup, OptionSet, PerGameCommonOptions, StartInventoryPool, Range, Toggle, TextChoice
 
 # In this file, we define the options the player can pick.
 # The most common types of options are Toggle, Range and Choice.
@@ -28,7 +28,6 @@ class Goal(Choice):
     option_travel_to_hoenn = 1
 
     default = option_travel_to_hoenn
-
 
 class Dexsanity(Choice):
     """
@@ -88,12 +87,48 @@ class IncludeScriptsAsItems(Toggle):
     display_name = "Include QoL Scripts in the Itempool"
     default = False
 
+class DisableScriptsByName(OptionSet):
+    """
+    Disable the named QoL scripts, including their progressive variants.
+    Disabled scripts are neither placed in the item pool nor given at the start.
+    Disabling scripts required by logic may make locations unreachable.
+    Script names:
+    - Auto Battle Items Script
+    - Catch Filter Fantasia Script
+    - Enhanced Auto Clicker Script
+    - Enhanced Auto Hatchery Script
+    - Enhanced Auto Mine Script
+    - Simple Auto Farmer Script
+    - Auto Quest Completer Script
+    - Auto Safari Zone Script
+    - Catch Speed Adjuster Script
+    - Infinite Seasonal Events Script
+    - Oak Items Unlimited Script
+    - Simple Weather Changer Script
+    """
+    display_name = "Disable Scripts by Name"
+    default = []
+    valid_keys = [
+        "Auto Battle Items Script",
+        "Catch Filter Fantasia Script",
+        "Enhanced Auto Clicker Script",
+        "Enhanced Auto Hatchery Script",
+        "Enhanced Auto Mine Script",
+        "Simple Auto Farmer Script",
+        "Auto Quest Completer Script",
+        "Auto Safari Zone Script",
+        "Catch Speed Adjuster Script",
+        "Infinite Seasonal Events Script",
+        "Oak Items Unlimited Script",
+        "Simple Weather Changer Script",
+    ]
+
 class ProgressiveAutoClicker(Toggle):
     """
     Should the Auto Clicker speed be progressive?
-    With this enabled, The first Enhanced Auto Clicker unlocks the Auto Clicker script,
-    and each Enhanced Auto Clicker you find after will increase your clicks/second
-    by 20 to a maximum of 100.
+    With this enabled, The first Progressive Auto Clicker Script unlocks the Auto Clicker script,
+    and each Progressive Auto Clicker Script you find after will increase your clicks/second
+    by the Auto Clicker Interval Size to a maximum of Auto Clicker Interval Size * Auto Clicker Number of Intervals.
     This does nothing if use_scripts is false.
     """
     display_name = "Progressive Auto Clicker"
@@ -101,7 +136,7 @@ class ProgressiveAutoClicker(Toggle):
 
 class AutoClickerIntervalSize(Range):
     """
-    Sets the interval size for the Auto Clicker.
+    Sets the interval size for the Auto Clicker Script.
     This determines how many clicks/second each "Progressive Auto Clicker Script" increases.
     """
     display_name = "Auto Clicker Interval Size"
@@ -112,7 +147,7 @@ class AutoClickerIntervalSize(Range):
 
 class AutoClickerNumIntervals(Range):
     """
-    Sets the number of intervals for the Auto Clicker Slider.
+    Sets the number of intervals for the Auto Clicker Script Slider.
     This also determines how many Progressive Auto Clicker Script items are included in the pool.
     This, combined with the Auto Clicker Interval Size, determines the max click speed for the Auto Clicker Script.
         Max Click Speed = interval_size * num_intervals
@@ -180,6 +215,72 @@ class Mapsanity(Choice):
     option_full = 2
     default = option_none
 
+class OakItemLevelSanity(Toggle):
+    """
+    Should Oak Item level purchases be included in the location pool?
+    """
+    display_name = "Oak Item Level Locations"
+    default = False
+
+class ShinyCharmIncluded(Toggle):
+    """
+    Does that include the Shiny Charm level Locations?
+    This does nothing if Oak Item Level locations are disabled.
+    """
+    display_name = "Include a Shiny Charm in the Pool"
+    default = False
+
+class HatcheryNeededForShinyCharm(Toggle):
+    """
+    Should the Hatchery be logically required for Shiny Charm level locations?
+    This does nothing if Oak Item Level locations or Shiny Charm level locations are disabled.
+    """
+    display_name = "Require the Hatchery for Shiny Charm Levels"
+    default = False
+
+class QuestlineSanity(Choice):
+    """
+    Should questlines be included in the location pool?
+    """
+    display_name = "Questline Locations"
+    option_none = 0
+    option_questline_steps = 1
+    option_complete_questlines = 2
+    option_both = 3
+    default = option_none
+
+class BerrySanity(Toggle):
+    """
+    With this enabled, finding new berries sends a location, and berry unlock items are added to
+        the pool. You will be able to collect berries as you find them, but you will not be able
+        to plant them until they are unlocked.
+    """
+    display_name = "Berry Sanity"
+    default = False
+
+class BerryMutationsIncluded(Toggle):
+    """
+    Should berry mutations be expecited in logic as a way to get berries?
+    This does nothing if Berry Items are disabled.
+    """
+    display_name = "Include Berry Mutations as a Way to get Berries"
+    default = False
+
+class BerryGenerations(Choice):
+    """
+    Which generations of berries should be included?
+    Assume generations beneath the selected generation are included as well.
+    This does nothing if Berry Items are disabled.
+    """
+    display_name = "Berry Generations to Include"
+    option_first_gen_berries = 1
+    option_second_gen_berries = 2
+    option_third_gen_berries = 3
+    option_fourth_gen_berries = 4
+    option_all = 5
+    default = option_second_gen_berries
+
+
 class StartingSafariLevel(Range):
     """
     Sets the starting level for the Safari Zone.
@@ -198,15 +299,32 @@ class StartingUndergroundLevel(Range):
     range_end = 60
     default = 0
 
-class RoamingEncounterMultiplier(Range):
+class RoamingEncounterMultiplierStartingValue(Range):
     """
-    Sets the multiplier for roaming encounter rates on the boosted route.
+    The starting value for the Roaming Encounter Chance multiplier.
+    If this and the ending value are the same, there will be no progressive items for this multiplier.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    Higher values make roaming Pokemon appear more frequently on that route.
+        If the multiplier is set to 137, roaming pokemon will appear roughly 5-10% of encounters,
+            depending on where the boosted route is.
+        To activate this multipier in a given region, talk to that region's Roamer NPC after defeating the champion.
+    """
+    display_name = "Roaming Encounter Chance Multiplier Starting Value"
+    range_start = 1
+    range_end = 150
+    default = 2
+
+class RoamingEncounterMultiplierEndingValue(Range):
+    """
+    The ending value for the Roaming Encounter Chance multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     Higher values make roaming Pokemon appear more frequently on that route.
     If the multiplier is set to 137, roaming pokemon will appear roughly 5-10% of encounters,
         depending on where the boosted route is.
     To activate this multipier in a given region, talk to that region's Roamer NPC after defeating the champion.
     """
-    display_name = "Roaming Encounter Chance Multiplier"
+    display_name = "Roaming Encounter Chance Multiplier Ending Value"
     range_start = 1
     range_end = 150
     default = 2
@@ -221,83 +339,220 @@ class RoamingEncounterMultiplierRoute(Toggle):
     display_name = "Roaming Encounter Chance Multiplier Only For Boosted Route"
     default = True
 
-class PokedollarMultiplier(Range):
+class PokedollarMultiplierStartingValue(Range):
     """
     A multiplier for the amount of Pokedollars earned from all sources.
     """
-    display_name = "Pokedollar Multiplier"
+    display_name = "Pokedollar Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class DungeonTokenMultiplier(Range):
+class PokedollarMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of Dungeon Tokens earned from all sources.
+    The ending value for the Pokedollar multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Dungeon Token Multiplier"
+    display_name = "Pokedollar Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class DungeonTokenMultiplierStartingValue(Range):
+    """
+    The starting value for the Dungeon Token multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Dungeon Token Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class DungeonTokenMultiplierEndingValue(Range):
+    """
+    The ending value for the Dungeon Token multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Dungeon Token Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
     
-class QuestPointMultiplier(Range):
+class QuestPointMultiplierStartingValue(Range):
     """
-    A multiplier for the amount of Quest Points earned from all sources.
+    The starting value for the Quest Point multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Quest Point Multiplier"
+    display_name = "Quest Point Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class DiamondMultiplier(Range):
+class QuestPointMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of Diamonds earned from all sources.
+    The ending value for the Quest Point multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Diamond Multiplier"
+    display_name = "Quest Point Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class FarmPointMultiplier(Range):
+class DiamondMultiplierStartingValue(Range):
     """
-    A multiplier for the amount of Farm Points earned from all sources.
+    The starting value for the Diamond multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Farm Point Multiplier"
+    display_name = "Diamond Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class BattlePointMultiplier(Range):
+class DiamondMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of Battle Points earned from all sources.
+    The ending value for the Diamond multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Battle Point Multiplier"
+    display_name = "Diamond Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class ContestTokenMultiplier(Range):
+class FarmPointMultiplierStartingValue(Range):
     """
-    A multiplier for the amount of Contest Tokens earned from all sources.
+    The starting value for the Farm Point multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Contest Token Multiplier"
+    display_name = "Farm Point Multiplier Starting Value"
     range_start = 1
     range_end = 10
     default = 1
 
-class ExpMultiplier(Range):
+class FarmPointMultiplierEndingValue(Range):
     """
-    A multiplier for the amount of exp earned from battles.
+    The ending value for the Farm Point multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Exp Multiplier"
+    display_name = "Farm Point Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class BattlePointMultiplierStartingValue(Range):
+    """
+    The starting value for the Battle Point multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Battle Point Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class BattlePointMultiplierEndingValue(Range):
+    """
+    The ending value for the Battle Point multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Battle Point Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ContestTokenMultiplierStartingValue(Range):
+    """
+    The starting value for the Contest Token multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Contest Token Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ContestTokenMultiplierEndingValue(Range):
+    """
+    The ending value for the Contest Token multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Contest Token Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ExpMultiplierStartingValue(Range):
+    """
+    The starting value for the Exp multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Exp Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class ExpMultiplierEndingValue(Range):
+    """
+    The ending value for the Exp multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Exp Multiplier Ending Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class EggStepMultiplierStartingValue(Range):
+    """
+    The starting value for the Egg Step multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Egg Step Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class EggStepMultiplierEndingValue(Range):
+    """
+    The ending value for the Egg Step multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Egg Step Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
     
-class WandererAppearanceMultiplier(Range):
+class WandererAppearanceMultiplierStartingValue(Range):
     """
-    A multiplier for the chance a Wanderer has to appear in the farm.
+    The starting value for the Wanderer Appearance multiplier.
+    If this and the ending value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
     """
-    display_name = "Wanderer Appearance Multiplier"
+    display_name = "Wanderer Appearance Multiplier Starting Value"
+    range_start = 1
+    range_end = 10
+    default = 1
+
+class WandererAppearanceMultiplierEndingValue(Range):
+    """
+    The ending value for the Wanderer Appearance multiplier.
+    If this and the starting value are the same, the multiplier will not change during play.
+    If the ending value is higher, each step adds a Progressive item that increases the multiplier by 1. If it is lower, each step adds a Regressive item that decreases it by 1.
+    """
+    display_name = "Wanderer Appearance Multiplier Ending Value"
     range_start = 1
     range_end = 10
     default = 1
@@ -311,6 +566,16 @@ class WandererBaseCatchRate(Range):
     range_start = 0
     range_end = 100
     default = 0
+
+class PlotsNeededToWander(Range):
+    """
+    Sets the minimum number of farm plots logically needed for a Wandering pokemon to be in logic.
+    """
+    display_name = "Plots Needed For Wandering Pokemon to be in Logic"
+    range_start = 1
+    range_end = 25
+    default = 1
+
 
 class StarterLogic(Toggle):
     """
@@ -377,11 +642,43 @@ class SafariZoneLogic(Toggle):
 class WanderersInLogic(Toggle):
     """
     Are Wanderers considered in logic for obtaining Pokemon?
-    This will remove wandering in the farm from logic. It does not remove those Pokemon from the pool.
-    **At this time wanderers are not implemented in logic and this option has no effect.**
+    This will remove wandering in the farm from logic.
+    It does not remove those Pokemon from the pool, unless wandering is the only way to get that pokemon.
     """
     display_name = "Include Farm Wandering Logic"
     default = False
+
+class SelfBreedingInLogic(Toggle):
+    """
+    Should a Pokemon be expected to breed in the Hatchery to count the catch?
+    """
+    display_name = "Include Breeding for Self-Capture Logic"
+    default = False
+
+class PokeballsAutoCatch(Toggle):
+    """
+    Should Pokeballs have 100% catch rate?
+    In essence they would function as Master Balls.
+    """
+    display_name = "Pokeballs Have 100% Catch Rate"
+    default = False
+
+class GemUpgradeSanity(Toggle):
+    """
+    Gem Upgrades are added as locations.
+    This does nothing if the No Gem Upgrades Challenge is active.
+    """
+    display_name = "Gem Upgrade Locations"
+    default = False
+
+class GemLevelsIncluded(Range):
+    """
+    The number of levels of each type's Gem Upgrade to include as locations.
+    """
+    display_name = "Gem Upgrade Levels to Include"
+    range_start = 1
+    range_end = 10
+    default = 10
 
 class RegionalAttackDebuff(Toggle):
     """
@@ -472,6 +769,7 @@ class PokeclickerOptions(PerGameCommonOptions):
     badge_randomization: BadgeRandomization
     use_scripts: UseScripts
     include_scripts_as_items: IncludeScriptsAsItems
+    disable_scripts_by_name: DisableScriptsByName
     progressive_autoclicker: ProgressiveAutoClicker
     auto_clicker_interval_size: AutoClickerIntervalSize
     auto_clicker_num_intervals: AutoClickerNumIntervals
@@ -480,20 +778,41 @@ class PokeclickerOptions(PerGameCommonOptions):
     include_codes_as_items: IncludeCodesAsItems
     include_palaeontologist_token: IncludePalaeontologistToken
     include_black_glasses: IncludeBlackGlasses
+    oak_item_level_sanity: OakItemLevelSanity
+    shiny_charm_included: ShinyCharmIncluded
+    hatchery_needed_for_shiny_charm: HatcheryNeededForShinyCharm
+    questline_sanity: QuestlineSanity
+    berry_sanity: BerrySanity
+    berry_mutations_included: BerryMutationsIncluded
+    berry_generations: BerryGenerations
     starting_safari_level: StartingSafariLevel
     starting_underground_level: StartingUndergroundLevel
-    roaming_encounter_multiplier: RoamingEncounterMultiplier
+
+    roaming_encounter_multiplier_starting_value: RoamingEncounterMultiplierStartingValue
+    roaming_encounter_multiplier_ending_value: RoamingEncounterMultiplierEndingValue
     roaming_encounter_multiplier_route: RoamingEncounterMultiplierRoute
-    pokedollar_multiplier: PokedollarMultiplier
-    dungeon_token_multiplier: DungeonTokenMultiplier
-    quest_point_multiplier: QuestPointMultiplier
-    diamond_multiplier: DiamondMultiplier
-    farm_point_multiplier: FarmPointMultiplier
-    contest_token_multiplier: ContestTokenMultiplier
-    # battle_point_multiplier: BattlePointMultiplier
-    exp_multiplier: ExpMultiplier
-    # wanderer_appearance_multiplier: WandererAppearanceMultiplier
-    # wanderer_base_catch_rate: WandererBaseCatchRate
+    pokedollar_multiplier_starting_value: PokedollarMultiplierStartingValue
+    pokedollar_multiplier_ending_value: PokedollarMultiplierEndingValue
+    dungeon_token_multiplier_starting_value: DungeonTokenMultiplierStartingValue
+    dungeon_token_multiplier_ending_value: DungeonTokenMultiplierEndingValue
+    quest_point_multiplier_starting_value: QuestPointMultiplierStartingValue
+    quest_point_multiplier_ending_value: QuestPointMultiplierEndingValue
+    diamond_multiplier_starting_value: DiamondMultiplierStartingValue
+    diamond_multiplier_ending_value: DiamondMultiplierEndingValue
+    farm_point_multiplier_starting_value: FarmPointMultiplierStartingValue
+    farm_point_multiplier_ending_value: FarmPointMultiplierEndingValue
+    contest_token_multiplier_starting_value: ContestTokenMultiplierStartingValue
+    contest_token_multiplier_ending_value: ContestTokenMultiplierEndingValue
+    # battle_point_multiplier_starting_value: BattlePointMultiplierStartingValue
+    # battle_point_multiplier_ending_value: BattlePointMultiplierEndingValue
+    exp_multiplier_starting_value: ExpMultiplierStartingValue
+    exp_multiplier_ending_value: ExpMultiplierEndingValue
+    egg_step_multiplier_starting_value: EggStepMultiplierStartingValue
+    egg_step_multiplier_ending_value: EggStepMultiplierEndingValue
+    wanderer_appearance_multiplier_starting_value: WandererAppearanceMultiplierStartingValue
+    wanderer_appearance_multiplier_ending_value: WandererAppearanceMultiplierEndingValue
+    wanderer_base_catch_rate: WandererBaseCatchRate
+
     starter_logic: StarterLogic
     early_town_map: EarlyTownMap
     early_dungeon_ticket: EarlyDungeonTicket
@@ -501,7 +820,13 @@ class PokeclickerOptions(PerGameCommonOptions):
     clicks_per_second: ClicksPerSecond
     dungeon_logic: DungeonLogic
     safari_zone_logic: SafariZoneLogic
-    # wanderers_in_logic: WanderersInLogic
+    wanderers_in_logic: WanderersInLogic
+    plots_needed_to_wander: PlotsNeededToWander
+    self_breeding_in_logic: SelfBreedingInLogic
+    pokeballs_auto_catch: PokeballsAutoCatch
+    gem_upgrade_sanity: GemUpgradeSanity
+    gem_upgrade_levels_included: GemLevelsIncluded
+
     regional_attack_debuff: RegionalAttackDebuff
     require_complete_pokedex: RequireCompletePokedex
     no_click_attack: NoClickAttack
@@ -518,16 +843,48 @@ class PokeclickerOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Game Options",
-        [Goal, Dexsanity, IncludeAltPokemon, BadgeRandomization, UseScripts, IncludeScriptsAsItems, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, IncludeSeasonalEvents, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, StartingSafariLevel, StartingUndergroundLevel],
+        [Goal, BadgeRandomization, IncludeSeasonalEvents, StartingUndergroundLevel, StartingSafariLevel],
+    ),
+    OptionGroup(
+        "QoL Script Settings",
+        [UseScripts, IncludeScriptsAsItems, DisableScriptsByName, ProgressiveAutoClicker, AutoClickerIntervalSize, AutoClickerNumIntervals, ProgressiveAutoSafariZone, SafariZoneLogic],
+    ),
+    OptionGroup(
+        "Dexsanity Options",
+        [Dexsanity, IncludeAltPokemon],
+    ),
+    OptionGroup(
+        "Oak Item Level Sanity Options",
+        [OakItemLevelSanity, ShinyCharmIncluded, HatcheryNeededForShinyCharm],
+    ),
+    OptionGroup(
+        "QuestlineSanity Options",
+        [QuestlineSanity],
+    ),
+    OptionGroup(
+        "BerrySanity Options",
+        [BerrySanity, BerryMutationsIncluded, BerryGenerations],
+    ),
+    OptionGroup(
+        "Farm Wanderer Options",
+        [WanderersInLogic, WandererAppearanceMultiplierStartingValue, WandererAppearanceMultiplierEndingValue, WandererBaseCatchRate, PlotsNeededToWander],
+    ),
+    OptionGroup(
+        "GemSanity Options",
+        [GemUpgradeSanity, GemLevelsIncluded],
     ),
     OptionGroup(
         "Multiplier Options",
-        [PokedollarMultiplier, DungeonTokenMultiplier, QuestPointMultiplier, DiamondMultiplier, FarmPointMultiplier, ContestTokenMultiplier, ExpMultiplier, RoamingEncounterMultiplier, RoamingEncounterMultiplierRoute],
+        [PokedollarMultiplierStartingValue, PokedollarMultiplierEndingValue, DungeonTokenMultiplierStartingValue, DungeonTokenMultiplierEndingValue, QuestPointMultiplierStartingValue, QuestPointMultiplierEndingValue, DiamondMultiplierStartingValue, DiamondMultiplierEndingValue, FarmPointMultiplierStartingValue, FarmPointMultiplierEndingValue, ContestTokenMultiplierStartingValue, ContestTokenMultiplierEndingValue, ExpMultiplierStartingValue, ExpMultiplierEndingValue, EggStepMultiplierStartingValue, EggStepMultiplierEndingValue, RoamingEncounterMultiplierStartingValue, RoamingEncounterMultiplierEndingValue, RoamingEncounterMultiplierRoute],
         # [WandererAppearanceMultiplier, WandererBaseCatchRate],
     ),
     OptionGroup(
-        "Logic Options",
-        [StarterLogic, EarlyTownMap, EarlyDungeonTicket, MysteryEggInLogic, ClicksPerSecond, DungeonLogic, SafariZoneLogic],
+        "Item Options",
+        [EarlyTownMap, EarlyDungeonTicket, IncludeCodesAsItems, IncludePalaeontologistToken, IncludeBlackGlasses, PokeballsAutoCatch]
+    ),
+    OptionGroup(
+        "Other Logic Options",
+        [StarterLogic, MysteryEggInLogic, SelfBreedingInLogic, ClicksPerSecond, DungeonLogic],
     ),
     OptionGroup(
         "Challenges",

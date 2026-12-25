@@ -354,7 +354,7 @@ export type TmpPartyType = {
     calculateClickAttack: (useItem?: boolean) => number;
     infectFirstUninfectedPokemon: () => void;
     alreadyReceivedByName(pokemon: string): boolean;
-    receivePokemonById(id: number, arg1: boolean, arg2: boolean): void;
+    receivePokemonById(id: number, shiny?: boolean, gender?: GameConstants.BattlePokemonGender, shadow?: GameConstants.ShadowStatus): void;
     alreadyReceived(id: number): boolean;
 };
 

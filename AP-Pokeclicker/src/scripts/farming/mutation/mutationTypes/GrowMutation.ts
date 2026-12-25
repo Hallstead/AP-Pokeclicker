@@ -36,7 +36,11 @@ abstract class GrowMutation extends Mutation {
         plot.berry = this.mutatedBerry;
         plot.age = 0;
         plot.notifications = [];
-        App.game.farming.unlockBerry(this.mutatedBerry);
+        if ((window as any).APFlags?.options?.berry_sanity && (window as any).APFlags?.allLocations.includes(this.mutatedBerry + 114001)) {
+            (window as any).sendLocationCheck(this.mutatedBerry + 114001);
+        } else {
+            App.game.farming.unlockBerry(this.mutatedBerry);
+        }
     }
 
 }

@@ -98,8 +98,11 @@ export default class Gems implements Feature {
         effectNum: TypeEffectiveness,
     ): void {
         if (this.canBuyGemUpgrade(typeNum, effectNum)) {
+            if ((window as any).APFlags?.options?.gem_upgrade_sanity) {
+                (window as any).sendLocationCheck(this.getGemUpgrade(typeNum, effectNum) * this.gemWallet.length * Gems.nEffects + (typeNum * Gems.nEffects + effectNum) + 645001);
+            }
             this.gainGems(-this.getGemUpgradeCost(typeNum, effectNum), typeNum);
-            GameHelper.incrementObservable(this.gemUpgrades[typeNum * Gems.nEffects + effectNum]);
+            GameHelper.incrementObservable(this.gemUpgrades[typeNum * Gems.nEffects + effectNum]);            
         }
     }
 

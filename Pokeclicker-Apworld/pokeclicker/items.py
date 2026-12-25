@@ -57,14 +57,14 @@ item_table = {
     # Scripts
     "Auto Battle Items Script": ItemData(201, ItemClassification.useful, ['Scripts']),
     "Catch Filter Fantasia Script": ItemData(202, ItemClassification.useful, ['Scripts']),
-    "Enhanced Auto Clicker Script": ItemData(203, ItemClassification.useful, ['Scripts', 'Not Progressive Auto Clicker']),
-    "Progressive Auto Clicker Script": ItemData(204, ItemClassification.useful, ['Scripts', 'Progressive Auto Clicker'], 5),
+    "Enhanced Auto Clicker Script": ItemData(203, ItemClassification.progression, ['Scripts', 'Not Progressive Auto Clicker']),
+    "Progressive Auto Clicker Script": ItemData(204, ItemClassification.progression, ['Scripts', 'Progressive Auto Clicker'], 5),
     "Enhanced Auto Hatchery Script": ItemData(205, ItemClassification.useful, ['Scripts']),
     "Enhanced Auto Mine Script": ItemData(206, ItemClassification.progression, ['Scripts']),
     "Simple Auto Farmer Script": ItemData(207, ItemClassification.useful, ['Scripts']),
     "Auto Quest Completer Script": ItemData(208, ItemClassification.useful, ['Scripts']),
     "Auto Safari Zone Script": ItemData(209, ItemClassification.progression, ['Scripts', 'Not Progressive Safari Zone']),
-    "Auto Safari Zone Script (Progressive Fast Animations)": ItemData(210, ItemClassification.progression, ['Scripts', 'Progressive Safari Zone'], 5),
+    "Progressive Auto Safari Zone Script": ItemData(210, ItemClassification.progression, ['Scripts', 'Progressive Safari Zone'], 5),
     "Catch Speed Adjuster Script": ItemData(211, ItemClassification.useful, ['Scripts']),
     "Infinite Seasonal Events Script": ItemData(212, ItemClassification.progression, ['Scripts', 'Seasonal Events']),
     "Oak Items Unlimited Script": ItemData(213, ItemClassification.useful, ['Scripts']),
@@ -105,6 +105,26 @@ item_table = {
     "Primary Egg Slot": ItemData(503, ItemClassification.useful, ['Extra Slots', 'Not Implemented']),
     "Palaeontologist Token": ItemData(504, ItemClassification.progression, ['Palaeontologist']),
     "Black Glasses": ItemData(505, ItemClassification.progression, ['Squirtle Squad', 'Johto']),
+    "Progressive Roaming Encounter Multiplier": ItemData(506, ItemClassification.useful, ['Progressive Roaming Encounter Multiplier']),
+    "Trap: Regressive Roaming Encounter Multiplier": ItemData(507, ItemClassification.trap, ['Regressive Roaming Encounter Multiplier']),
+    "Progressive Pokedollar Multiplier": ItemData(508, ItemClassification.useful, ['Progressive Pokedollar Multiplier']),
+    "Trap: Regressive Pokedollar Multiplier": ItemData(509, ItemClassification.trap, ['Regressive Pokedollar Multiplier']),
+    "Progressive Dungeon Token Multiplier": ItemData(510, ItemClassification.useful, ['Progressive Dungeon Token Multiplier']),
+    "Trap: Regressive Dungeon Token Multiplier": ItemData(511, ItemClassification.trap, ['Regressive Dungeon Token Multiplier']),
+    "Progressive Quest Point Multiplier": ItemData(512, ItemClassification.useful, ['Progressive Quest Point Multiplier']),
+    "Trap: Regressive Quest Point Multiplier": ItemData(513, ItemClassification.trap, ['Regressive Quest Point Multiplier']),
+    "Progressive Diamond Multiplier": ItemData(514, ItemClassification.useful, ['Progressive Diamond Multiplier']),
+    "Trap: Regressive Diamond Multiplier": ItemData(515, ItemClassification.trap, ['Regressive Diamond Multiplier']),
+    "Progressive Farm Point Multiplier": ItemData(516, ItemClassification.useful, ['Progressive Farm Point Multiplier']),
+    "Trap: Regressive Farm Point Multiplier": ItemData(517, ItemClassification.trap, ['Regressive Farm Point Multiplier']),
+    "Progressive Contest Token Multiplier": ItemData(518, ItemClassification.useful, ['Progressive Contest Token Multiplier']),
+    "Trap: Regressive Contest Token Multiplier": ItemData(519, ItemClassification.trap, ['Regressive Contest Token Multiplier']),
+    "Progressive Exp Multiplier": ItemData(520, ItemClassification.useful, ['Progressive Exp Multiplier']),
+    "Trap: Regressive Exp Multiplier": ItemData(521, ItemClassification.trap, ['Regressive Exp Multiplier']),
+    "Progressive Egg Step Multiplier": ItemData(522, ItemClassification.useful, ['Progressive Egg Step Multiplier']),
+    "Trap: Regressive Egg Step Multiplier": ItemData(523, ItemClassification.trap, ['Regressive Egg Step Multiplier']),
+    "Progressive Wanderer Appearance Multiplier": ItemData(524, ItemClassification.useful, ['Progressive Wanderer Appearance Multiplier']),
+    "Trap: Regressive Wanderer Appearance Multiplier": ItemData(525, ItemClassification.trap, ['Regressive Wanderer Appearance Multiplier']),
 
     # Base Pokemon
     "Bulbasaur": ItemData(2001, ItemClassification.progression, ['Pokemon', 'Base Pokemon', 'Kanto Pokemon', 'Kanto Base Pokemon']),
@@ -416,7 +436,7 @@ item_table = {
     "Pikachu (Gengar)": ItemData(7512, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented']),
     "Let's Go Pikachu": ItemData(7513, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Roaming Pokemon', 'Seasonal Events', "Let's Go"]),
     "Pinkan Pikachu": ItemData(7514, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Not Implemented']),
-    "Detective Pikachu": ItemData(7515, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Wanderer', 'Not Implemented']),
+    "Detective Pikachu": ItemData(7515, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Wanderer', "Fifth Gen Berry Pokemon", 'Not Implemented']),
     "Pikachu (Clone)": ItemData(7516, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Seasonal Events', 'Mewtwo Strikes Back']),
     "Pikachu (Rock Star)": ItemData(7517, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Unobtainable', 'Not Implemented']),
     "Pikachu (Belle)": ItemData(7518, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Unobtainable', 'Not Implemented']),
@@ -426,7 +446,7 @@ item_table = {
     "Pikachu (Easter)": ItemData(7522, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon', 'Not Implemented']),
     "Pikachu (Palaeontologist)": ItemData(7523, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kanto Pokemon', 'Kanto Alt Pokemon']),
     "Alolan Raichu": ItemData(7601, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented']),
-    "Detective Raichu": ItemData(7602, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Wanderer', 'Not Implemented']),
+    "Detective Raichu": ItemData(7602, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Wanderer', "Fifth Gen Berry Pokemon", "Not Implemented"]),
     "Alolan Sandshrew": ItemData(7701, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented']),
     "Alolan Sandslash": ItemData(7801, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Alola Pokemon', 'Not Implemented']),
     "Pinkan Nidoran(F)": ItemData(7901, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented']),
@@ -596,7 +616,7 @@ item_table = {
     "Crystal Steelix": ItemData(25802, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hoenn Pokemon', 'Not Implemented']),
     "Hisuian Qwilfish": ItemData(26101, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hisui Pokemon', 'Not Implemented']),
     "Mega Scizor": ItemData(26201, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
-    "Shuckle (Corked)": ItemData(26301, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Johto Pokemon', 'Johto Alt Pokemon', 'Wanderers']),
+    "Shuckle (Corked)": ItemData(26301, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Johto Pokemon', 'Johto Alt Pokemon', 'Wanderers', 'Fourth Gen Berries']),
     "Mega Heracross": ItemData(26401, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Kalos Pokemon', 'Not Implemented']),
     "Hisuian Sneasel": ItemData(26501, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Hisui Pokemon', 'Not Implemented']),
     "Galarian Corsola": ItemData(27201, ItemClassification.progression, ['Pokemon', 'Alt Pokemon', 'Galar Pokemon', 'Not Implemented']),
@@ -708,6 +728,11 @@ item_table = {
     "Tanoby Ruins": ItemData(110097, ItemClassification.progression, ['Kanto', 'Mapsanity', 'Not Implemented']),
     "Pinkan Mountain": ItemData(110098, ItemClassification.progression, ['Kanto', 'Mapsanity', 'Not Implemented']),
 
+    # Split Dungeon Tickets (111001 - 111900)
+
+    # Oak Item Levels (111901 - 112000)
+    # - No Items, but reserving the space to keep item IDs consistent with location IDs.
+
     # Codes
     "Farming-Quick-Start Code": ItemData(112001, ItemClassification.filler, ['Codes']),
     "Shiny-Charmer Code": ItemData(112002, ItemClassification.useful, ['Codes']),
@@ -728,6 +753,87 @@ item_table = {
     "Unown (O) Code": ItemData(112107, ItemClassification.progression, ['Codes', 'Johto']),
     "Unown (R) Code": ItemData(112108, ItemClassification.progression, ['Codes', 'Johto']),
     "Rotom (Discord) Code": ItemData(112109, ItemClassification.progression, ['Codes', 'Not Implemented']),
+
+    # Questline Sanity (112201 - 112300)
+    # - No Items, but reserving the space to keep item IDs consistent with location IDs.
+
+    # Berries
+    "Cheri Berry Unlock": ItemData(114001, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Chesto Berry Unlock": ItemData(114002, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Pecha Berry Unlock": ItemData(114003, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Rawst Berry Unlock": ItemData(114004, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Aspear Berry Unlock": ItemData(114005, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Leppa Berry Unlock": ItemData(114006, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Oran Berry Unlock": ItemData(114007, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Sitrus Berry Unlock": ItemData(114008, ItemClassification.progression, ['Berries', 'First Gen Berries', 'Plot Berries']),
+    "Persim Berry Unlock": ItemData(114009, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Razz Berry Unlock": ItemData(114010, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Bluk Berry Unlock": ItemData(114011, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Nanab Berry Unlock": ItemData(114012, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Wepear Berry Unlock": ItemData(114013, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Pinap Berry Unlock": ItemData(114014, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Figy Berry Unlock": ItemData(114015, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Wiki Berry Unlock": ItemData(114016, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Mago Berry Unlock": ItemData(114017, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Aguav Berry Unlock": ItemData(114018, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Iapapa Berry Unlock": ItemData(114019, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Lum Berry Unlock": ItemData(114020, ItemClassification.progression, ['Berries', 'Second Gen Berries', 'Plot Berries']),
+    "Pomeg Berry Unlock": ItemData(114021, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Mutate Only', 'Plot Berries']),
+    "Kelpsy Berry Unlock": ItemData(114022, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only', 'Plot Berries']),
+    "Qualot Berry Unlock": ItemData(114023, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only', 'Plot Berries']),
+    "Hondew Berry Unlock": ItemData(114024, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only', 'Plot Berries']),
+    "Grepa Berry Unlock": ItemData(114025, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Mutate Only']),
+    "Tamato Berry Unlock": ItemData(114026, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Cornn Berry Unlock": ItemData(114027, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Mutate Only']),
+    "Magost Berry Unlock": ItemData(114028, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Rabuta Berry Unlock": ItemData(114029, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Nomel Berry Unlock": ItemData(114030, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Spelon Berry Unlock": ItemData(114031, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Pamtre Berry Unlock": ItemData(114032, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Watmel Berry Unlock": ItemData(114033, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Durin Berry Unlock": ItemData(114034, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Belue Berry Unlock": ItemData(114035, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Temporary Mutate Only']),
+    "Pinkan Berry Unlock": ItemData(114036, ItemClassification.progression, ['Berries', 'Third Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Occa Berry Unlock": ItemData(114037, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Passho Berry Unlock": ItemData(114038, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Wacan Berry Unlock": ItemData(114039, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Rindo Berry Unlock": ItemData(114040, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Yache Berry Unlock": ItemData(114041, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Chople Berry Unlock": ItemData(114042, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Kebia Berry Unlock": ItemData(114043, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Shuca Berry Unlock": ItemData(114044, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Coba Berry Unlock": ItemData(114045, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Payapa Berry Unlock": ItemData(114046, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Tanga Berry Unlock": ItemData(114047, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Charti Berry Unlock": ItemData(114048, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Kasib Berry Unlock": ItemData(114049, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Haban Berry Unlock": ItemData(114050, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Colbur Berry Unlock": ItemData(114051, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Babiri Berry Unlock": ItemData(114052, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Chilan Berry Unlock": ItemData(114053, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Roseli Berry Unlock": ItemData(114054, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Snover Berry Unlock": ItemData(114055, ItemClassification.progression, ['Berries', 'Fourth Gen Berries', 'Mutate Only']),
+    "Micle Berry Unlock": ItemData(114056, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Custap Berry Unlock": ItemData(114057, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Jaboca Berry Unlock": ItemData(114058, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Rowap Berry Unlock": ItemData(114059, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Kee Berry Unlock": ItemData(114060, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Maranga Berry Unlock": ItemData(114061, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Liechi Berry Unlock": ItemData(114062, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Ganlon Berry Unlock": ItemData(114063, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Salac Berry Unlock": ItemData(114064, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Petaya Berry Unlock": ItemData(114065, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Apicot Berry Unlock": ItemData(114066, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Lansat Berry Unlock": ItemData(114067, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+    "Starf Berry Unlock": ItemData(114068, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Enigma Berry Unlock": ItemData(114069, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only']),
+    "Hopo Berry Unlock": ItemData(114070, ItemClassification.progression, ['Berries', 'Fifth Gen Berries', 'Mutate Only', 'Not Implemented']),
+
+    # Shiny Pokemon (120100 - 222600ish) ShinyID = id * 100 + 120000
+
+    # Shadow Pokemon (225100 - 327600ish) ShadowID = id * 100 + 225000
+
+    # Purify Shadow Pokemon (330100 - 432600ish) PurifyID = id * 100 + 330000
 
     # Victory
     "Victory!": ItemData(1000000, ItemClassification.progression, ['Victory']),
@@ -807,6 +913,12 @@ def is_item_enabled(world: PokeclickerWorld, item_name: str, ignored_groups: tup
     item = world.item_table.get(item_name)
     if not item:
         return False
+    script_name = {
+        "Progressive Auto Clicker Script": "Enhanced Auto Clicker Script",
+        "Progressive Auto Safari Zone Script": "Auto Safari Zone Script",
+    }.get(item_name, item_name)
+    if "Scripts" in item.groups and script_name in world.options.disable_scripts_by_name.value:
+        return False
     for group in item.groups:
         if group not in ignored_groups and Helpers.is_category_enabled(world, group) is False:
             return False
@@ -818,7 +930,12 @@ def create_item_with_correct_classification(world: PokeclickerWorld, name: str) 
         id = FILLER_ID_START + filler_items.index(name)
     else:
         item = world.item_table[name]
-        classification = item.classification
+        if "Oak Items" in item.groups and world.options.oak_item_level_sanity:
+            classification = ItemClassification.progression
+        elif "Gem Case" == name and world.options.gem_upgrade_sanity:
+            classification = ItemClassification.progression
+        else:
+            classification = item.classification
         id = item.id
 
     return PokeclickerItem(name, classification, id, world.player)
@@ -838,26 +955,34 @@ def create_all_items(world: PokeclickerWorld) -> None:
     itempool: list[Item] = []
 
     for name, item in world.item_table.items():
-        if item.id is None:
-            continue
-        make_item = True
-        for group in item.groups:
-            if Helpers.is_category_enabled(world, group) == False:
-                make_item = False
-                break
-        if not make_item:
-            continue
 
         if name == "Progressive Auto Clicker Script":
-            num_intervals = world.options.auto_clicker_num_intervals.value
-            item.count = num_intervals
+            count = world.options.auto_clicker_num_intervals.value
+        elif "Multiplier" in name:
+            multiplier_option = name.removeprefix("Progressive ").removeprefix("Trap: Regressive ").lower().replace(" ", "_")
+            difference = (
+                getattr(world.options, f"{multiplier_option}_ending_value").value
+                - getattr(world.options, f"{multiplier_option}_starting_value").value
+            )
+            count = difference if name.startswith("Progressive ") else -difference
+        else:
+            count = item.count
 
-        id = item.id
-        classification = item.classification
-        for _ in range(item.count):
+        if count <= 0:
+            world.item_table[name].count = 0
+            continue
+
+        world.item_table[name].count = count
+
+        if item.id is None:
+            continue
+        if not is_item_enabled(world, name):
+            continue
+
+        for _ in range(count):
             if world.debug:
                 print(f"Adding item: {name}")
-            itempool.append(PokeclickerItem(name, classification, id, world.player))
+            itempool.append(world.create_item(name))
 
     # # Some items may only exist if the player enables certain options.
     # # In our case, If the hammer option is enabled, the sixth item is the Hammer.
@@ -944,7 +1069,8 @@ def create_all_items(world: PokeclickerWorld) -> None:
         for item in item_groups.get("Scripts", []):
             # Scripts are excluded from the pool in this mode, but still start unlocked.
             if is_item_enabled(world, item, ignored_groups=("Scripts",)):
-                world.push_precollected(world.create_item(item))
+                for _ in range(world.item_table[item].count):
+                    world.push_precollected(world.create_item(item))
 
 def handle_goal(world: PokeclickerWorld):
     goal = str(world.options.goal).strip("Goal(").strip(")")
@@ -982,6 +1108,12 @@ def set_place_items(world: PokeclickerWorld):
         for location_name in world.location_name_groups["Gyms"]:
             world.location_data[location_name].place_item = world.location_data[location_name].original_item
 
+    # No Click Attack
+    if world.options.no_click_attack and world.options.dexsanity.value >= 2:
+        world.location_data["Capture Bulbasaur"].place_item_category = ["Kanto Pokemon"]
+        world.location_data["Capture Charmander"].place_item_category = ["Kanto Pokemon"]
+        world.location_data["Capture Squirtle"].place_item_category = ["Kanto Pokemon"]
+        world.location_data["Capture Pikachu"].place_item_category = ["Kanto Pokemon"]
 
 def debug(world: PokeclickerWorld):
     """Print the enabled Pokémon locations and Pokémon items for this player."""
@@ -1009,6 +1141,28 @@ def debug(world: PokeclickerWorld):
 
     print(f"Pokémon location/item difference: {len(pokemon_locations) - len(pokemon_items):+d}")
 
+def _evolution_predecessor_forbids(world: PokeclickerWorld) -> dict[str, set[str]]:
+    from .pokemon_data import POKEMON_RULES
+
+    forbids: dict[str, set[str]] = {}
+    for location_name, location in world.location_data.items():
+        if "Pokemon Locations" not in location.groups or not location.original_item:
+            continue
+
+        pokemon = POKEMON_RULES.get(location.original_item)
+        if pokemon is None:
+            continue
+
+        predecessors = set()
+        for evolution in pokemon.get("evolution", ()):
+            predecessor = evolution.get("prev")
+            if isinstance(predecessor, str) and predecessor in world.item_table:
+                predecessors.add(predecessor)
+        if predecessors:
+            forbids[location_name] = predecessors
+
+    return forbids
+
 def pre_place_items(world):
     def _as_list(value):
         if value is None:
@@ -1017,34 +1171,40 @@ def pre_place_items(world):
             return value
         return [value]
 
+    evolution_predecessor_forbids = _evolution_predecessor_forbids(world)
+
     # Handle item forbidding
-    manual_locations_with_forbid = {location.name: location for location in world.location_data.values() if location.dont_place_item or location.dont_place_item_category}
-    locations_with_forbid = [l for l in world.multiworld.get_unfilled_locations(player=world.player) if l.name in manual_locations_with_forbid.keys()]
+    manual_locations_with_forbid = {name: location for name, location in world.location_data.items() if location.dont_place_item or location.dont_place_item_category}
+    locations_with_forbid = [
+        location
+        for location in world.multiworld.get_unfilled_locations(player=world.player)
+        if location.name in manual_locations_with_forbid or location.name in evolution_predecessor_forbids
+    ]
     for location in locations_with_forbid:
-        manual_location = manual_locations_with_forbid[location.name]
-        forbidden_item_names = []
+        manual_location = manual_locations_with_forbid.get(location.name)
+        forbidden_item_names = set(evolution_predecessor_forbids.get(location.name, ()))
 
-        if manual_location.dont_place_item:
-            forbidden_item_names.extend([i for i in world.item_table.keys() if i in manual_location.dont_place_item])
+        if manual_location and manual_location.dont_place_item:
+            forbidden_item_names.update(i for i in world.item_table.keys() if i in manual_location.dont_place_item)
 
-        if manual_location.dont_place_item_category:
-            forbidden_item_names.extend([
+        if manual_location and manual_location.dont_place_item_category:
+            forbidden_item_names.update(
                 item_name
                 for item_name, item_data in world.item_table.items()
                 if set(item_data.groups).intersection(manual_location.dont_place_item_category)
-            ])
+            )
 
         if forbidden_item_names:
-            forbid_items_for_player(location, set(forbidden_item_names), world.player)
+            forbid_items_for_player(location, forbidden_item_names, world.player)
 
     # Handle specific item placements using fill_restrictive
-    manual_locations_with_placements = {location.name: location for location in world.location_data.values() if location.place_item or location.place_item_category}
+    manual_locations_with_placements = {name: location for name, location in world.location_data.items() if location.place_item or location.place_item_category}
     locations_with_placements = [l for l in world.multiworld.get_unfilled_locations(player=world.player) if l.name in manual_locations_with_placements.keys()]
     for location in locations_with_placements:
         location_data = manual_locations_with_placements[location.name]
         eligible_items = []
         eligible_item_names = []
-        forbidden_item_names = []
+        forbidden_item_names = list(evolution_predecessor_forbids.get(location.name, ()))
         place_messages = []
         forbid_messages = []
 
@@ -1086,12 +1246,12 @@ def pre_place_items(world):
         if len(eligible_items) == 0:
             nl = "\n"
             if forbidden_item_names:
-                raise Exception(f'Could not find a suitable item to place at "{location_data.name}".\n    No items that match "{f"{nl}     or ".join(place_messages)}"\n    Maybe because of forbidden "{f"{nl}     or ".join(forbid_messages)}"')
-            raise Exception(f'Could not find a suitable item to place at "{location_data.name}". \n    No items that match "{f"{nl}     or ".join(place_messages)}"')
+                raise Exception(f'Could not find a suitable item to place at "{location.name}".\n    No items that match "{f"{nl}     or ".join(place_messages)}"\n    Maybe because of forbidden "{f"{nl}     or ".join(forbid_messages)}"')
+            raise Exception(f'Could not find a suitable item to place at "{location.name}". \n    No items that match "{f"{nl}     or ".join(place_messages)}"')
 
         item_to_place = world.random.choice(eligible_items)
         if world.debug:
-            print(f'Placing {item_to_place} at location "{location_data.name}"')
+            print(f'Placing {item_to_place} at location "{location.name}"')
         location.place_locked_item(item_to_place)
 
         # remove the item we're about to place from the pool so it isn't placed twice

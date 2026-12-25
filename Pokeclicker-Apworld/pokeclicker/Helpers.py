@@ -65,7 +65,61 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
         return bool(world.options.progressive_auto_safari_zone)
 
     if category_name == "Wanderers":
-        return False
+        return world.options.wanderers_in_logic.value > 0
+
+    if category_name == "Oak Item Levels":
+        return bool(world.options.oak_item_level_sanity) and not bool(world.options.no_oak_items)
+
+    if category_name == "Rocky Helmet Levels":
+        return not (bool(world.options.no_oak_items) and not bool(world.options.use_scripts))
+
+    if category_name == "Shiny Charm Levels":
+        return bool(world.options.oak_item_level_sanity) and bool(world.options.shiny_charm_included)
+
+    if category_name == "Questline Sanity":
+        return world.options.questline_sanity.value > 0
+
+    if category_name == "Questline Steps":
+        return world.options.questline_sanity.value in (1, 3)
+
+    if category_name == "Complete Questline":
+        return world.options.questline_sanity.value in (2, 3)
+
+    if category_name in ["Mutate Only", "Temporary Mutate Only"]:
+        return bool(world.options.berry_mutations_included)
+    if category_name == "First Gen Berries":
+        return world.options.berry_generations.value >= 1
+    if category_name == "Second Gen Berries":
+        return world.options.berry_generations.value >= 2
+    if category_name == "Third Gen Berries":
+        return world.options.berry_generations.value >= 3
+    if category_name == "Fourth Gen Berries":
+        return world.options.berry_generations.value >= 4
+    if category_name in ["Fifth Gen Berries", "Fifth Gen Berry Pokemon"]:
+        return world.options.berry_generations.value >= 5
+
+    if category_name == "Gem Upgrades":
+        return bool(world.options.gem_upgrade_sanity) and not bool(world.options.no_gem_upgrades)
+    if category_name == "Gem Upgrade Level 1":
+        return world.options.gem_upgrade_levels_included.value >= 1
+    if category_name == "Gem Upgrade Level 2":
+        return world.options.gem_upgrade_levels_included.value >= 2
+    if category_name == "Gem Upgrade Level 3":
+        return world.options.gem_upgrade_levels_included.value >= 3
+    if category_name == "Gem Upgrade Level 4":
+        return world.options.gem_upgrade_levels_included.value >= 4
+    if category_name == "Gem Upgrade Level 5":
+        return world.options.gem_upgrade_levels_included.value >= 5
+    if category_name == "Gem Upgrade Level 6":
+        return world.options.gem_upgrade_levels_included.value >= 6
+    if category_name == "Gem Upgrade Level 7":
+        return world.options.gem_upgrade_levels_included.value >= 7
+    if category_name == "Gem Upgrade Level 8":
+        return world.options.gem_upgrade_levels_included.value >= 8
+    if category_name == "Gem Upgrade Level 9":
+        return world.options.gem_upgrade_levels_included.value >= 9
+    if category_name == "Gem Upgrade Level 10":
+        return world.options.gem_upgrade_levels_included.value >= 10
 
     return True
 

@@ -11,13 +11,14 @@ class QuestLine {
 
     autoBegin: KnockoutSubscription;
     private pausableStates = [GameConstants.GameState.town, GameConstants.GameState.fighting];
+    public locationID = 0;
 
     constructor(
         public name: QuestLineNameType,
         description: string,
         public requirement?: Requirement,
         public bulletinBoard: GameConstants.BulletinBoards = GameConstants.BulletinBoards.None,
-        private disablePausing = false // applies to bulletin board quests only
+        private disablePausing = false, // applies to bulletin board quests only
     ) {
         this.name = name;
         this._description = description;
@@ -57,12 +58,18 @@ class QuestLine {
                 }
             } else {
                 this.state(QuestLineState.ended);
+                if (this.locationID > 0) {
+                    (window as any).sendLocationCheck(this.locationID);
+                }
             }
         });
     }
 
-    addQuest(quest: Quest) {
+    addQuest(quest: Quest, locationID: number=0) {
         this.totalQuests++;
+        if (locationID > 0) {
+            quest.locationID = locationID;
+        }
         quest.index = this.totalQuests;
         quest.inQuestLine = true;
         quest.parentQuestLine = this;

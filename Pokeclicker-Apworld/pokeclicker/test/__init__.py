@@ -1,1 +1,0 @@
-"""Pokeclicker world regression tests."""

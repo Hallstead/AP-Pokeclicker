@@ -6,10 +6,12 @@ from dataclasses import dataclass, fields
 # Imports of base Archipelago modules must be absolute.
 # from worlds.AutoWorld import World
 from rule_builder.cached_world import CachedRuleBuilderWorld
+from rule_builder.rules import Rule
 
 # Imports of your world's files must be relative.
-from . import generate_basic, items, locations, regions, rules, web_world
+from . import generate_early, items, locations, regions, rules, web_world
 from . import options as pokeclicker_options  # rename due to a name conflict with World.options
+from .misc_functions import get_random_pirate_treasure_map_dungeon
 
 import copy
 
@@ -55,9 +57,10 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     item_name_groups = copy.deepcopy(items.item_groups)
     location_name_groups = copy.deepcopy(locations.location_name_groups)
     location_data = copy.deepcopy(locations.location_data)
-    location_name_to_id = {location.name: location.id for location in location_data.values()}
+    location_name_to_id = {name: location.id for name, location in location_data.items()}
     location_id_to_alias = {}
     item_table = copy.deepcopy(items.item_table)
+    ut_can_gen_without_yaml = True
 
     # There is always one region that the generator starts from & assumes you can always go back to.
     # This defaults to "Menu", but you can change it by overriding origin_region_name.
@@ -67,10 +70,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     # The main ones are: create_regions, set_rules, create_items.
     # For better structure and readability, we put each of these in their own file.
     def generate_early(self) -> None:
-        # Generation mutates this data per player, so each world needs its own copy rather than the shared class attributes.
-        self.location_data = copy.deepcopy(locations.location_data)
-        self.item_table = copy.deepcopy(items.item_table)
-        self.location_id_to_alias = {}
+        generate_early.generate_early(self)
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -117,6 +117,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "badge_randomization",
             "use_scripts",
             "include_scripts_as_items",
+            "disable_scripts_by_name",
             "progressive_autoclicker",
             "auto_clicker_interval_size",
             "auto_clicker_num_intervals",
@@ -125,19 +126,39 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "include_codes_as_items",
             "include_palaeontologist_token",
             "include_black_glasses",
+            "oak_item_level_sanity",
+            "shiny_charm_included",
+            "hatchery_needed_for_shiny_charm",
+            "questline_sanity",
+            "berry_sanity",
+            "berry_mutations_included",
+            "berry_generations",
+
             "starting_safari_level",
             "starting_underground_level",
-            "roaming_encounter_multiplier",
+            "roaming_encounter_multiplier_starting_value",
+            "roaming_encounter_multiplier_ending_value",
             "roaming_encounter_multiplier_route",
-            "pokedollar_multiplier",
-            "dungeon_token_multiplier",
-            "quest_point_multiplier",
-            "diamond_multiplier",
-            "farm_point_multiplier",
-            "contest_token_multiplier",
-            "exp_multiplier",
-            # "wanderer_appearance_multiplier",
-            # "wanderer_base_catch_rate",
+            "pokedollar_multiplier_starting_value",
+            "pokedollar_multiplier_ending_value",
+            "dungeon_token_multiplier_starting_value",
+            "dungeon_token_multiplier_ending_value",
+            "quest_point_multiplier_starting_value",
+            "quest_point_multiplier_ending_value",
+            "diamond_multiplier_starting_value",
+            "diamond_multiplier_ending_value",
+            "farm_point_multiplier_starting_value",
+            "farm_point_multiplier_ending_value",
+            "contest_token_multiplier_starting_value",
+            "contest_token_multiplier_ending_value",
+            "exp_multiplier_starting_value",
+            "exp_multiplier_ending_value",
+            "egg_step_multiplier_starting_value",
+            "egg_step_multiplier_ending_value",
+            "wanderer_appearance_multiplier_starting_value",
+            "wanderer_appearance_multiplier_ending_value",
+            "wanderer_base_catch_rate",
+
             "starter_logic",
             "early_town_map",
             "early_dungeon_ticket",
@@ -145,7 +166,13 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "clicks_per_second",
             "dungeon_logic",
             "safari_zone_logic",
-            # "wanderers_in_logic"
+            "wanderers_in_logic",
+            "plots_needed_to_wander",
+            "self_breeding_in_logic",
+            "pokeballs_auto_catch",
+            "gem_upgrade_sanity",
+            "gem_upgrade_levels_included",
+            
             "regional_attack_debuff",
             "require_complete_pokedex",
             "no_click_attack",
@@ -157,30 +184,23 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             # "slow_evs",
             "real_evolution",
         )
+        slot_data["pirate_treasure_map_dungeon"] = self.pirate_treasure_map_dungeon
+        slot_data["enigma_berries"] = self.enigma_berries
         
         slot_data["event_location_counts"] = {
             'lunar_new_year': 0,
-            'hoopa_day': 0,
+            'hoopa_day': 2,
             'easter': 0,
             'golden_week': 0,
             'flying_pikachu': 2,
             'mewtwo_strikes_back': 13,
-            'pirates_life': 4,
+            'pirates_life': 5,
             'halloween': 5,
             'lets_go': 2,
             'christmas': 9,
         }
         return slot_data
 
-    def interpret_slot_data(self, slot_data: dict[str, any]):
-        #this is called by tools like UT
-        if not slot_data:
-            return False
-
-        regen = False
-        for key, value in slot_data.items():
-            if key in self.options_dataclass.type_hints:
-                getattr(self.options, key).value = value
-                regen = True
-
-        return regen
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        return slot_data

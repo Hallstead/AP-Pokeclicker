@@ -2,14 +2,17 @@ from __future__ import annotations
 
 import dataclasses
 from collections.abc import Callable
+from functools import cached_property
 from typing import TYPE_CHECKING, ClassVar
 
 from rule_builder.rules import Has, HasAll, HasGroup, HasGroupUnique, Rule, CanReachLocation, False_, True_
 
 from worlds.AutoWorld import World
 from BaseClasses import CollectionState
+from NetUtils import JSONMessagePart
 
 from .Helpers import is_category_enabled, is_option_enabled
+from .misc_functions import functionify
 
 if TYPE_CHECKING:
     from .world import PokeclickerWorld
@@ -22,38 +25,43 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
     time: int = 30
 
     def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
-        dependencies = set()
+        key = (self.attack, self.region, self.time)
+        if key in world.attack_rule_cache:
+            return world.attack_rule_cache[key]
 
-        # All Pokemon and badges affect the attack calculation.
-        for group in ("Pokemon", "Badges", f"{self.region} Pokemon"):
-            dependencies.update(world.item_name_groups.get(group, ()))
+        if self.region not in world.attack_dependency_cache:
+            dependencies = set()
 
-        # Region unlocks affect the regional attack multiplier.
-        dependencies.update([
-            "Kanto", "Johto", "Hoenn", "Sinnoh",
-            "Unova", "Kalos", "Alola", "Galar",
-        ])
+            # All Pokemon and badges affect the attack calculation.
+            for group in ("Pokemon", "Badges", f"{self.region} Pokemon"):
+                dependencies.update(world.item_name_groups.get(group, ()))
 
-        # Click attack modifiers and clicker upgrades.
-        dependencies.update([
-            "Shiny-Charmer Code",
-            "Rocky Helmet",
-            "Black Flute",
-            "X Click",
-            "Enhanced Auto Clicker Script",
-            "Enhanced Auto Clicker Script (Progressive Clicks/Second)",
-            "Mystery Egg",
-        ])
+            # Region unlocks affect the regional attack multiplier.
+            dependencies.update([
+                "Kanto", "Johto", "Hoenn", "Sinnoh",
+                "Unova", "Kalos", "Alola", "Galar",
+            ])
 
-        return self.Resolved(
+            # Click attack modifiers and clicker upgrades.
+            dependencies.update([
+                "Shiny-Charmer Code",
+                "Rocky Helmet",
+                "Black Flute",
+                "X Click",
+                "Enhanced Auto Clicker Script",
+                "Progressive Auto Clicker Script",
+                "Mystery Egg",
+            ])
+            world.attack_dependency_cache[self.region] = tuple(sorted(dependencies))
+
+        resolved = self.Resolved(
             attack=self.attack,
             region=self.region,
             time=self.time,
-            dependency_items=tuple(sorted(dependencies)),
+            dependency_items=world.attack_dependency_cache[self.region],
             regional_attack_debuff=world.options.regional_attack_debuff.value,
             no_click_attack=world.options.no_click_attack.value,
             no_oak_items=world.options.no_oak_items.value,
-            use_scripts=world.options.use_scripts.value,
             include_scripts_as_items=world.options.include_scripts_as_items.value,
             clicks_per_second=world.options.clicks_per_second.value,
             auto_clicker_num_intervals = world.options.auto_clicker_num_intervals.value,
@@ -61,6 +69,8 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             player=world.player,
             caching_enabled=world.rule_caching_enabled,
         )
+        world.attack_rule_cache[key] = resolved
+        return resolved
 
     class Resolved(Rule.Resolved):
         attack: int
@@ -70,7 +80,6 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
         regional_attack_debuff: bool
         no_click_attack: bool
         no_oak_items: bool
-        use_scripts: bool
         include_scripts_as_items: bool
         clicks_per_second: int
         auto_clicker_num_intervals: int
@@ -148,15 +157,15 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
                 "Enhanced Auto Clicker Script", player
             )
 
-            if self.use_scripts and not self.include_scripts_as_items:
-                auto_clicker_count = 1
-
             progressive_clicker_count = state.count(
                 "Progressive Auto Clicker Script",
                 player,
             )
 
-            if progressive_clicker_count > 0:
+            if progressive_clicker_count > 0 and not self.include_scripts_as_items:
+                auto_clicker_count = 1
+                progressive_clicker_count = 0
+            elif progressive_clicker_count > 0:
                 auto_clicker_count = 0
 
             clicks_per_second = max(
@@ -185,6 +194,15 @@ class DungeonAttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
     region: str = "Kanto"
 
     def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        key = (
+            self.minion_attack,
+            self.special_boss_attack,
+            self.complete_dungeon,
+            self.region,
+        )
+        if key in world.dungeon_attack_rule_cache:
+            return world.dungeon_attack_rule_cache[key]
+
         boss_attack = 0
 
         if self.complete_dungeon:
@@ -208,7 +226,9 @@ class DungeonAttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
             60
         )
 
-        return rule.resolve(world)
+        resolved = rule.resolve(world)
+        world.dungeon_attack_rule_cache[key] = resolved
+        return resolved
 
 
 def has_attack(attack: int, region: str = "Kanto", time: int = 60):
@@ -246,9 +266,116 @@ class WorldOptionRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
 
         return rule.resolve(world)
 
+
+class _RuleDependencies:
+    def __init__(self, rule: Rule.Resolved):
+        self.rule = rule
+
+    # Resolved rules are globally interned, so identical children can share their dependency cache.
+    def __hash__(self) -> int:
+        return id(self.rule)
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, _RuleDependencies):
+            return NotImplemented
+        return self.rule is other.rule
+
+    @cached_property
+    def items(self) -> dict[str, set[int]]:
+        return self.rule.item_dependencies()
+
+    @cached_property
+    def regions(self) -> dict[str, set[int]]:
+        return self.rule.region_dependencies()
+
+    @cached_property
+    def locations(self) -> dict[str, set[int]]:
+        return self.rule.location_dependencies()
+
+    @cached_property
+    def entrances(self) -> dict[str, set[int]]:
+        return self.rule.entrance_dependencies()
+
+
+@dataclasses.dataclass
+class DependencyCachedRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
+    rule: Rule
+
+    def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        return self.Resolved(
+            dependencies=_RuleDependencies(self.rule.resolve(world)),
+            player=world.player,
+            caching_enabled=world.rule_caching_enabled,
+        )
+
+    class Resolved(Rule.Resolved):
+        dependencies: _RuleDependencies
+
+        def __post_init__(self) -> None:
+            object.__setattr__(
+                self, "force_recalculate", self.force_recalculate or self.dependencies.rule.force_recalculate
+            )
+            super().__post_init__()
+
+        def _with_self(self, dependencies: dict[str, set[int]]) -> dict[str, set[int]]:
+            return {name: rule_ids | {id(self)} for name, rule_ids in dependencies.items()}
+
+        def item_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.items)
+
+        def region_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.regions)
+
+        def location_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.locations)
+
+        def entrance_dependencies(self) -> dict[str, set[int]]:
+            return self._with_self(self.dependencies.entrances)
+
+        def _evaluate(self, state: CollectionState) -> bool:
+            return self.dependencies.rule(state)
+
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            return self.dependencies.rule.explain_json(state)
+
+        def explain_str(self, state: CollectionState | None = None) -> str:
+            return self.dependencies.rule.explain_str(state)
+
+        def __str__(self) -> str:
+            return str(self.dependencies.rule)
+
+
+@dataclasses.dataclass
+class BerryRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
+    berry: str
+
+    def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        if self.berry not in world.berry_rule_cache:
+            rule = can_get_item(self.berry) & Has(f"{self.berry} Berry Unlock")
+            world.berry_rule_cache[self.berry] = DependencyCachedRule(rule).resolve(world)
+        return world.berry_rule_cache[self.berry]
+
+
+@dataclasses.dataclass
+class WandererRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
+    berries: tuple[str, ...]
+
+    def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
+        if not world.options.wanderers_in_logic.value:
+            return False_().resolve(world)
+        if self.berries not in world.wanderer_rule_cache:
+            berry_rule = False_()
+            for berry in self.berries:
+                berry_rule |= has_berry(berry.replace(" Berry", ""))
+            rule = can_wander() & berry_rule
+            world.wanderer_rule_cache[self.berries] = DependencyCachedRule(rule).resolve(world)
+        return world.wanderer_rule_cache[self.berries]
+
+
 def make_pokemon_rule(
     name,
     allow_breed=True,
+    allow_wandering=True,
 ):
     # Import here to avoid the rules <-> pokemon_data module import cycle.
     from .pokemon_data import POKEMON_RULES
@@ -303,8 +430,9 @@ def make_pokemon_rule(
         add_or(region_safari(region))
 
     # Farm Wandering
-    # for berry in pokemon.get("farm wandering", ()):
-    #     pass
+    berries = pokemon.get("farm wandering", ())
+    if allow_wandering and berries:
+        add_or(WandererRule(tuple(berries)))
 
     # Temporary Battles
     for battle in pokemon.get("temporary battle", ()):
@@ -377,12 +505,30 @@ def make_pokemon_rule(
 
         # Breeding Other Pokemon (for babys)
         for mon in pokemon.get("breeding", ()):
-            add_or((Has(region) if region is not None else True_()) & can_breed(mon))
+            add_or((Has(region) if region is not None else True_()) & Has(mon) & HasGroup("Badges", 8) & Has("Mystery Egg"))
 
         # Self Breeding
-        add_or(can_breed(name))
+        add_or(WorldOptionRule(
+            lambda world:
+                False_() if not world.options.self_breeding_in_logic.value else (
+                    Has(name) & HasGroup("Badges", 8) & Has("Mystery Egg")
+                )
+            )
+        )
 
-    return access_rule
+    return access_rule if access_rule is not None else False_()
+
+def make_multi_pokemon_rule(names, allow_breed=True, allow_wandering=False):
+    access_rule = None
+    for name in names:
+        rule = make_pokemon_rule(
+            name,
+            allow_breed=allow_breed,
+            allow_wandering=allow_wandering,
+        )
+        if rule is not None:
+            access_rule = rule if access_rule is None else (access_rule | rule)
+    return access_rule if access_rule is not None else False_()
 
 def route_rules(routes: dict):
     if not routes:
@@ -561,13 +707,13 @@ def set_all_entrance_rules(world: PokeclickerWorld) -> None:
 
 def set_all_location_rules(world: PokeclickerWorld) -> None:
         
-    for location_data_entry in world.location_data.values():
+    for name, location_data_entry in world.location_data.items():
         if location_data_entry.rule is None:
             continue
         if not location_data_entry.inclusion:
             continue
 
-        location = world.get_location(location_data_entry.name)
+        location = world.get_location(name)
         if location is None:
             continue
 
@@ -588,48 +734,6 @@ def set_completion_condition(world: PokeclickerWorld) -> None:
 # Generate a few seeds and see if there is a noticeable difference!
 # If you're wondering, author has checked: APQuest is too simple to see any benefits, so we'll stick with "World".
  
-def can_catch_x_pokemon(x: int):
-    """Checks if the player can obtain at least X pokemon."""
-    return HasGroup("Pokemon", x)
-
-def get_party_attack(world: World, state: CollectionState, count_pokemon: int, region: str = "Kanto") -> float:
-    """Returns the attack value of the player's expected current party."""
-    num_regions = len([r for r in ["Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar"] if state.has(r, world.player)]) - 1
-    # count_pokemon = state.count_group("Pokemon", world.player)
-    count_region = state.count_group(f"{region} Pokemon", world.player)
-    count_other_region = count_pokemon - count_region
-    num_badges = state.count_group("Badges", world.player)
-    avgBaseAttack = 70 + 4.2 * num_badges
-    avgLevel = min(100, 20 + 10 * num_badges)
-    base = avgBaseAttack * (avgLevel / 100)
-    return count_region * base + count_other_region * base * (max(0.2, 0.1 + (num_regions / 10)) if world.options.regional_attack_debuff.value else 1)
-
-def get_click_attack(world: World, state: CollectionState, num_pokemon: int) -> float:
-    """Returns the attack value of the player's expected clicker attack."""
-    if world.options.no_click_attack.value:
-        return 0
-    achievement_bonus = 1
-    num_caught = num_pokemon
-    num_shiny = 0
-    num_resistant = 0
-    num_purified = 0
-    has_shiny_code = state.has("Shiny-Charmer Code", world.player)
-    has_rocky_helmet = state.has("Rocky Helmet", world.player) and not world.options.no_oak_items.value
-    has_black_flute = state.has("Black Flute", world.player)
-    has_x_click = state.has("X Click", world.player)
-    if has_shiny_code:
-        num_shiny += 1
-    
-    attack = ((1 + achievement_bonus) * ((num_caught + num_shiny + num_resistant + num_purified + 1) ** 1.4))
-
-    if has_rocky_helmet:
-        attack *= 1.5
-    if has_black_flute:
-        attack *= float(round(.02 * (achievement_bonus + 1) + 1, 4))
-    if has_x_click:
-        attack *= 1.5
-    return attack
-    
 def can_breed(pokemon: str):
     """Checks if the pokemon has been received and can be hatched."""
     return Has(pokemon) & HasGroup("Badges", 8) & Has("Mystery Egg")
@@ -640,22 +744,27 @@ require_complete_pokedex = WorldOptionRule(lambda world: True_() if world.option
 optional_complete_pokedex = WorldOptionRule(lambda world: True_() if not world.options.require_complete_pokedex.value else False_())
 need_safari_script = WorldOptionRule(
     lambda world:
-        True_() if not world.options.use_scripts.value or not world.options.safari_zone_logic.value
-        else (Has("Auto Safari Zone Script") | Has("Auto Safari Zone Script (Progressive Fast Animations)"))
+        True_() if not world.options.safari_zone_logic.value
+        else (has_script("Auto Safari Zone Script") | has_script("Progressive Auto Safari Zone Script"))
 )
 
 def has_script(script_name: str):
-    """Checks if the player needs a specific script."""
+    """Require the script unless scripts or this specific script are disabled."""
+    if not script_name.endswith(" Script"):
+        script_name += " Script"
     return WorldOptionRule(
         lambda world, script_name=script_name:
-            True_() if world.options.use_scripts.value == 0 else Has(script_name)
+            True_() if not world.options.use_scripts.value
+            or script_name in world.options.disable_scripts_by_name.value
+            else Has(script_name)
     )
 
 def can_wander():
     """Checks if wanderer pokemon are in logic."""
     return WorldOptionRule(
         lambda world:
-            False_() if not world.options.wanderers_in_logic.value else Has("Wailmer Pail")
+            False_() if not world.options.wanderers_in_logic.value
+            else Has("Wailmer Pail") & HasGroup("Berries", world.options.plots_needed_to_wander.value - 1)
     )
 
 def discord_pokemon(name: str, region: str):
@@ -677,10 +786,10 @@ has_seasonal_events = has_script("Infinite Seasonal Events Script") | (Has("Even
 # Kanto
 kanto_route_1 = True_()
 pallet_town = Has("Town Map") & kanto_route_1
-kanto_route_22 = kanto_route_1
+kanto_route_22 = Has("Town Map") & kanto_route_1
 blue1 = kanto_route_22 & has_attack(2718, "Kanto")
-kanto_route_2 = kanto_route_1
-viridian_city = kanto_route_1
+kanto_route_2 = Has("Town Map") & kanto_route_1
+viridian_city = Has("Town Map") & kanto_route_1
 viridian_forest = kanto_route_2
 viridian_forest_entry = viridian_forest & dungeon_attack_needed(102, 0, False, "Kanto")
 viridian_forest_clear = viridian_forest & dungeon_attack_needed(102, 0, True, "Kanto")
@@ -764,26 +873,26 @@ one_island = Has("Volcano Badge")
 bills_errand0 = started_bills_errand & one_island
 two_island = bills_errand0
 cape_brink = two_island
-bills_errand1 = bills_errand0 & two_island
+bills_errand1 = two_island
 three_island = bills_errand1
-biker_goon = bills_errand1 & has_attack(396954, "Kanto") & three_island
-cueball_paxton = bills_errand1 & has_attack(443328, "Kanto") & three_island
-bills_errand2 = bills_errand1 & three_island & biker_goon
-bills_errand3 = bills_errand2 & three_island & cueball_paxton
-bond_bridge = three_island & has_attack(443328, "Kanto")
+biker_goon = three_island & has_attack(396954, "Kanto")
+bills_errand2 = biker_goon
+cueball_paxton = bills_errand2 & has_attack(443328, "Kanto")
+bills_errand3 = cueball_paxton
+bond_bridge = cueball_paxton
 berry_forest = bond_bridge
 berry_forest_entry = berry_forest & dungeon_attack_needed(18120, 0, False, "Kanto")
 berry_forest_clear = berry_forest & dungeon_attack_needed(18120, 0, True, "Kanto")
-completed_bills_errand = bills_errand3 & berry_forest_clear
+completed_bills_errand = berry_forest_clear
 
 
 started_team_rocket = cerulean_city & has_attack(10800, "Kanto") # Misty
 team_rocket0 = started_team_rocket & rocket_game_corner_clear  # Rocket Game Corner
 team_rocket1 = team_rocket0 & silph_co_clear  # Silph Co
 blue5 = team_rocket1 & has_attack(203971, "Kanto")
-team_rocket2 = team_rocket1 & blue5  # blue 5
-team_rocket3 = team_rocket2 & silph_co_clear & has_attack(52576, "Kanto")  # Beat Giovanni
-completed_team_rocket = team_rocket3 & viridian_city & HasAll("Thunder Badge", "Rainbow Badge", "Marsh Badge") & completed_bills_errand & has_attack(244850, "Kanto")
+team_rocket2 = blue5  # blue 5
+team_rocket3 = team_rocket2 & silph_co & dungeon_attack_needed(10515, 52576, True, "Kanto")  # Beat Giovanni
+completed_team_rocket = team_rocket3 & viridian_city & HasAll("Thunder Badge", "Rainbow Badge", "Marsh Badge") & completed_bills_errand & has_attack(244850, "Kanto", 30)
 
 blue6 = kanto_route_22 & Has("Earth Badge") & has_attack(426771, "Kanto")
 kanto_route_23 = blue6
@@ -813,8 +922,8 @@ mt_ember_summit_entry = mt_ember_summit & dungeon_attack_needed(18120, 0, False,
 mt_ember_summit_clear = mt_ember_summit & dungeon_attack_needed(18120, 0, True, "Kanto")
 
 started_unfinished_business = pallet_town & completed_bills_errand
-unfinished_business0 = started_unfinished_business
-professor_ivys_lab = started_unfinished_business
+unfinished_business0 = started_unfinished_business # Talk to Professor Oak in Pallet Town
+professor_ivys_lab = unfinished_business0
 
 fighting_dojo = (Has("Rainbow Badge") | rocket_game_corner_clear) & has_attack(217970, "Kanto")
 
@@ -868,8 +977,8 @@ team_rockets_hideout = johto & red_gyarados
 team_rockets_hideout_entry = team_rockets_hideout & dungeon_attack_needed(104100, 0, False, "Johto")
 team_rockets_hideout_clear = team_rockets_hideout & dungeon_attack_needed(104100, 0, True, "Johto")
 
-team_rocket_again0 = started_team_rocket_again & johto_route_43
-team_rocket_again1 = team_rocket_again0 & team_rockets_hideout_clear
+team_rocket_again0 = started_team_rocket_again & johto_route_43 # Defeat Red Gyarados
+team_rocket_again1 = team_rockets_hideout_clear # Clear Team Rocket's Hideout
 silver4 = Has("Mineral Badge") & Has("Glacier Badge") & goldenrod_city & team_rocket_again1 & has_attack(1372600, "Johto")
 radio_tower = johto & silver4
 radio_tower_entry = radio_tower & dungeon_attack_needed(112000, 0, False, "Johto")
@@ -897,7 +1006,7 @@ cianwood_city = johto & johto_route_41
 mahogany_town = johto & (johto_route_42 | mt_mortar_clear)
 blackthorn_city = johto & ice_path_clear
 johto_roamer = Has("Johto Elite Champion Badge") & blackthorn_city
-victory_road_johto = johto & johto_route_26
+victory_road_johto = johto & johto_route_26 & HasGroup("Johto Gym Badges", 8)
 victory_road_johto_entry = victory_road_johto & dungeon_attack_needed(128500, 0, False, "Johto")
 victory_road_johto_clear = victory_road_johto & dungeon_attack_needed(128500, 0, True, "Johto")
 silver5 = victory_road_johto_clear & has_attack(2239084, "Johto")
@@ -911,7 +1020,7 @@ slowpoke_well_entry = slowpoke_well & dungeon_attack_needed(67900, 0, False, "Jo
 slowpoke_well_clear = slowpoke_well & dungeon_attack_needed(67900, 0, True, "Johto")
 
 started_the_legendary_beasts = new_bark_town & johto_route_37
-the_legendary_beasts0 = started_the_legendary_beasts & ecruteak_city
+the_legendary_beasts0 = started_the_legendary_beasts & ecruteak_city # Talk to Eusine in Ecruteak City
 burned_tower = johto & the_legendary_beasts0
 burned_tower_entry = burned_tower & dungeon_attack_needed(88500, 0, False, "Johto")
 burned_tower_clear = burned_tower & dungeon_attack_needed(88500, 0, True, "Johto")
@@ -932,77 +1041,77 @@ mt_silver_entry = mt_silver & dungeon_attack_needed(130500, 0, False, "Johto")
 mt_silver_clear = mt_silver & dungeon_attack_needed(130500, 0, True, "Johto")
 
 
-the_legendary_beasts1 = the_legendary_beasts0 & burned_tower_clear
+the_legendary_beasts1 = burned_tower_clear # Clear Burned Tower
 silver3 = the_legendary_beasts1 & has_attack(930600, "Johto")
 
-the_legendary_beasts2 = the_legendary_beasts1
-the_legendary_beasts3 = the_legendary_beasts2
+the_legendary_beasts2 = silver3 # Defeat Silver
+the_legendary_beasts3 = the_legendary_beasts2 # Talk to Pokefan Derek
 started_eusines_chase = the_legendary_beasts3
 suicune1 = started_eusines_chase & johto_route_41 & has_attack(1044000, "Johto")
 
-eusines_chase0 = started_eusines_chase & johto_route_41
-eusines_chase1 = eusines_chase0 & cianwood_city
+eusines_chase0 = suicune1 # Defeat Suicune Near Cianwood City
+eusines_chase1 = eusines_chase0 & cianwood_city # Talk to Eusine in Cianwood City
 eusine = eusines_chase1 & has_attack(1055000, "Johto")
 
-eusines_chase2 = eusines_chase1
+eusines_chase2 = eusine # Defeat Eusine
 suicune2 = eusines_chase2 & johto_route_42 & has_attack(1115500, "Johto")
 
-eusines_chase3 = eusines_chase2 & johto_route_42
-eusines_chase4 = eusines_chase3 & mahogany_town
+eusines_chase3 = suicune2 # Defeat Suicune near Mahogany Town
+eusines_chase4 = eusines_chase3 & mahogany_town # Talk to Eusine in Mahogany Town
 suicune3 = Has("Johto Elite Champion Badge") & eusines_chase4 & has_attack(3269100, "Kanto")
 
-eusines_chase5 = eusines_chase4 & Has("Johto Elite Champion Badge")
-eusines_chase6 = eusines_chase5 & vermilion_city
+eusines_chase5 = suicune3 # Defeat Suicune Near Vermilion City
+eusines_chase6 = eusines_chase5 & vermilion_city # Talk to Eusine in Vermilion City
 suicune4 = eusines_chase6 & kanto_route_14 & has_attack(3359100, "Kanto")
 
-eusines_chase7 = eusines_chase6 & kanto_route_14
-eusines_chase8 = eusines_chase7 & fuchsia_city
+eusines_chase7 = suicune4 # Defeat Suicune Near Fuchsia City
+eusines_chase8 = eusines_chase7 & fuchsia_city # Talk to Eusine in Fuchsia City
 suicune5 = eusines_chase8 & has_attack(3449100, "Kanto")
 
-eusines_chase9 = eusines_chase8
-eusines_chase10 = eusines_chase9 & bills_house
+eusines_chase9 = suicune5 # Defeat Suicune Near Bill's House
+eusines_chase10 = eusines_chase9 & bills_house # Talk to Eusine in Bill's House
 suicune6 = eusines_chase10 & has_attack(3539100, "Kanto")
 
-team_rocket_again2 = team_rocket_again1 & radio_tower_clear
+team_rocket_again2 = radio_tower_clear # Clear Radio Tower
 completed_team_rocket_again = team_rocket_again2
 started_whirl_guardian = completed_team_rocket_again & new_bark_town
-whirl_guardian0 = started_whirl_guardian & violet_city # talk to kimono girl
-whirl_guardian1 = whirl_guardian0 & Has("Mystery Egg") # hatch 25 eggs
-whirl_guardian2 = whirl_guardian1 & ilex_forest # talk to Kimono Girl
+whirl_guardian0 = started_whirl_guardian & violet_city # Talk to Kimono Girl Zuki in Violet City
+whirl_guardian1 = whirl_guardian0 & Has("Mystery Egg") # Hatch 25 eggs
+whirl_guardian2 = whirl_guardian1 & ilex_forest # Talk to Kimono Girl Naoko in the Ilex Forest
 whirl_guardian3 = whirl_guardian2 & ilex_forest_clear # Clear Ilex Forest
-whirl_guardian4 = whirl_guardian3 & ecruteak_city #Talk to Kimono Girl
-whirl_guardian5 = whirl_guardian4 & ice_path # Talk to Kimono Girl
+whirl_guardian4 = whirl_guardian3 & ecruteak_city # Talk to Kimono Girl Miki at the Ecruteak City Dance Theatre
+whirl_guardian5 = whirl_guardian4 & ice_path # Talk to Kimono Girl Sayo in Ice Path
 whirl_guardian6 = whirl_guardian5 & ice_path_clear # Clear Ice Path
-whirl_guardian7 = whirl_guardian6 & goldenrod_city # Talk to Kimono Girl
+whirl_guardian7 = whirl_guardian6 & goldenrod_city # Talk to Kimono Girl Kuni in Goldenrod City
 whirl_guardian8 = whirl_guardian7 & radio_tower_clear # Clear Radio Tower
-whirl_guardian9 = whirl_guardian8 & whirl_islands # Talk to Kimono Girls
+whirl_guardian9 = whirl_guardian8 & whirl_islands # Meet the Kimono Girls at the Whirl Islands
 whirl_guardian10 = whirl_guardian9 & make_pokemon_rule("Lugia", allow_breed=False) # Catch Lugia
 completed_whirl_guardian = whirl_guardian10
-eusines_chase11 = eusines_chase10
+eusines_chase11 = suicune6 # Catch Suicune
 completed_eusines_chase = eusines_chase11
-the_legendary_beasts4 = the_legendary_beasts3 & johto_roamer & eusines_chase11
+the_legendary_beasts4 = johto_roamer & eusines_chase11 # Catch the Legendary Beasts
 completed_the_legendary_beasts = the_legendary_beasts4
 started_rainbow_guardian = completed_whirl_guardian & completed_the_legendary_beasts & new_bark_town
-rainbow_guardian0 = started_rainbow_guardian & ecruteak_city
-kimono_girls = rainbow_guardian0 & ecruteak_city & has_attack(3300000, "Johto")
+rainbow_guardian0 = started_rainbow_guardian & ecruteak_city # 'Meet the Kimono Girls at the Ecruteak Dance Theatre
+kimono_girls = rainbow_guardian0 & ecruteak_city & has_attack(3300000, "Johto") 
 
-unfinished_business1 = unfinished_business0 & professor_ivys_lab
-unfinished_business2 = unfinished_business1
-unfinished_business3 = unfinished_business2 & azalea_town
-unfinished_business4 = unfinished_business3 & Has("Johto Elite Champion Badge")
-unfinished_business5 = unfinished_business4
-unfinished_business6 = unfinished_business5 & ilex_forest
-spiky_eared_pichu = unfinished_business6 & has_attack(3178500, "Johto")
+unfinished_business1 = professor_ivys_lab # Talk to Professor Ivy in her lab
+unfinished_business2 = unfinished_business1 # Deliver the GS Ball to Professor Oak in Pallet Town
+unfinished_business3 = unfinished_business2 & azalea_town # Deliver the GS Ball to Kurt in Azalea Town
+unfinished_business4 = unfinished_business3 & Has("Johto Elite Champion Badge") # Talk to Kurt again after becoming Champion of Johto
+unfinished_business5 = unfinished_business4 # Talk to Professor Oak in Azalea Town
+unfinished_business6 = unfinished_business5 & ilex_forest # Investigate the shrine in Ilex Forest
+spiky_eared_pichu = unfinished_business6 & has_attack(3178500, "Johto") 
 
-unfinished_business7 = unfinished_business6
-unfinished_business8 = unfinished_business7
-unfinished_business9 = unfinished_business8 & tohjo_falls
+unfinished_business7 = spiky_eared_pichu # Defeat the strange Pichu
+unfinished_business8 = unfinished_business7 # Talk to Professor Oak in Azalea Town
+unfinished_business9 = unfinished_business8 & tohjo_falls # Investigate the Time Distortion in Tohjo Falls
 rocket_boss_giovanni = unfinished_business9 & tohjo_falls & has_attack(3459100, "Johto")
-unfinished_business10 = unfinished_business9
-unfinished_business11 = unfinished_business10
-unfinished_business12 = unfinished_business11
-unfinished_business13 = unfinished_business12
-unfinished_business14 = unfinished_business13
+unfinished_business10 = rocket_boss_giovanni # Defeat Rocket Boss Giovanni
+unfinished_business11 = unfinished_business10 # Talk to Professor Oak in Azalea Town
+unfinished_business12 = unfinished_business11 # Investigate the shrine in Ilex Forest
+unfinished_business13 = unfinished_business12 # Capture Celebi
+unfinished_business14 = unfinished_business13 # Talk to Professor Oak in Azalea Town
 completed_unfinished_business = unfinished_business14
 
 silver6 = Has("Johto Elite Champion Badge") & mt_moon & has_attack(3326791, "Kanto")
@@ -1060,6 +1169,206 @@ can_get_farm_point = Has("Wailmer Pail")
 can_get_contest_token = national_park
 can_get_diamond = Has("Explorer Kit") & has_script("Enhanced Auto Mine Script")
 
+can_get_cheri_berry = True_()
+can_plant_cheri_berry = BerryRule("Cheri")
+can_get_chesto_berry = True_()
+can_plant_chesto_berry = BerryRule("Chesto")
+can_get_pecha_berry = True_()
+can_plant_pecha_berry = BerryRule("Pecha")
+can_get_rawst_berry = True_()
+can_plant_rawst_berry = BerryRule("Rawst")
+can_get_aspear_berry = True_()
+can_plant_aspear_berry = BerryRule("Aspear")
+can_get_leppa_berry = True_()
+can_plant_leppa_berry = BerryRule("Leppa")
+can_get_oran_berry = True_()
+can_plant_oran_berry = BerryRule("Oran")
+can_get_sitrus_berry = True_()
+can_plant_sitrus_berry = BerryRule("Sitrus")
+has_2_plots = HasGroup("Plot Berries", 1)
+has_3_plots = HasGroup("Plot Berries", 2)
+has_4_plots = HasGroup("Plot Berries", 3)
+has_5_plots = HasGroup("Plot Berries", 4)
+has_6_plots = HasGroup("Plot Berries", 5)
+has_7_plots = HasGroup("Plot Berries", 6)
+has_8_plots = HasGroup("Plot Berries", 7)
+has_9_plots = HasGroup("Plot Berries", 8)
+has_19_plots = HasGroup("Plot Berries", 18)
+has_20_plots = HasGroup("Plot Berries", 19)
+has_21_plots = HasGroup("Plot Berries", 20)
+has_22_plots = HasGroup("Plot Berries", 21)
+has_23_plots = HasGroup("Plot Berries", 22)
+has_24_plots = HasGroup("Plot Berries", 23)
+has_25_plots = HasGroup("Plot Berries", 24)
+
+can_get_persim_berry = berry_forest_entry | radio_tower_entry | (can_plant_oran_berry & can_plant_pecha_berry) # More locations
+can_plant_persim_berry = BerryRule("Persim")
+can_get_razz_berry =  berry_forest_entry | safari_zone | radio_tower_entry | (can_plant_cheri_berry & can_plant_leppa_berry) # More locations
+can_plant_razz_berry = BerryRule("Razz")
+can_get_bluk_berry = berry_forest_entry | radio_tower_entry | (can_plant_chesto_berry & can_plant_leppa_berry) # More locations
+can_plant_bluk_berry = BerryRule("Bluk")
+can_get_nanab_berry = berry_forest_entry | safari_zone | radio_tower_entry | (can_plant_pecha_berry & can_plant_aspear_berry) # More locations
+can_plant_nanab_berry = BerryRule("Nanab")
+can_get_wepear_berry = berry_forest_entry | radio_tower_entry | (can_plant_rawst_berry & can_plant_oran_berry) # More locations
+can_plant_wepear_berry = BerryRule("Wepear")
+can_get_pinap_berry = radio_tower_entry | safari_zone | (can_plant_aspear_berry & can_plant_sitrus_berry) # More locations
+can_plant_pinap_berry = BerryRule("Pinap")
+can_get_figy_berry = pokemon_mansion_entry | radio_tower_entry | (can_plant_cheri_berry & has_4_plots) # More locations
+can_plant_figy_berry = BerryRule("Figy")
+can_get_wiki_berry = digletts_cave_entry | radio_tower_entry | (can_plant_chesto_berry & has_4_plots) # More locations
+can_plant_wiki_berry = BerryRule("Wiki")
+can_get_mago_berry = radio_tower_entry | (can_plant_pecha_berry & has_4_plots) # More locations
+can_plant_mago_berry = BerryRule("Mago")
+can_get_aguav_berry = radio_tower_entry | (can_plant_rawst_berry & has_4_plots) # More locations
+can_plant_aguav_berry = BerryRule("Aguav")
+can_get_iapapa_berry = berry_forest_entry | radio_tower_entry | (can_plant_aspear_berry & has_4_plots) # More locations
+can_plant_iapapa_berry = BerryRule("Iapapa")
+can_get_lum_berry = (
+    berry_forest_entry | radio_tower_entry
+    | WorldOptionRule(lambda world: make_multi_pokemon_rule(["Mew", "Celebi", "Flowering Celebi", "Grinch Celebi", "Shaymin (Land)", "Shaymin (Sky)",], False, False))
+    | (can_plant_sitrus_berry & can_plant_oran_berry & can_plant_aspear_berry & can_plant_leppa_berry & can_plant_pecha_berry & can_plant_rawst_berry & can_plant_chesto_berry & can_plant_cheri_berry) # More locations
+)
+can_plant_lum_berry = BerryRule("Lum")
+can_get_pomeg_berry = can_plant_mago_berry & can_plant_iapapa_berry & has_3_plots
+can_plant_pomeg_berry = BerryRule("Pomeg")
+can_get_kelpsy_berry = can_plant_chesto_berry & can_plant_persim_berry & has_3_plots # Hoppy Town Fishing Pond
+can_plant_kelpsy_berry = BerryRule("Kelpsy")
+can_get_qualot_berry = can_plant_pinap_berry & can_plant_mago_berry & has_3_plots # Pinkan Mountain
+can_plant_qualot_berry = BerryRule("Qualot")
+can_get_hondew_berry = can_plant_aguav_berry & can_plant_figy_berry & can_plant_wiki_berry & has_4_plots # More locations
+can_plant_hondew_berry = BerryRule("Hondew")
+can_get_grepa_berry = can_plant_figy_berry & can_plant_aguav_berry & has_3_plots
+can_plant_grepa_berry = BerryRule("Grepa")
+can_get_tamato_berry = can_plant_razz_berry & can_plant_pomeg_berry & has_2_plots # More locations
+can_plant_tamato_berry = BerryRule("Tamato")
+can_get_cornn_berry = can_plant_leppa_berry & can_plant_bluk_berry & can_plant_wiki_berry & has_4_plots
+can_plant_cornn_berry = BerryRule("Cornn")
+can_get_magost_berry = can_plant_pecha_berry & can_plant_nanab_berry & can_plant_mago_berry & has_4_plots # Pinkan Mountain
+can_plant_magost_berry = BerryRule("Magost")
+can_get_rabuta_berry = can_plant_aspear_berry & can_plant_aguav_berry & has_2_plots
+can_plant_rabuta_berry = BerryRule("Rabuta")
+can_get_nomel_berry = can_plant_pinap_berry & can_plant_wepear_berry & has_3_plots
+can_plant_nomel_berry = BerryRule("Nomel")
+can_get_spelon_berry = can_plant_tamato_berry & has_9_plots
+can_plant_spelon_berry = BerryRule("Spelon")
+can_get_pamtre_berry = can_plant_cornn_berry & has_9_plots
+can_plant_pamtre_berry = BerryRule("Pamtre")
+can_get_watmel_berry = can_plant_magost_berry & has_9_plots # Pinkan Mountain
+can_plant_watmel_berry = BerryRule("Watmel")
+can_get_durin_berry = can_plant_rabuta_berry & has_9_plots # Hoppy Town Fishing Pond
+can_plant_durin_berry = BerryRule("Durin")
+can_get_belue_berry = can_plant_nomel_berry & has_9_plots # Hoppy Town Fishing Pond
+can_plant_belue_berry = BerryRule("Belue")
+can_get_pinkan_berry = can_plant_nanab_berry & can_plant_pecha_berry & can_plant_mago_berry & can_plant_persim_berry & can_plant_qualot_berry & can_plant_magost_berry & can_plant_watmel_berry & has_8_plots
+can_plant_pinkan_berry = BerryRule("Pinkan")
+can_get_occa_berry = can_plant_razz_berry & can_plant_figy_berry & can_plant_tamato_berry & can_plant_spelon_berry & has_5_plots
+can_plant_occa_berry = BerryRule("Occa")
+can_get_wacan_berry = can_plant_pinap_berry & can_plant_iapapa_berry & can_plant_qualot_berry & can_plant_grepa_berry & has_5_plots
+can_plant_wacan_berry = BerryRule("Wacan")
+can_get_rindo_berry = can_plant_figy_berry & can_plant_aguav_berry & has_3_plots
+can_plant_rindo_berry = BerryRule("Rindo")
+can_get_chople_berry = can_plant_spelon_berry & has_4_plots
+can_plant_chople_berry = BerryRule("Chople")
+can_get_kebia_berry = can_plant_pamtre_berry & has_4_plots
+can_plant_kebia_berry = BerryRule("Kebia")
+can_get_shuca_berry = can_plant_watmel_berry & has_4_plots
+can_plant_shuca_berry = BerryRule("Shuca")
+can_get_coba_berry = can_plant_wiki_berry & can_plant_aguav_berry & has_3_plots | can_plant_chesto_berry & can_plant_aguav_berry & has_3_plots
+can_plant_coba_berry = BerryRule("Coba")
+can_get_passho_berry = can_plant_chesto_berry & can_plant_oran_berry & can_plant_kelpsy_berry & can_plant_coba_berry & has_5_plots
+can_plant_passho_berry = BerryRule("Passho")
+can_get_yache_berry = can_plant_passho_berry
+can_plant_yache_berry = BerryRule("Yache")
+can_get_payapa_berry = can_plant_wiki_berry & can_plant_cornn_berry & can_plant_bluk_berry & can_plant_pamtre_berry & has_5_plots
+can_plant_payapa_berry = BerryRule("Payapa")
+can_get_tanga_berry = can_plant_rindo_berry & has_9_plots
+can_plant_tanga_berry = BerryRule("Tanga")
+can_get_charti_berry = can_plant_cornn_berry & has_4_plots
+can_plant_charti_berry = BerryRule("Charti")
+can_get_kasib_berry = (HasGroup("Fourth Gen Berries", 1) | HasGroup("Fifth Gen Berries", 1)) & can_plant_cheri_berry
+can_plant_kasib_berry = BerryRule("Kasib")
+can_get_haban_berry = can_plant_occa_berry & can_plant_passho_berry & can_plant_rindo_berry & can_plant_wacan_berry & has_5_plots
+can_plant_haban_berry = BerryRule("Haban")
+can_get_colbur_berry = can_plant_rabuta_berry & can_plant_kasib_berry & can_plant_payapa_berry & has_4_plots
+can_plant_colbur_berry = BerryRule("Colbur")
+can_get_babiri_berry = can_plant_charti_berry & can_plant_shuca_berry & has_9_plots
+can_plant_babiri_berry = BerryRule("Babiri")
+can_get_chilan_berry = can_plant_chople_berry & has_4_plots
+can_plant_chilan_berry = BerryRule("Chilan")
+can_get_roseli_berry = can_plant_mago_berry & can_plant_magost_berry & can_plant_nanab_berry & can_plant_watmel_berry & has_5_plots
+can_plant_roseli_berry = BerryRule("Roseli")
+can_get_snover_berry = can_plant_babiri_berry & has_21_plots
+can_plant_snover_berry = BerryRule("Snover")
+can_get_micle_berry = can_plant_pamtre_berry & has_21_plots
+can_plant_micle_berry = BerryRule("Micle")
+can_get_custap_berry = Has("Watmel Berry Unlock") & ((can_plant_watmel_berry & has_21_plots) | (can_plant_pinkan_berry & has_19_plots))
+can_plant_custap_berry = BerryRule("Custap")
+can_get_jaboca_berry = can_plant_durin_berry & has_21_plots
+can_plant_jaboca_berry = BerryRule("Jaboca")
+can_get_rowap_berry = can_plant_belue_berry & has_21_plots
+can_plant_rowap_berry = BerryRule("Rowap")
+can_get_liechi_berry = can_plant_passho_berry & has_23_plots # Hoenn Questline
+can_plant_liechi_berry = BerryRule("Liechi")
+can_get_ganlon_berry = can_plant_shuca_berry & has_23_plots # Hoenn Questline
+can_plant_ganlon_berry = BerryRule("Ganlon")
+can_get_salac_berry = can_plant_coba_berry & has_23_plots # Hoenn Questline
+can_plant_salac_berry = BerryRule("Salac")
+can_get_kee_berry = can_plant_liechi_berry & can_plant_ganlon_berry & has_3_plots # needs Hoenn Quest Berries
+can_plant_kee_berry = BerryRule("Kee")
+can_get_petaya_berry = can_plant_kasib_berry & can_plant_payapa_berry & can_plant_yache_berry & can_plant_shuca_berry & can_plant_wacan_berry & can_plant_chople_berry & can_plant_coba_berry & can_plant_kebia_berry & can_plant_haban_berry & can_plant_colbur_berry & can_plant_babiri_berry & can_plant_charti_berry & can_plant_tanga_berry & can_plant_occa_berry & can_plant_rindo_berry & can_plant_passho_berry & can_plant_roseli_berry & can_plant_chilan_berry & has_25_plots
+can_plant_petaya_berry = BerryRule("Petaya")
+can_get_maranga_berry = can_plant_salac_berry & can_plant_petaya_berry & has_3_plots # needs Hoenn Quest Berries
+can_plant_maranga_berry = BerryRule("Maranga")
+can_get_apicot_berry = can_plant_chilan_berry & has_23_plots # Sinnoh QuestLine
+can_plant_apicot_berry = BerryRule("Apicot")
+can_get_lansat_berry = can_plant_roseli_berry & has_23_plots # Sinnoh QuestLine
+can_plant_lansat_berry = BerryRule("Lansat")
+
+def enigma_berry_rule(world: "PokeclickerWorld") -> Rule:
+    rule = has_9_plots
+    for berry in world.enigma_berries:
+        rule &= BerryRule(berry)
+    return rule
+
+can_get_enigma_berry = WorldOptionRule(enigma_berry_rule)
+can_plant_enigma_berry = BerryRule("Enigma")
+can_get_starf_berry = can_plant_roseli_berry & has_22_plots | can_plant_haban_berry & can_plant_enigma_berry & has_22_plots
+can_plant_starf_berry = BerryRule("Starf")
+can_get_hopo_berry = False_()
+can_plant_hopo_berry = BerryRule("Hopo")
+
+def has_berry(berry: str):
+    """Checks if the player can obtain a specific berry."""
+    return BerryRule(berry)
+
+plot_berries = ["Cheri", "Chesto", "Pecha", "Rawst", "Aspear", "Leppa", "Oran", "Sitrus", "Persim", "Razz", "Bluk", "Nanab", "Wepear", "Pinap", "Figy", "Wiki", "Mago", "Aguav", "Iapapa", "Lum", "Pomeg", "Kelpsy", "Qualot", "Hondew"]
+cheri_rule = has_berry("Cheri")
+def all_plots_unlocked():
+    rule = True_()
+    for berry in plot_berries:
+        rule &= has_berry(berry)
+    return rule
+
+can_get_normal_gems = Has("Gem Case")
+can_get_fire_gems = Has("Gem Case") & (pokemon_mansion_entry | CanReachLocation("Blaine") | kanto_route_8)
+can_get_water_gems = Has("Gem Case") & (cerulean_city | CanReachLocation("Misty") | ((Has("Super Rod") | has_seasonal_events) & kanto_route_22))
+can_get_electric_gems = Has("Gem Case") & ((vermilion_city & Has("Cascade Badge")) | power_plant_entry | CanReachLocation("Lt. Surge"))
+can_get_grass_gems = Has("Gem Case") & (kanto_route_24 | CanReachLocation("Erika"))
+can_get_ice_gems = Has("Gem Case") & (seafoam_islands_entry | ice_path_entry | CanReachLocation("Pryce") | CanReachLocation("Lorelei"))
+can_get_fighting_gems = Has("Gem Case") & (fighting_dojo | CanReachLocation("Chuck"))
+can_get_poison_gems = Has("Gem Case") & (viridian_forest_entry | CanReachLocation("Koga"))
+can_get_ground_gems = Has("Gem Case") & (digletts_cave_entry | CanReachLocation("Giovanni"))
+can_get_flying_gems = Has("Gem Case") & (kanto_route_1 | CanReachLocation("Falkner"))
+can_get_psychic_gems = Has("Gem Case") & (kanto_route_24 | CanReachLocation("Sabrina"))
+can_get_bug_gems = Has("Gem Case") & (viridian_forest_entry | CanReachLocation("Bugsy"))
+can_get_rock_gems = Has("Gem Case") & (mt_moon_entry | CanReachLocation("Brock"))
+can_get_ghost_gems = Has("Gem Case") & (pokemon_tower_entry | CanReachLocation("Morty") | CanReachLocation("Agatha"))
+can_get_dragon_gems = Has("Gem Case") & (blackthorn_city | CanReachLocation("Clair"))
+can_get_dark_gems = Has("Gem Case") & (johto_route_42 | CanReachLocation("Karen"))
+can_get_steel_gems = Has("Gem Case") & (power_plant_entry | CanReachLocation("Jasmine"))
+can_get_fairy_gems = Has("Gem Case") & mt_moon_entry
+
+
 ITEM_TYPES = {
     "Moon Stone": can_get_moon_stone,
     "Leaf Stone": can_get_leaf_stone,
@@ -1074,6 +1383,7 @@ ITEM_TYPES = {
     "Upgrade": can_get_upgrade,
     "Dragon Scale": can_get_dragon_scale,
     "Ice Stone": can_get_ice_stone,
+    "Gracidea": False_(),
     "Black Glasses": can_get_black_glasses,
     "Pinkan Berry": False_(),
     "Palaeontologist Token": can_get_palaeontologist_token,
@@ -1082,7 +1392,7 @@ ITEM_TYPES = {
     "Old Amber": Has("Kanto") & can_get_fossil,
     "Root Fossil": Has("Hoenn") & can_get_fossil,
     "Claw Fossil": Has("Hoenn") & can_get_fossil,
-    "Snover Berry": False_(),
+    "Snover Berry": can_plant_babiri_berry & has_20_plots,
     "Skull Fossil": Has("Sinnoh") & can_get_fossil,
     "Armor Fossil": Has("Sinnoh") & can_get_fossil,
     "Odd Keystone": False_(),
@@ -1115,25 +1425,95 @@ ITEM_TYPES = {
     'diamond': can_get_diamond,
     'contestToken': can_get_contest_token,
     'battlePoint': False_(),
-    'Normal Gems': False_(),
-    'Water Gems': False_(),
-    'Fire Gems': False_(),
-    'Grass Gems': False_(),
-    'Electric Gems': False_(),
-    'Fighting Gems': False_(),
-    'Psychic Gems': False_(),
-    'Poison Gems': False_(),
-    'Ground Gems': False_(),
-    'Flying Gems': False_(),
-    'Rock Gems': False_(),
-    'Bug Gems': False_(),
-    'Ice Gems': False_(),
-    'Ghost Gems': False_(),
-    'Dragon Gems': False_(),
-    'Dark Gems': False_(),
-    'Steel Gems': False_(),
-    'Fairy Gems': False_(),
-    'Relic Gold': has_seasonal_events
+    'Normal Gems': can_get_normal_gems,
+    'Water Gems': can_get_water_gems,
+    'Fire Gems': can_get_fire_gems,
+    'Grass Gems': can_get_grass_gems,
+    'Electric Gems': can_get_electric_gems,
+    'Fighting Gems': can_get_fighting_gems,
+    'Psychic Gems': can_get_psychic_gems,
+    'Poison Gems': can_get_poison_gems,
+    'Ground Gems': can_get_ground_gems,
+    'Flying Gems': can_get_flying_gems,
+    'Rock Gems': can_get_rock_gems,
+    'Bug Gems': can_get_bug_gems,
+    'Ice Gems': can_get_ice_gems,
+    'Ghost Gems': can_get_ghost_gems,
+    'Dragon Gems': can_get_dragon_gems,
+    'Dark Gems': can_get_dark_gems,
+    'Steel Gems': can_get_steel_gems,
+    'Fairy Gems': can_get_fairy_gems,
+    'Relic Gold': has_seasonal_events,
+    'Cheri': True_(),
+    'Chesto': True_(),
+    'Pecha': True_(),
+    'Rawst': True_(),
+    'Aspear': True_(),
+    'Leppa': True_(),
+    'Oran': True_(),
+    'Sitrus': True_(),
+    'Persim': can_get_persim_berry,
+    'Razz': can_get_razz_berry,
+    'Bluk': can_get_bluk_berry,
+    'Nanab': can_get_nanab_berry,
+    'Wepear': can_get_wepear_berry,
+    'Pinap': can_get_pinap_berry,
+    'Figy': can_get_figy_berry,
+    'Wiki': can_get_wiki_berry,
+    'Mago': can_get_mago_berry,
+    'Aguav': can_get_aguav_berry,
+    'Iapapa': can_get_iapapa_berry,
+    'Lum': can_get_lum_berry,
+    'Pomeg': can_get_pomeg_berry,
+    'Kelpsy': can_get_kelpsy_berry, # Hoppy Town Fishing Pond
+    'Qualot': can_get_qualot_berry, # Pinkan Mountain
+    'Hondew': can_get_hondew_berry, # More locationss
+    'Grepa': can_get_grepa_berry,
+    'Tamato': can_get_tamato_berry, # More locations
+    'Cornn': can_get_cornn_berry,
+    'Magost': can_get_magost_berry,
+    'Rabuta': can_get_rabuta_berry,
+    'Nomel': can_get_nomel_berry,
+    'Spelon': can_get_spelon_berry,
+    'Pamtre': can_get_pamtre_berry,
+    'Watmel': can_get_watmel_berry,
+    'Durin': can_get_durin_berry,
+    'Belue': can_get_belue_berry,
+    'Pinkan': can_get_pinkan_berry,
+    'Occa': can_get_occa_berry,
+    'Passho': can_get_passho_berry,
+    'Wacan': can_get_wacan_berry,
+    'Rindo': can_get_rindo_berry,
+    'Yache': can_get_yache_berry,
+    'Chople': can_get_chople_berry,
+    'Kebia': can_get_kebia_berry,
+    'Shuca': can_get_shuca_berry,
+    'Coba': can_get_coba_berry,
+    'Payapa': can_get_payapa_berry,
+    'Tanga': can_get_tanga_berry,
+    'Charti': can_get_charti_berry,
+    'Kasib': can_get_kasib_berry,
+    'Haban': can_get_haban_berry,
+    'Colbur': can_get_colbur_berry,
+    'Babiri': can_get_babiri_berry,
+    'Chilan': can_get_chilan_berry,
+    'Roseli': can_get_roseli_berry,
+    'Snover': can_get_snover_berry,
+    'Micle': can_get_micle_berry,
+    'Custap': can_get_custap_berry,
+    'Jaboca': can_get_jaboca_berry,
+    'Rowap': can_get_rowap_berry,
+    'Kee': can_get_kee_berry,
+    'Maranga': can_get_maranga_berry,
+    'Liechi': can_get_liechi_berry,
+    'Ganlon': can_get_ganlon_berry,
+    'Salac': can_get_salac_berry,
+    'Petaya': can_get_petaya_berry,
+    'Apicot': can_get_apicot_berry,
+    'Lansat': can_get_lansat_berry,
+    'Starf': can_get_starf_berry,
+    'Enigma': can_get_enigma_berry,
+    'Hopo': can_get_hopo_berry,
 }
 
 def can_get_item(item_type: str):
@@ -1141,7 +1521,6 @@ def can_get_item(item_type: str):
     if item_type not in ITEM_TYPES:
         raise ValueError(f"Invalid item type: {item_type}")
     return ITEM_TYPES[item_type]
-
 
 # Questlines
 tutorial_quests0 = True_()  # defeat starter
@@ -1158,7 +1537,10 @@ completed_tutorial_quests = tutorial_quests8 & pewter_city & has_attack(2092, "K
 
 
 started_mining_expedition = fuchsia_city & has_attack(137100, "Kanto")  # Beat Koga
-mining_expedition = started_mining_expedition & Has("Explorer Kit")
+mining_expedition0 = started_mining_expedition & Has("Explorer Kit")
+mining_expedition1 = mining_expedition0 & has_script("Enhanced Auto Mine Script")
+completed_mining_expedition = mining_expedition1
+
 
 started_bills_grandpa_treasure_hunt = pallet_town & kanto_route_25
 bills_grandpa_treasure_hunt0 = started_bills_grandpa_treasure_hunt & bills_house
@@ -1173,24 +1555,31 @@ bills_grandpa = completed_bills_grandpa_treasure_hunt
 started_persons_of_interest = completed_team_rocket
 persons_of_interest0 = started_persons_of_interest & saffron_city
 persons_of_interest1 = started_persons_of_interest & pewter_city
+completed_persons_of_interest = persons_of_interest1
 
 started_sick_ampharos = ecruteak_city & Has("Plain Badge") & has_attack(517000, "Johto")
-sick_ampharos1 = started_sick_ampharos & olivine_lighthouse_clear
-sick_ampharos2 = sick_ampharos1 & cianwood_city
-completed_sick_ampharos = sick_ampharos2
+sick_ampharos0 = started_sick_ampharos & olivine_lighthouse_clear
+sick_ampharos1 = sick_ampharos0 # Talk to Jasmine in the lighthouse
+sick_ampharos2 = sick_ampharos1 & cianwood_city # Talk to the Pharmacist in Cianwood City
+sick_ampharos3 = sick_ampharos2 & has_attack(360000, "Johto", 30) #  Defeat Chuck
+sick_ampharos4 = sick_ampharos3 # Talk to the Pharmacist again
+sick_ampharos5 = sick_ampharos4 # Give Amphy the Medicine
+sick_ampharos6 = sick_ampharos5 # Talk to Jasmine
+completed_sick_ampharos = sick_ampharos6
 
-rainbow_guardian1 = rainbow_guardian0 & kimono_girls
-rainbow_guardian2 = rainbow_guardian1 & make_pokemon_rule("Ho-Oh", allow_breed=False)
+rainbow_guardian1 = kimono_girls # Defeat the Kimono Girls
+rainbow_guardian2 = rainbow_guardian1 & make_pokemon_rule("Ho-Oh", allow_breed=False) # Catch Ho-Oh
 completed_rainbow_guardian = rainbow_guardian2
 
 started_how_blue_mouse = has_seasonal_events & any_bulletin_board()
 how_blue_mouse = started_how_blue_mouse & make_pokemon_rule("Marill", allow_breed=False)
+completed_how_blue_mouse = how_blue_mouse
 
 started_egg_hunt = has_seasonal_events & any_bulletin_board()
-egg_hunt0 = started_egg_hunt & viridian_forest & dungeon_attack_needed(102, 300000, True, "Kanto")
-egg_hunt1 = egg_hunt0 & ilex_forest & dungeon_attack_needed(82200, 900000, True, "Johto")
-egg_hunt2 = egg_hunt1 #& petalburg_woods & dungeon_attack_needed(380000, 2700000, True, "Hoenn")
-egg_hunt3 = egg_hunt2
+egg_hunt0 = started_egg_hunt & viridian_forest & dungeon_attack_needed(102, 300000, True, "Kanto") # Defeat the Egg Pokemon in Viridian Forest
+egg_hunt1 = egg_hunt0 & ilex_forest & dungeon_attack_needed(82200, 900000, True, "Johto") # Defeat the Egg Pokemon in Ilex Forest
+egg_hunt2 = egg_hunt1 #& petalburg_woods & dungeon_attack_needed(380000, 2700000, True, "Hoenn") # Defeat the Egg Pokemon in Petalburg Woods
+egg_hunt3 = egg_hunt2 # Talk to the Egg Hunter in Petalburg Woods
 completed_egg_hunt = egg_hunt3
 
 # Special Conditions
@@ -1278,3 +1667,12 @@ def region_safari(region: str):
     if region not in SAFARI_REGIONS:
         return False_()
     return SAFARI_REGIONS[region]
+
+def get_pirate_treasure_map_dungeon():
+    from .dungeon_data import DUNGEON_RULES
+
+    return WorldOptionRule(
+        lambda world: DUNGEON_RULES[
+            functionify(world.pirate_treasure_map_dungeon)
+        ]["clear"]
+    )

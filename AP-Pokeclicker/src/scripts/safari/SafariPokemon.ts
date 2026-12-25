@@ -60,6 +60,9 @@ class SafariPokemon implements PokemonInterface {
     }
 
     public get catchFactor(): number {
+        if ((window as any).APFlags?.options?.pokeballs_auto_catch) {
+            return 100;
+        }
         const oakBonus = App.game.oakItems.calculateBonus(OakItemType.Magic_Ball);
         let catchF = this.baseCatchFactor + oakBonus + (this.levelModifier * 10);
         if (this.eating > 0) {

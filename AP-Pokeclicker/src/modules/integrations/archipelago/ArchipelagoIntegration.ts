@@ -2,6 +2,12 @@ import BadgeEnums from '../../enums/Badges';
 import NotificationConstants from '../../notifications/NotificationConstants';
 import Notifier from '../../notifications/Notifier';
 import itemNotificationType from './itemNotificationType';
+import {
+    effectiveMultiplier,
+    MultiplierOption,
+    MultiplierOptions,
+    multiplierItemEffects,
+} from './progressiveMultipliers';
 
 import {
     // BouncedPacket, JSONRecord, itemsHandlingFlags,LocationInfoPacket, MessageNode,
@@ -14,11 +20,13 @@ import OakItemType from '../../enums/OakItemType';
 import * as GameConstants from '../../GameConstants';
 import Rand from '../../utilities/Rand';
 import BuyKeyItem from '../../items/buyKeyItem';
+import BuyOakItem from '../../items/buyOakItem';
 import PokemonItem from '../../items/PokemonItem';
 import { getPokemonByName } from '../../pokemons/PokemonHelper';
 import { UndergroundController } from '../../underground/UndergroundController';
 import UndergroundItems from '../../underground/UndergroundItems';
 import { Underground } from '../../underground/Underground';
+import BerryType from '../../enums/BerryType';
 
 // Modules-side Archipelago integration. This file keeps all Archipelago client
 // logic inside the modules build (webpack) and exposes a runtime global that
@@ -30,6 +38,8 @@ class ArchipelagoIntegrationModule {
     public connected = false;
     public disconnected = true;
     public lastError: any = null;
+    private hasConnected = false;
+    private disconnectWarningActive = false;
     // Queue outbound location checks until we're connected
     private pendingLocationChecks: number[] = [];
     // Queue inbound item packets until the game is ready
@@ -37,7 +47,9 @@ class ArchipelagoIntegrationModule {
     // If set by the public login() wrapper, prefer calling the package's
     // login(host:port, player, game[, password]) with these arguments during init.
     private preferLoginCall: { server: string; player: string; game: string; password?: string } | null = null;
-    private nowItems: {};
+    private nowItems: Record<string, number> = {};
+    private configuredMultipliers: MultiplierOptions | null = null;
+    private multiplierGame: typeof App.game | null = null;
 
     // Packets must run one at a time; the async storage fetch on a sync packet would otherwise race with later packets.
     private packetQueue: Promise<void> = Promise.resolve();
@@ -206,9 +218,60 @@ class ArchipelagoIntegrationModule {
         }
     }
 
+    private applyMultiplierOverridesFromOptions() {
+        if (this.multiplierGame !== App.game) {
+            App.game.multiplier.addBonus('eggStep', () => (window as any).APFlags.options.egg_step_multiplier, 'Archipelago');
+            this.multiplierGame = App.game;
+        }
+    }
+
+    private updateProgressiveMultipliers() {
+        if (!this.configuredMultipliers) return;
+        const flags = (window as any).APFlags;
+        const options = flags.options;
+        const receivedItems = new Map<MultiplierOption, { progressive: number; regressive: number }>();
+        Object.entries(multiplierItemEffects).forEach(([id, { key, delta }]) => {
+            const counts = receivedItems.get(key) || { progressive: 0, regressive: 0 };
+            const count = this.nowItems[id] || 0;
+            if (delta > 0) {
+                counts.progressive = count;
+            } else {
+                counts.regressive = count;
+            }
+            receivedItems.set(key, counts);
+        });
+        receivedItems.forEach((counts, key) => {
+            options[key] = effectiveMultiplier(this.configuredMultipliers, key, counts.progressive, counts.regressive);
+        });
+        flags.set('roaming_encounter_multiplier', options.roaming_encounter_multiplier);
+        Object.keys(flags).filter(key => key.endsWith('_roamer_unlocked') && flags[key]).forEach(key => {
+            flags.set(key.replace(/_unlocked$/, '_rate'), options.roaming_encounter_multiplier);
+        });
+    }
+
     public onGameLoaded() {
         this.applyStartingLevelOverridesFromOptions();
         this.applyChallengeOverridesFromOptions();
+        this.applyMultiplierOverridesFromOptions();
+    }
+
+    private async showDisconnectWarning() {
+        if (!this.hasConnected || this.disconnectWarningActive) return;
+        this.disconnectWarningActive = true;
+        try {
+            while (this.disconnected) {
+                const reconnect = await Notifier.warning({
+                    title: 'Disconnected',
+                    message: 'Your client has lost connection to the server. Location checks will be queued until you reconnect.',
+                    type: NotificationConstants.NotificationOption.danger,
+                    confirm: 'Reconnect',
+                });
+                if (!reconnect || !this.disconnected) return;
+                await (window as any).apLoginFromSaveSelector();
+            }
+        } finally {
+            this.disconnectWarningActive = false;
+        }
     }
 
     // Initialize and optionally auto-connect. We dynamically import the runtime
@@ -216,6 +279,8 @@ class ArchipelagoIntegrationModule {
     public async init(serverUrl = 'ws://localhost:38281', playerName = 'Player', password?: string) {
 
         this.client = new Client();
+        const client = this.client;
+        this.lastError = null;
 
         type Players = Record<number, {
             slot: number,
@@ -237,20 +302,36 @@ class ArchipelagoIntegrationModule {
             progressive_auto_safari_zone: number,
             include_seasonal_events: boolean,
             include_codes_as_items: boolean,
+            berry_sanity: number,
             underground_starting_level: number,
-            safari_starting_level: number
-            roaming_encounter_multiplier: number,
+            safari_starting_level: number,
+            roaming_encounter_multiplier_starting_value: number,
+            roaming_encounter_multiplier_ending_value: number,
             roaming_encounter_multiplier_route: boolean,
-            pokedollar_multiplier: number,
-            dungeon_token_multiplier: number,
-            quest_point_multiplier: number,
-            diamond_multiplier: number,
-            farm_point_multiplier: number,
-            battle_point_multiplier: number,
-            contest_token_multiplier: number,
-            exp_multiplier: number,
-            wanderer_appearance_multiplier: number,
+            pokedollar_multiplier_starting_value: number,
+            pokedollar_multiplier_ending_value: number,
+            dungeon_token_multiplier_starting_value: number,
+            dungeon_token_multiplier_ending_value: number,
+            quest_point_multiplier_starting_value: number,
+            quest_point_multiplier_ending_value: number,
+            diamond_multiplier_starting_value: number,
+            diamond_multiplier_ending_value: number,
+            farm_point_multiplier_starting_value: number,
+            farm_point_multiplier_ending_value: number,
+            battle_point_multiplier_starting_value: number,
+            battle_point_multiplier_ending_value: number,
+            contest_token_multiplier_starting_value: number,
+            contest_token_multiplier_ending_value: number,
+            exp_multiplier_starting_value: number,
+            exp_multiplier_ending_value: number,
+            egg_step_multiplier_starting_value: number,
+            egg_step_multiplier_ending_value: number,
+            wanderer_appearance_multiplier_starting_value: number,
+            wanderer_appearance_multiplier_ending_value: number,
             wanderer_catch_rate: number,
+            pokeballs_auto_catch: boolean,
+            self_breeding_in_logic: boolean,
+            gem_upgrade_sanity: boolean,
             regional_attack_debuff: boolean,
             require_complete_pokedex: boolean,
             no_click_attack: boolean,
@@ -261,9 +342,11 @@ class ArchipelagoIntegrationModule {
             no_vitamins: boolean,
             // slow_evs: boolean,
             real_evolution: boolean,
+            pirate_treasure_map_dungeon: string,
+            enigma_berries?: string[];
             event_location_counts: Record<string, number>
 
-        };
+        } & MultiplierOptions;
         let options: GameOptions = {
             dexsanity: 0,
             include_alt_pokemon: false,
@@ -275,20 +358,36 @@ class ArchipelagoIntegrationModule {
             progressive_auto_safari_zone: 0,
             include_seasonal_events: true,
             include_codes_as_items: false,
+            berry_sanity: 0,
             underground_starting_level: 0,
             safari_starting_level: 1,
-            roaming_encounter_multiplier: 1,
+            roaming_encounter_multiplier_starting_value: 2,
+            roaming_encounter_multiplier_ending_value: 2,
             roaming_encounter_multiplier_route: true,
-            pokedollar_multiplier: 1,
-            dungeon_token_multiplier: 1,
-            quest_point_multiplier: 1,
-            diamond_multiplier: 1,
-            farm_point_multiplier: 1,
-            battle_point_multiplier: 1,
-            contest_token_multiplier: 1,
-            exp_multiplier: 1,
-            wanderer_appearance_multiplier: 1,
+            pokedollar_multiplier_starting_value: 1,
+            pokedollar_multiplier_ending_value: 1,
+            dungeon_token_multiplier_starting_value: 1,
+            dungeon_token_multiplier_ending_value: 1,
+            quest_point_multiplier_starting_value: 1,
+            quest_point_multiplier_ending_value: 1,
+            diamond_multiplier_starting_value: 1,
+            diamond_multiplier_ending_value: 1,
+            farm_point_multiplier_starting_value: 1,
+            farm_point_multiplier_ending_value: 1,
+            battle_point_multiplier_starting_value: 1,
+            battle_point_multiplier_ending_value: 1,
+            contest_token_multiplier_starting_value: 1,
+            contest_token_multiplier_ending_value: 1,
+            exp_multiplier_starting_value: 1,
+            exp_multiplier_ending_value: 1,
+            egg_step_multiplier_starting_value: 1,
+            egg_step_multiplier_ending_value: 1,
+            wanderer_appearance_multiplier_starting_value: 1,
+            wanderer_appearance_multiplier_ending_value: 1,
             wanderer_catch_rate: 1,
+            pokeballs_auto_catch: false,
+            self_breeding_in_logic: false,
+            gem_upgrade_sanity: false,
             regional_attack_debuff: true,
             require_complete_pokedex: true,
             no_click_attack: false,
@@ -299,6 +398,7 @@ class ArchipelagoIntegrationModule {
             no_vitamins: false,
             // slow_evs: false,
             real_evolution: false,
+            pirate_treasure_map_dungeon: 'Viridian Forest',
             event_location_counts: {},
         };
 
@@ -406,13 +506,22 @@ class ArchipelagoIntegrationModule {
         };
 
 
-        w.scoutShopItem = (item: Item): Promise<string | undefined> => {
+        w.scoutShopItem = (item: Item, showOakItemName = false): Promise<string | undefined> => {
             if (item instanceof BuyKeyItem && item.locationId !== null) {
                 return w.scout(item.locationId).then(result => {
                     if (this.client.room.checkedLocations.includes(item.locationId)) {
                         item.isPurchased(true);
                     }
-                    return Promise.resolve(`${result.receiver.alias}'s ${result.name}`);
+                    return `${result.receiver.alias}'s ${result.name}`;
+                });
+            }
+            if (item instanceof BuyOakItem && item.locationId !== null) {
+                const locationId = item.locationId;
+                return w.scout(locationId).then(result => {
+                    if (this.client.room.checkedLocations.includes(locationId)) {
+                        item.markPurchased();
+                    }
+                    return showOakItemName ? `${result.receiver.alias}'s ${result.name}` : undefined;
                 });
             }
             if (item instanceof PokemonItem) {
@@ -437,6 +546,7 @@ class ArchipelagoIntegrationModule {
             this.connected = true;
             this.player = player;
             this.nowItems = {};
+            this.configuredMultipliers = null;
 
             const slots: Record<number, NetworkSlot> = this.client.players.slots;
             Object.entries(slots).forEach(([key, slot]: [string, NetworkSlot]) => {
@@ -451,49 +561,37 @@ class ArchipelagoIntegrationModule {
             });
 
             const receivedOptions = await player.fetchSlotData() as Partial<GameOptions>;
-
             options = {
                 ...options,
                 ...receivedOptions,
+                enigma_berries: receivedOptions?.enigma_berries,
                 event_location_counts: receivedOptions?.event_location_counts ?? {},
             };
 
             if (options) {
                 // console.log('Game options: ', options);
-                w.APFlags.set('options', options);
+                this.configuredMultipliers = options;
+                w.APFlags.set('options', { ...options });
+                this.updateProgressiveMultipliers();
                 w.APFlags.set('name', player.name);
                 // Mirror explicit boolean for easy access
                 if (typeof options.dexsanity !== 'undefined') {
                     w.APFlags.set('dexsanity', !!options.dexsanity);
                     //App.game.challenges.list.requireCompletePokedex.active(!!options.dexsanity);
                 }
-                if (typeof options.use_scripts !== 'undefined' && typeof options.include_scripts_as_items !== 'undefined') {
-                    if (options.use_scripts && !options.include_scripts_as_items) {
-                        w.APFlags.set('autoBattleItems', !!options.use_scripts);
-                        w.APFlags.set('catchFilterFantasia', !!options.use_scripts);
-                        w.APFlags.set('enhancedAutoClicker', !!options.use_scripts);
-                        w.APFlags.set('enhancedAutoHatchery', !!options.use_scripts);
-                        w.APFlags.set('enhancedAutoMine', !!options.use_scripts);
-                        w.APFlags.set('simpleAutoFarmer', !!options.use_scripts);
-                        w.APFlags.set('autoQuestCompleter', !!options.use_scripts);
-                        w.APFlags.set('autoSafariZone', !!options.use_scripts);
-                        w.APFlags.set('catchSpeedAdjuster', !!options.use_scripts);
-                        w.APFlags.set('infiniteSeasonalEvents', !!options.use_scripts);
-                        w.APFlags.set('oakItemsUnlimited', !!options.use_scripts);
-                        w.APFlags.set('simpleWeatherChanger', !!options.use_scripts);
-                    }
-                }
                 if (typeof options.include_seasonal_events !== 'undefined') {
                     w.APFlags.set('includeSeasonalEvents', !!options.include_seasonal_events);
                 }
-                if (typeof options.roaming_encounter_multiplier !== 'undefined') {
-                    w.APFlags.set('roaming_encounter_multiplier', options.roaming_encounter_multiplier);
+                if (typeof options.roaming_encounter_multiplier_starting_value !== 'undefined') {
+                    w.APFlags.set('roaming_encounter_multiplier', w.APFlags.options.roaming_encounter_multiplier);
                 }
                 if (typeof options.roaming_encounter_multiplier_route !== 'undefined') {
                     w.APFlags.set('roaming_encounter_multiplier_route', options.roaming_encounter_multiplier_route);
                 }
                 w.APFlags.set('kanto_roamer_rate', 1);
                 w.APFlags.set('johto_roamer_rate', 1);
+                w.APFlags.set('kanto_roamer_unlocked', false);
+                w.APFlags.set('johto_roamer_unlocked', false);
                 if (typeof options.regional_attack_debuff !== 'undefined') {
                     w.APFlags.set('regional_attack_debuff', !!options.regional_attack_debuff);
                 }
@@ -556,21 +654,18 @@ class ArchipelagoIntegrationModule {
         });
         
         this.client.socket.on('connected', () => {
+            if (this.client !== client) return;
+            this.hasConnected = true;
             this.disconnected = false;
         });
 
-        this.client.socket.on('disconnected', async () => {
+        this.client.socket.on('disconnected', () => {
+            if (this.client !== client) return;
+            const wasConnected = !this.disconnected;
+            this.connected = false;
             this.disconnected = true;
-            while (this.disconnected) {
-                if (await Notifier.warning({
-                    title: 'Disconnected',
-                    message: 'Your client has lost connection to the server. Location checks will be queued until you reconnect.',
-                    type: NotificationConstants.NotificationOption.danger,
-                    confirm: 'Reconnect',
-                })) {
-                    (window as any).apLoginFromSaveSelector();
-                    await new Promise(resolve => setTimeout(resolve, 1500));
-                }
+            if (wasConnected) {
+                this.showDisconnectWarning().catch(error => console.error('Failed to show disconnect warning:', error));
             }
         });
 
@@ -593,22 +688,27 @@ class ArchipelagoIntegrationModule {
             ? { password: effectivePassword }
             : undefined;
 
-        const loginPromise = this.client.login(normalizedUrl, playerName, game, loginOptions);
-
-        await loginPromise.then(() => {
+        let success = false;
+        try {
+            await client.login(normalizedUrl, playerName, game, loginOptions);
+            success = true;
             Notifier.notify({
                 message: `Archipelago: connected to ${serverUrl} as '${playerName}'`,
                 type: NotificationConstants.NotificationOption.success,
             });
-            // console.log('Connected to the server');
-            // login resolves once the socket is opened, but we mark connected in the event as well
-        }).catch(error => {
+        } catch (error) {
             console.error('Failed to connect:', error);
             this.lastError = error;
             this.connected = false;
-        });
+            client.socket.disconnect();
+            if (this.client === client) {
+                this.disconnected = true;
+                this.showDisconnectWarning().catch(warningError => console.error('Failed to show disconnect warning:', warningError));
+            }
+        }
         // Start async wait for App.game; when ready flush queued items & checks.
         this.ensureGameReady().catch(() => { /* ignore */ });
+        return success;
     }
 
     // Public wrapper that prefers the archipelago.js login(host:port, player, game[, password])
@@ -616,12 +716,11 @@ class ArchipelagoIntegrationModule {
     public async login(serverOrHostPort: string, playerName: string, gameName = 'Pokeclicker', password?: string) {
         this.preferLoginCall = { server: serverOrHostPort, player: playerName, game: gameName, password };
         try {
-            await this.init(serverOrHostPort, playerName, password);
+            return await this.init(serverOrHostPort, playerName, password);
         } finally {
             // clear preference regardless of success so future init() calls behave normally
             this.preferLoginCall = null;
         }
-        return this.connected;
     }
 
     public connect() {
@@ -668,13 +767,21 @@ class ArchipelagoIntegrationModule {
         // console.log('Received items: ', items);
         // if this is a sync packet reset all our item addresses without changing anything else
         if (startingIndex === 0) {
+            [
+                'autoBattleItems', 'catchFilterFantasia', 'enhancedAutoClicker', 'autoclicker',
+                'enhancedAutoHatchery', 'enhancedAutoMine', 'simpleAutoFarmer', 'autoQuestCompleter',
+                'autoSafariZone', 'catchSpeedAdjuster', 'infiniteSeasonalEvents', 'oakItemsUnlimited',
+                'simpleWeatherChanger',
+            ].forEach(flag => setFlag(flag, false));
             setFlag('progressivePokeballs', 0);
             setFlag('progressiveEliteBadges', 0);
             setFlag('extraEggSlots', 0);
             setFlag('enhancedAutoClickerProgressive', 0);
+            setFlag('autoSafariZoneProgressive', 0);
 
             w.APFlags.receivedItems = await w.getItem('receivedItems') || {};
             this.nowItems = {};
+            this.updateProgressiveMultipliers();
         }
 
         // Item Categories:
@@ -690,6 +797,8 @@ class ArchipelagoIntegrationModule {
         const splitDungeonTicketsOffset = 111001; // 111001 - 111222
         const codeOffset = 112001; // 112001 - 112009
         const discordCodeOffset = 112101; // 112101 - 112108
+        const questlineOffset = 112201;
+        const berryOffset = 114001;
         const fillerOffset = 1000001;
 
         for (let i: number = 0; i < items.length; i++) {
@@ -727,6 +836,7 @@ class ArchipelagoIntegrationModule {
                 if (!App.game.keyItems.hasKeyItem(keyItems[index])) {
                     App.game.keyItems.gainKeyItem(keyItems[index], false);
                     const itemName = Object.keys(KeyItemType).find((key) => KeyItemType[key] === keyItems[index]);
+                    if (alreadyApplied) continue;
                     this.displayItemReceived(item, 'the', 'keyitems/' + itemName + '.png');
                 }
             } else if (item.id >= oakItemsOffset && item.id < scriptsOffset) {
@@ -749,6 +859,7 @@ class ArchipelagoIntegrationModule {
                 if (!App.game.oakItems.isUnlocked(oakItems[index])) {
                     const itemName = Object.keys(OakItemType).find((key) => OakItemType[key] === oakItems[index]);
                     App.game.oakItems.itemList[oakItems[index]].received = true;
+                    if (alreadyApplied) continue;
                     this.displayItemReceived(item, 'the', 'oakitems/' + itemName + '.png');
                 }
             } else if (item.id >= scriptsOffset && item.id < badgesOffset) {
@@ -789,6 +900,7 @@ class ArchipelagoIntegrationModule {
                         break;
                 }
 
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'npcs/other/signpost-no-bg.png');
             } else if (item.id >= badgesOffset && item.id < otherItemsOffset) {
                 // Badges
@@ -804,6 +916,7 @@ class ArchipelagoIntegrationModule {
                     const badgename = Object.keys(BadgeEnums).find((key) => BadgeEnums[key] === index);
                     App.game.badgeCase.gainBadge(index as BadgeEnums);
                     const image = badgename?.includes('Elite') ? '' : ('badges/' + badgename + '.svg');
+                    if (alreadyApplied) continue;
                     this.displayItemReceived(item, 'the', image);
                 }
                 // }
@@ -841,6 +954,9 @@ class ArchipelagoIntegrationModule {
                     const itemName = 'Black_Glasses';
                     player.gainItem(itemName, 1);
                     this.displayItemReceived(item, 'a', 'items/heldItems/' + itemName + '.png');
+                } else if (item.id in multiplierItemEffects) {
+                    this.updateProgressiveMultipliers();
+                    if (!alreadyApplied) this.displayItemReceived(item, 'a');
                 }
             } else if (item.id >= eventItemsOffset && item.id < pokemonOffset) {
                 // Event items
@@ -852,14 +968,14 @@ class ArchipelagoIntegrationModule {
                 // Pokemon
                 let id = item.id - pokemonOffset + 1;
                 if (!App.game.party.alreadyReceived(id)) {
-                    App.game.party.receivePokemonById(id, false, false);
+                    App.game.party.receivePokemonById(id);
                     this.displayItemReceived(item, '', 'pokemon/' + id + '.png');
                 }
             } else if (item.id > altPokemonOffset && item.id < mapsanityOffset) {
                 // Alternate Form Pokemon
                 let id = (item.id - altPokemonOffset + 1) / 100;
                 if (!App.game.party.alreadyReceived(id)) {
-                    App.game.party.receivePokemonById(id, false, false);
+                    App.game.party.receivePokemonById(id);
                     this.displayItemReceived(item, '', 'pokemon/' + id + '.png');
                 }
             } else if (item.id >= mapsanityOffset && item.id < splitDungeonTicketsOffset) {
@@ -868,12 +984,27 @@ class ArchipelagoIntegrationModule {
                 // Redeemable Codes
                 let id = item.id - codeOffset + 1;
                 setFlag(`redeemableCode${id}`, true);
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
-            } else if (item.id >= discordCodeOffset && item.id < fillerOffset - 1) {
+            } else if (item.id >= discordCodeOffset && item.id < questlineOffset - 1) {
                 // Discord Codes
                 let id = item.id - discordCodeOffset;
                 setFlag(`discordCode${id}`, true);
+                if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'discord_logo.svg');
+                
+            } else if (item.id >= questlineOffset && item.id < berryOffset) {
+                // Questlines
+                let id = item.id - questlineOffset;
+                setFlag(`questline${id}`, true);
+                if (alreadyApplied) continue;
+                this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
+            } else if (item.id >= berryOffset && item.id < fillerOffset - 1) {
+                // Berries
+                let id = item.id - berryOffset;
+                App.game.farming.unlockBerry(id as BerryType);
+                if (alreadyApplied) continue;
+                this.displayItemReceived(item, 'a', `items/berry/${BerryType[id]}.png`);
             } else {
                 // Filler
                 if (alreadyApplied) continue;
@@ -999,7 +1130,6 @@ const instance = new ArchipelagoIntegrationModule();
 if (typeof window !== 'undefined') {
     (window as any).ArchipelagoIntegrationModule = instance;
     window.addEventListener('ap:game-initialized', () => {
-        // instance.applyChallengeOverridesFromOptions();
         instance.onGameLoaded();
     });
     // debug helper to inspect last error quickly
@@ -1033,23 +1163,15 @@ if (typeof window !== 'undefined') {
                 type: NotificationConstants.NotificationOption.info,
             });
 
-            if (typeof instance.login === 'function') {
-                await (instance as any).login(url, name, gameName || 'Pokeclicker', normalizedPassword);
-            } else {
-                await instance.init(url, name, normalizedPassword);
+            const connected = await instance.login(url, name, gameName || 'Pokeclicker', normalizedPassword);
+            if (!connected) {
+                const errMsg = instance.lastError?.message || String(instance.lastError);
+                Notifier.notify({
+                    message: `Archipelago connection failed: ${errMsg}`,
+                    type: NotificationConstants.NotificationOption.danger,
+                });
             }
-
-            // Delay-check error state
-            setTimeout(() => {
-                if (!instance.connected && instance.lastError) {
-                    const errMsg = instance.lastError?.message || String(instance.lastError);
-                    Notifier.notify({
-                        message: `Archipelago connection failed: ${errMsg}`,
-                        type: NotificationConstants.NotificationOption.danger,
-                    });
-                }
-            }, 500);
-            return true;
+            return connected;
         } catch (e: any) {
             Notifier.notify({
                 message: `Archipelago connect failed: ${e?.message ?? e}`,
@@ -1059,7 +1181,7 @@ if (typeof window !== 'undefined') {
         }
     };
 
-    (window as any).apLoginFromSaveSelector = function (): boolean {
+    (window as any).apLoginFromSaveSelector = async function (): Promise<boolean> {
         try {
             const hostEl = document.getElementById('ap-host') as HTMLInputElement | null;
             const portEl = document.getElementById('ap-port') as HTMLInputElement | null;
@@ -1098,11 +1220,10 @@ if (typeof window !== 'undefined') {
                 }
             }
             if ((window as any).archipelagoConnect) {
-                (window as any).archipelagoConnect(url, s, 'Pokeclicker', password);
                 localStorage.setItem('ap-last-host', h);
                 localStorage.setItem('ap-last-port', p);
                 localStorage.setItem('ap-last-slot', s);
-                return true;
+                return await (window as any).archipelagoConnect(url, s, 'Pokeclicker', password);
             }
             Notifier.notify({ message: 'Archipelago module not available yet', type: NotificationConstants.NotificationOption.warning });
         } catch (e: any) {

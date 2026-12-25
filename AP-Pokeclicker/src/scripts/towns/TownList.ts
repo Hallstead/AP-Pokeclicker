@@ -69,8 +69,9 @@ const ViridianCityShop = new Shop([
     ItemList.Pokeball,
     ItemList.xAttack,
     ItemList.xClick,
-    ItemList.AP_logo_Dungeon_ticket,
+    ItemList.Dungeon_ticket,
 ]);
+ViridianCityShop.makeAPItem(ItemList.Dungeon_ticket);
 
 const PewterCityShop = new Shop([
     ItemList.Pokeball,
@@ -141,11 +142,14 @@ const CinnabarIslandShop = new Shop([
     ItemList.SmallRestore,
     ItemList.Fire_egg,
     ItemList.Fire_stone,
-    ItemList.AP_logo_Explorer_kit,
-    ItemList.AP_logo_Explosive_Charge,
-    ItemList.AP_logo_Treasure_Scanner,
+    ItemList.Explorer_kit,
+    ItemList.Explosive_Charge,
+    ItemList.Treasure_Scanner,
     ItemList.HatcheryHelperKris,
 ]);
+CinnabarIslandShop.makeAPItem(ItemList.Explorer_kit);
+CinnabarIslandShop.makeAPItem(ItemList.Explosive_Charge);
+CinnabarIslandShop.makeAPItem(ItemList.Treasure_Scanner);
 const OneIslandShop = new Shop([
     ItemList.Pokeball,
     ItemList.Greatball,
@@ -1649,13 +1653,14 @@ const JohtoBerryMaster = new BerryMasterShop(GameConstants.BerryTraderLocations[
     ItemList.Freeze_Mulch,
     ItemList.Berry_Shovel,
     ItemList.Mulch_Shovel,
-    ItemList.AP_logo_Squirtbottle,
+    ItemList.Squirtbottle,
     ItemList.FarmHandBailey,
     ItemList.ChopleBerry,
     ItemList.KebiaBerry,
     ItemList.ShucaBerry,
     ItemList.ChartiBerry,
 ], 'Johto Berry Master');
+JohtoBerryMaster.makeAPItem(ItemList.Squirtbottle);
 
 //Johto Contest Shop
 const JohtoContestShop = new Shop([
@@ -2296,7 +2301,17 @@ TownList['Victory Road Johto'] = new DungeonTown(
     'Victory Road Johto',
     GameConstants.Region.johto,
     GameConstants.JohtoSubRegions.Johto,
-    [new RouteKillRequirement(10, GameConstants.Region.johto, 26)]
+    [
+        new RouteKillRequirement(10, GameConstants.Region.johto, 26),
+        new GymBadgeRequirement(BadgeEnums.Zephyr),
+        new GymBadgeRequirement(BadgeEnums.Hive),
+        new GymBadgeRequirement(BadgeEnums.Plain),
+        new GymBadgeRequirement(BadgeEnums.Fog),
+        new GymBadgeRequirement(BadgeEnums.Storm),
+        new GymBadgeRequirement(BadgeEnums.Mineral),
+        new GymBadgeRequirement(BadgeEnums.Glacier),
+        new GymBadgeRequirement(BadgeEnums.Rising),
+    ]
 );
 TownList['Mt. Silver'] = new DungeonTown(
     'Mt. Silver',

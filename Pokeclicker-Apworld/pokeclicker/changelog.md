@@ -1,3 +1,29 @@
+# v0.2.3
+## Added Features:
+- Added Egg Step Multiplier
+- Added Progressive Multipliers
+- Added Oak Item Level Locations
+- Added Option to disable Scripts by name
+- Added Questline Locations
+- Added dungeon selector for Pirate Treasure Map questline.
+- Added Berry Locations and Items
+- Added selection for Enigma Berry requirements
+- Added support for YAMLless UT generation
+- Added Wanderer Logic and Accessories
+- Added Option for Auto Catch Pokeballs
+- Added Option to make breeding to catch optional
+- Added Gem Upgrade locations
+
+## Updates:
+- Victory Road Johto now requires all eight Johto Gym Badges.
+- When No Click Attack challenge is active, starter locations are guaranteed to give Kanto Pokemon.
+- Reorganized Option Groups
+- Optimizations to rules
+
+## Fixed Defects:
+- Fixed how UT reads Slot Data.
+
+
 # v0.2.2
 ## Added Features:
 - Added Changelog

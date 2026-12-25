@@ -32,8 +32,9 @@ abstract class Quest {
     optionalArgs?: QuestOptionalArgument;
     initialValue?: number;
     parentQuestLine?: QuestLine;
+    locationID?: number | null;
 
-    constructor(amount: number, pointsReward: number) {
+    constructor(amount: number, pointsReward: number, locationID?: number) {
         this.amount = isNaN(amount) ? 0 : amount;
         this.pointsReward = pointsReward;
         this.initial = ko.observable(null);
@@ -41,6 +42,7 @@ abstract class Quest {
         this.notified = false;
         this.onLoadCalled = false;
         this.suspended = false;
+        this.locationID = locationID ?? null;
     }
 
     public static canComplete() {
@@ -85,6 +87,9 @@ abstract class Quest {
 
     claim() {
         if (this.isCompleted() && !this.claimed()) {
+            if (this.locationID !== null) {
+                (window as any).sendLocationCheck(this.locationID);
+            }
             App.game.quests.addXP(this.xpReward);
             if (this.customReward !== undefined) {
                 this.customReward();

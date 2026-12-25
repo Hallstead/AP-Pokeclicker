@@ -441,7 +441,7 @@ class Farming implements Feature {
             ]));
         // Snover
         this.mutations.push(new FieldMutation(.00002, BerryType.Snover, [{ berry: BerryType.Babiri, amountRequired: 20 }], {
-            unlockReq: () => App.game?.statistics?.pokemonCaptured[PokemonHelper.getPokemonByName('Snover').id]() > 0,
+            unlockReq: () => App.game?.party?.alreadyReceivedByName('Snover') ?? false,
             hint: 'I\'ve heard of a Berry that can appear in a field of Babiri when Snover are around.',
         }));
         //#endregion
@@ -483,7 +483,7 @@ class Farming implements Feature {
 
         // Liechi
         this.mutations.push(new FieldMutation(.00001, BerryType.Liechi, [{ berry: BerryType.Passho, amountRequired: 23 }], {
-            chanceModifier: (chance: number) => chance * (App.game?.statistics?.pokemonCaptured[PokemonHelper.getPokemonByName('Kyogre').id]() > 0 ? 2 : 1),
+            chanceModifier: (chance: number) => chance * (App.game?.party?.alreadyReceivedByName('Kyogre') ? 2 : 1),
             hint: 'Legends tell of a mysterious Berry that only appears in a field of Passho Berries and that the power of Kyogre helps reveal.',
             unlockReq: function(): boolean {
                 return App.game.quests.getQuestLine('Land vs. Water').state() == QuestLineState.ended;
@@ -491,7 +491,7 @@ class Farming implements Feature {
         }));
         // Ganlon
         this.mutations.push(new FieldMutation(.00001, BerryType.Ganlon, [{ berry: BerryType.Shuca, amountRequired: 23 }], {
-            chanceModifier: (chance: number) => chance * (App.game?.statistics?.pokemonCaptured[PokemonHelper.getPokemonByName('Groudon').id]() > 0 ? 2 : 1),
+            chanceModifier: (chance: number) => chance * (App.game?.party?.alreadyReceivedByName('Groudon') ? 2 : 1),
             hint: 'Legends tell of a mysterious Berry that only appears in a field of Shuca Berries and that the power of Groudon helps reveal.',
             unlockReq: function(): boolean {
                 return App.game.quests.getQuestLine('Land vs. Water').state() == QuestLineState.ended;
@@ -499,7 +499,7 @@ class Farming implements Feature {
         }));
         // Salac
         this.mutations.push(new FieldMutation(.00001, BerryType.Salac, [{ berry: BerryType.Coba, amountRequired: 23 }], {
-            chanceModifier: (chance: number) => chance * (App.game?.statistics?.pokemonCaptured[PokemonHelper.getPokemonByName('Rayquaza').id]() > 0 ? 2 : 1),
+            chanceModifier: (chance: number) => chance * (App.game?.party?.alreadyReceivedByName('Rayquaza') ? 2 : 1),
             hint: 'Legends tell of a mysterious Berry that only appears in a field of Coba Berries and that the power of Rayquaza helps reveal.',
             unlockReq: function(): boolean {
                 return App.game.quests.getQuestLine('Land vs. Water').state() == QuestLineState.ended;
@@ -509,7 +509,7 @@ class Farming implements Feature {
         this.mutations.push(new PetayaMutation(.00001));
         // Apicot
         this.mutations.push(new FieldMutation(.00001, BerryType.Apicot, [{ berry: BerryType.Chilan, amountRequired: 23 }], {
-            chanceModifier: (chance: number) => chance * (App.game?.statistics?.pokemonCaptured[PokemonHelper.getPokemonByName('Palkia').id]() > 0 ? 2 : 1),
+            chanceModifier: (chance: number) => chance * (App.game?.party?.alreadyReceivedByName('Palkia') ? 2 : 1),
             hint: 'Legends tell of a mysterious Berry that only appears in a field of Chilan Berries and that the power of Palkia helps reveal.',
             unlockReq: function(): boolean {
                 return App.game.quests.getQuestLine('A New World').state() == QuestLineState.ended;
@@ -517,7 +517,7 @@ class Farming implements Feature {
         }));
         // Lansat
         this.mutations.push(new FieldMutation(.00001, BerryType.Lansat, [{ berry: BerryType.Roseli, amountRequired: 23 }], {
-            chanceModifier: (chance: number) => chance * (App.game?.statistics?.pokemonCaptured[PokemonHelper.getPokemonByName('Dialga').id]() > 0 ? 2 : 1),
+            chanceModifier: (chance: number) => chance * (App.game?.party?.alreadyReceivedByName('Dialga') ? 2 : 1),
             hint: 'Legends tell of a mysterious Berry that only appears in a field of Roseli Berries and that the power of Dialga helps reveal.',
             unlockReq: function(): boolean {
                 return App.game.quests.getQuestLine('A New World').state() == QuestLineState.ended;
@@ -999,7 +999,11 @@ class Farming implements Feature {
         GameHelper.incrementObservable(this.berryInventory[berry], Math.floor(amount));
 
         if (amount > 0) {
-            this.unlockBerry(berry);
+            if ((window as any).APFlags?.options?.berry_sanity && (window as any).APFlags?.allLocations.includes(berry + 114001)) {
+                (window as any).sendLocationCheck(berry + 114001);
+            } else {
+                this.unlockBerry(berry);
+            }
             GameHelper.incrementObservable(App.game.statistics.totalBerriesObtained, amount);
             GameHelper.incrementObservable(App.game.statistics.berriesObtained[berry], amount);
             if (farming === true) {
@@ -1010,7 +1014,7 @@ class Farming implements Feature {
     }
 
     hasBerry(berry: BerryType) {
-        return this.berryInventory[berry]() > 0;
+        return this.berryInventory[berry]() > 0 && this.unlockedBerries[berry]();
     }
 
     hasMulch(mulch: MulchType) {
@@ -1208,7 +1212,11 @@ class Farming implements Feature {
                 if (emptyPlots.length) {
                     const chosenPlot = emptyPlots[Rand.floor(emptyPlots.length)];
                     chosenPlot.plant(BerryType.Starf);
-                    App.game.farming.unlockBerry(BerryType.Starf);
+                    if ((window as any).APFlags?.options?.berry_sanity && (window as any).APFlags?.allLocations.includes(BerryType.Starf + 114001)) {
+                        (window as any).sendLocationCheck(BerryType.Starf + 114001);
+                    } else {
+                        App.game.farming.unlockBerry(BerryType.Starf);
+                    }
                 }
             }
 
