@@ -932,6 +932,8 @@ def create_item_with_correct_classification(world: PokeclickerWorld, name: str) 
         item = world.item_table[name]
         if "Oak Items" in item.groups and world.options.oak_item_level_sanity:
             classification = ItemClassification.progression
+        elif "Gem Case" == name and world.options.gem_upgrade_sanity:
+            classification = ItemClassification.progression
         else:
             classification = item.classification
         id = item.id

@@ -87,7 +87,6 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
 
     if category_name in ["Mutate Only", "Temporary Mutate Only"]:
         return bool(world.options.berry_mutations_included)
-
     if category_name == "First Gen Berries":
         return world.options.berry_generations.value >= 1
     if category_name == "Second Gen Berries":
@@ -98,6 +97,29 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
         return world.options.berry_generations.value >= 4
     if category_name in ["Fifth Gen Berries", "Fifth Gen Berry Pokemon"]:
         return world.options.berry_generations.value >= 5
+
+    if category_name == "Gem Upgrades":
+        return bool(world.options.gem_upgrade_sanity) and not bool(world.options.no_gem_upgrades)
+    if category_name == "Gem Upgrade Level 1":
+        return world.options.gem_upgrade_levels_included.value >= 1
+    if category_name == "Gem Upgrade Level 2":
+        return world.options.gem_upgrade_levels_included.value >= 2
+    if category_name == "Gem Upgrade Level 3":
+        return world.options.gem_upgrade_levels_included.value >= 3
+    if category_name == "Gem Upgrade Level 4":
+        return world.options.gem_upgrade_levels_included.value >= 4
+    if category_name == "Gem Upgrade Level 5":
+        return world.options.gem_upgrade_levels_included.value >= 5
+    if category_name == "Gem Upgrade Level 6":
+        return world.options.gem_upgrade_levels_included.value >= 6
+    if category_name == "Gem Upgrade Level 7":
+        return world.options.gem_upgrade_levels_included.value >= 7
+    if category_name == "Gem Upgrade Level 8":
+        return world.options.gem_upgrade_levels_included.value >= 8
+    if category_name == "Gem Upgrade Level 9":
+        return world.options.gem_upgrade_levels_included.value >= 9
+    if category_name == "Gem Upgrade Level 10":
+        return world.options.gem_upgrade_levels_included.value >= 10
 
     return True
 

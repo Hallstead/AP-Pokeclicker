@@ -663,6 +663,22 @@ class PokeballsAutoCatch(Toggle):
     display_name = "Pokeballs Have 100% Catch Rate"
     default = False
 
+class GemUpgradeSanity(Toggle):
+    """
+    Gem Upgrades are added as locations.
+    This does nothing if the No Gem Upgrades Challenge is active.
+    """
+    display_name = "Gem Upgrade Locations"
+    default = False
+
+class GemLevelsIncluded(Range):
+    """
+    The number of levels of each type's Gem Upgrade to include as locations.
+    """
+    display_name = "Gem Upgrade Levels to Include"
+    range_start = 1
+    range_end = 10
+    default = 10
 
 class RegionalAttackDebuff(Toggle):
     """
@@ -808,6 +824,8 @@ class PokeclickerOptions(PerGameCommonOptions):
     plots_needed_to_wander: PlotsNeededToWander
     self_breeding_in_logic: SelfBreedingInLogic
     pokeballs_auto_catch: PokeballsAutoCatch
+    gem_upgrade_sanity: GemUpgradeSanity
+    gem_upgrade_levels_included: GemLevelsIncluded
 
     regional_attack_debuff: RegionalAttackDebuff
     require_complete_pokedex: RequireCompletePokedex
@@ -850,6 +868,10 @@ option_groups = [
     OptionGroup(
         "Farm Wanderer Options",
         [WanderersInLogic, WandererAppearanceMultiplierStartingValue, WandererAppearanceMultiplierEndingValue, WandererBaseCatchRate, PlotsNeededToWander],
+    ),
+    OptionGroup(
+        "GemSanity Options",
+        [GemUpgradeSanity, GemLevelsIncluded],
     ),
     OptionGroup(
         "Multiplier Options",

@@ -170,6 +170,8 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "plots_needed_to_wander",
             "self_breeding_in_logic",
             "pokeballs_auto_catch",
+            "gem_upgrade_sanity",
+            "gem_upgrade_levels_included",
             
             "regional_attack_debuff",
             "require_complete_pokedex",
@@ -187,12 +189,12 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
         
         slot_data["event_location_counts"] = {
             'lunar_new_year': 0,
-            'hoopa_day': 0,
+            'hoopa_day': 2,
             'easter': 0,
             'golden_week': 0,
             'flying_pikachu': 2,
             'mewtwo_strikes_back': 13,
-            'pirates_life': 4,
+            'pirates_life': 5,
             'halloween': 5,
             'lets_go': 2,
             'christmas': 9,

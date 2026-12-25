@@ -1330,18 +1330,24 @@ def all_plots_unlocked():
         rule &= has_berry(berry)
     return rule
 
-def can_mutate(berries: list, num_plots: int):
-    """Checks if the player has enough berry plots unlocked/unlockable to mutate"""
-    
-    rule = Has("Wailmer Pail")
-    if num_plots - 1 <= 8:
-        rule &= HasGroup("First Gen Berries", num_plots - 1)
-    else:
-        rule &= all_plots_unlocked()
-    
-    for berry in berries:
-        rule &= has_berry(berry)
-    return WorldOptionRule(lambda world: rule if world.options.berry_mutations_included else False_())
+can_get_normal_gems = Has("Gem Case")
+can_get_fire_gems = Has("Gem Case") & (pokemon_mansion_entry | CanReachLocation("Blaine") | kanto_route_8)
+can_get_water_gems = Has("Gem Case") & (cerulean_city | CanReachLocation("Misty") | ((Has("Super Rod") | has_seasonal_events) & kanto_route_22))
+can_get_electric_gems = Has("Gem Case") & ((vermilion_city & Has("Cascade Badge")) | power_plant_entry | CanReachLocation("Lt. Surge"))
+can_get_grass_gems = Has("Gem Case") & (kanto_route_24 | CanReachLocation("Erika"))
+can_get_ice_gems = Has("Gem Case") & (seafoam_islands_entry | ice_path_entry | CanReachLocation("Pryce") | CanReachLocation("Lorelei"))
+can_get_fighting_gems = Has("Gem Case") & (fighting_dojo | CanReachLocation("Chuck"))
+can_get_poison_gems = Has("Gem Case") & (viridian_forest_entry | CanReachLocation("Koga"))
+can_get_ground_gems = Has("Gem Case") & (digletts_cave_entry | CanReachLocation("Giovanni"))
+can_get_flying_gems = Has("Gem Case") & (kanto_route_1 | CanReachLocation("Falkner"))
+can_get_psychic_gems = Has("Gem Case") & (kanto_route_24 | CanReachLocation("Sabrina"))
+can_get_bug_gems = Has("Gem Case") & (viridian_forest_entry | CanReachLocation("Bugsy"))
+can_get_rock_gems = Has("Gem Case") & (mt_moon_entry | CanReachLocation("Brock"))
+can_get_ghost_gems = Has("Gem Case") & (pokemon_tower_entry | CanReachLocation("Morty") | CanReachLocation("Agatha"))
+can_get_dragon_gems = Has("Gem Case") & (blackthorn_city | CanReachLocation("Clair"))
+can_get_dark_gems = Has("Gem Case") & (johto_route_42 | CanReachLocation("Karen"))
+can_get_steel_gems = Has("Gem Case") & (power_plant_entry | CanReachLocation("Jasmine"))
+can_get_fairy_gems = Has("Gem Case") & mt_moon_entry
 
 
 ITEM_TYPES = {
@@ -1367,7 +1373,7 @@ ITEM_TYPES = {
     "Old Amber": Has("Kanto") & can_get_fossil,
     "Root Fossil": Has("Hoenn") & can_get_fossil,
     "Claw Fossil": Has("Hoenn") & can_get_fossil,
-    "Snover Berry": can_mutate(["Babiri"], 20),
+    "Snover Berry": can_plant_babiri_berry & has_20_plots,
     "Skull Fossil": Has("Sinnoh") & can_get_fossil,
     "Armor Fossil": Has("Sinnoh") & can_get_fossil,
     "Odd Keystone": False_(),
@@ -1400,24 +1406,24 @@ ITEM_TYPES = {
     'diamond': can_get_diamond,
     'contestToken': can_get_contest_token,
     'battlePoint': False_(),
-    'Normal Gems': False_(),
-    'Water Gems': False_(),
-    'Fire Gems': False_(),
-    'Grass Gems': False_(),
-    'Electric Gems': False_(),
-    'Fighting Gems': False_(),
-    'Psychic Gems': False_(),
-    'Poison Gems': False_(),
-    'Ground Gems': False_(),
-    'Flying Gems': False_(),
-    'Rock Gems': False_(),
-    'Bug Gems': False_(),
-    'Ice Gems': False_(),
-    'Ghost Gems': False_(),
-    'Dragon Gems': False_(),
-    'Dark Gems': False_(),
-    'Steel Gems': False_(),
-    'Fairy Gems': False_(),
+    'Normal Gems': can_get_normal_gems,
+    'Water Gems': can_get_water_gems,
+    'Fire Gems': can_get_fire_gems,
+    'Grass Gems': can_get_grass_gems,
+    'Electric Gems': can_get_electric_gems,
+    'Fighting Gems': can_get_fighting_gems,
+    'Psychic Gems': can_get_psychic_gems,
+    'Poison Gems': can_get_poison_gems,
+    'Ground Gems': can_get_ground_gems,
+    'Flying Gems': can_get_flying_gems,
+    'Rock Gems': can_get_rock_gems,
+    'Bug Gems': can_get_bug_gems,
+    'Ice Gems': can_get_ice_gems,
+    'Ghost Gems': can_get_ghost_gems,
+    'Dragon Gems': can_get_dragon_gems,
+    'Dark Gems': can_get_dark_gems,
+    'Steel Gems': can_get_steel_gems,
+    'Fairy Gems': can_get_fairy_gems,
     'Relic Gold': has_seasonal_events,
     'Cheri': True_(),
     'Chesto': True_(),
