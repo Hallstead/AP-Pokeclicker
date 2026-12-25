@@ -12,7 +12,7 @@ import ChangelogUpdate from './ChangelogUpdate';
 const APChangelogItems = [
     // note that month is 0 indexed
     // v0.2.3.2 - just versioned this way this time to bring it back in line with the apworld
-    new ChangelogUpdate('v0.2.3.2', new Date(2026, 11, 18)),
+    new ChangelogUpdate('v0.2.3.2', new Date(2026, 11, 24)),
     new Changelog(changelogType.NEW, 'Added Egg Step Multiplier.'),
     new Changelog(changelogType.NEW, 'Added Progressive Multipliers.'),
     new Changelog(changelogType.NEW, 'Added Oak Item Level Locations.'),
