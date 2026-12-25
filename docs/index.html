@@ -48060,7 +48060,7 @@ bottomButtons - (Optional) Adds one or more buttons to the bottom of the dropdow
                css: { active: ShopHandler.selected() == $index() },
                attr: { disabled: !$data.isAvailable() || $data.isSoldOut() },
                tooltip: {
-                  title: $data.shopTooltip,
+                  title: ShopHandler.shopObservable().itemTooltip($data),
                   trigger: 'hover',
                   placement:'bottom',
                   boundary: 'viewport',
@@ -48085,8 +48085,8 @@ bottomButtons - (Optional) Adds one or more buttons to the bottom of the dropdow
                          data-bind="template: { name: 'caughtStatusTemplate', data: {'status': $data.getCaughtStatus()}}">
                    </span>
                </knockout>
-               <img src="" height="36px" data-bind="attr:{ src: $data.image }">
-               <p data-bind="text: $data.displayName">Item Name</p>
+               <img src="" height="36px" data-bind="attr:{ src: ShopHandler.shopObservable().itemImage($data) }">
+               <p data-bind="text: ShopHandler.shopObservable().itemDisplayName($data)">Item Name</p>
                <div data-bind="if: $data.isAvailable() && !$data.isSoldOut()">
                     <span data-bind="template: { name: 'currencyTemplate', data: {'amount': totalPrice(ShopHandler.amount()), 'currency': currency, 'reducedThreshold': 1e10}}"></span>
                 </div>

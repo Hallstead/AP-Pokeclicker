@@ -101,8 +101,7 @@ function initTimeTravel() {
     const nextDayButton = timeOfDayControl.querySelector('#time-travel-next-day');
     nextDayButton.addEventListener('click', () => {
         dayOffset += 1;
-        GameHelper.today(getVirtualDate(true));
-        SafariPokemonList.generateKalosSafariList();
+        App.game.new_day(getVirtualDate());
         if ((new DreamOrbTownContent()).isUnlocked()) {
             const unlockedOrbs = App.game.dreamOrbController.orbs.filter(orb => !orb.requirement || orb.requirement.isCompleted());
             for (let i = 0; i < 24 && unlockedOrbs.length; i++) {
@@ -115,8 +114,7 @@ function initTimeTravel() {
     const resetButton = timeOfDayControl.querySelector('#time-travel-reset');
     resetButton.addEventListener('click', () => {
         dayOffset = 0;
-        GameHelper.today(getVirtualDate(true));
-        SafariPokemonList.generateKalosSafariList();
+        App.game.new_day(getVirtualDate());
         selectedTimeOfDay('');
         timeOfDaySelect.value = '';
         localStorage.removeItem(timeOfDayStorageKey);
