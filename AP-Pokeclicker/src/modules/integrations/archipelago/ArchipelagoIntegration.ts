@@ -1223,7 +1223,7 @@ if (typeof window !== 'undefined') {
                 localStorage.setItem('ap-last-host', h);
                 localStorage.setItem('ap-last-port', p);
                 localStorage.setItem('ap-last-slot', s);
-                return await (window as any).archipelagoConnect(url, s, 'Pokeclicker', password);
+                return await ((window as any).archipelagoConnect(url, s, 'Pokeclicker', password) as Promise<boolean>);
             }
             Notifier.notify({ message: 'Archipelago module not available yet', type: NotificationConstants.NotificationOption.warning });
         } catch (e: any) {

@@ -18,7 +18,7 @@ class QuestLine {
         description: string,
         public requirement?: Requirement,
         public bulletinBoard: GameConstants.BulletinBoards = GameConstants.BulletinBoards.None,
-        private disablePausing = false, // applies to bulletin board quests only
+        private disablePausing = false // applies to bulletin board quests only
     ) {
         this.name = name;
         this._description = description;
@@ -65,7 +65,7 @@ class QuestLine {
         });
     }
 
-    addQuest(quest: Quest, locationID: number=0) {
+    addQuest(quest: Quest, locationID = 0) {
         this.totalQuests++;
         if (locationID > 0) {
             quest.locationID = locationID;
