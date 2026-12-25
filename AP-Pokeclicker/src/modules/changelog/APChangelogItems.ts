@@ -18,6 +18,7 @@ const APChangelogItems = [
     new Changelog(changelogType.NEW, 'Added Oak Item Level Locations.'),
     new Changelog(changelogType.NEW, 'Added QuestlineSanity Locations.'),
     new Changelog(changelogType.NEW, 'Added BerrySanity Locations and Items.'),
+    new Changelog(changelogType.NEW, 'Added GemSanity Locations.'),
     new Changelog(changelogType.CHANGE, 'Pokeballs Auto Catch option now gives Pokeballs a 100% catch rate.'),
     new Changelog(changelogType.CHANGE, 'Victory Road Johto now requires all eight Johto Gym Badges.'),
     new Changelog(changelogType.CHANGE, 'Consolidated Oak Item and Key Item Location definitions into their respective files.'),
