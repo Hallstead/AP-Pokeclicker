@@ -214,7 +214,16 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
 
     public gainExp(exp: number) : number {
         const expGained = exp * this.getExpMultiplier();
-        if (this.level < App.game.badgeCase.maxLevel()) {
+        if (this.level === 100 && expGained > 0) {
+            const levelType = PokemonHelper.getPokemonByName(this.name).levelType;
+            const maxLevelExp = levelRequirements[levelType][99];
+            const repeatLevelExp = maxLevelExp - levelRequirements[levelType][98];
+            const progress = Math.max(0, this.exp - maxLevelExp) % repeatLevelExp + expGained;
+            this.exp = maxLevelExp + progress % repeatLevelExp;
+            if (progress >= repeatLevelExp) {
+                this.checkForLevelEvolution();
+            }
+        } else if (this.level < App.game.badgeCase.maxLevel()) {
             this.exp += expGained;
 
             const oldLevel = this.level;
