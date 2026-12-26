@@ -835,6 +835,12 @@ item_table = {
 
     # Purify Shadow Pokemon (330100 - 432600ish) PurifyID = id * 100 + 330000
 
+    # Pokerus Infected (435100 - 537600ish) PokerusID = id * 100 + 435000
+
+    # Pokerus Resistant (540100 - 642600ish) PokerusID = id * 100 + 540000
+
+    # Gem Upgrades (645001 - 645720)
+
     # Victory
     "Victory!": ItemData(1000000, ItemClassification.progression, ['Victory']),
 }

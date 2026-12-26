@@ -1,3 +1,13 @@
+# v0.2.4
+## Added Features
+
+
+## Updates
+
+
+## Fixed Defects
+- Fixed Find Berry location Names
+
 # v0.2.3
 ## Added Features:
 - Added Egg Step Multiplier
