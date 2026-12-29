@@ -1,6 +1,18 @@
+# v0.2.4
+## Added Features
+
+
+## Updates
+
+
+## Fixed Defects
+- Fixed Find Berry location Names
+
+
 # v0.2.3.1
 ## Fixed Defects:
 - Fixed a missing berry requirement to have the farm to plant.
+
 
 # v0.2.3
 ## Added Features:

@@ -11,6 +11,11 @@ import ChangelogUpdate from './ChangelogUpdate';
  */
 const APChangelogItems = [
     // note that month is 0 indexed
+    // v0.2.4
+    new ChangelogUpdate('v0.2.4', new Date(2026, 11, 26)),
+    new Changelog(changelogType.CHANGE, 'Level 100 Pokémon can retry level-based evolutions after earning the XP required for level 99 to 100'),
+    
+    
     // v0.2.3.2 - just versioned this way this time to bring it back in line with the apworld
     new ChangelogUpdate('v0.2.3.2', new Date(2026, 11, 24)),
     new Changelog(changelogType.NEW, 'Added Egg Step Multiplier.'),
