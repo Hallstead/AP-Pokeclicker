@@ -1,3 +1,7 @@
+# v0.2.3.1
+## Fixed Defects:
+- Fixed a missing berry requirement to have the farm to plant.
+
 # v0.2.3
 ## Added Features:
 - Added Egg Step Multiplier
