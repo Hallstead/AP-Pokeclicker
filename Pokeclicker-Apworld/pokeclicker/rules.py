@@ -351,7 +351,7 @@ class BerryRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
 
     def _instantiate(self, world: "PokeclickerWorld") -> Rule.Resolved:
         if self.berry not in world.berry_rule_cache:
-            rule = can_get_item(self.berry) & Has(f"{self.berry} Berry Unlock")
+            rule = Has("Wailmer Pail") & can_get_item(self.berry) & Has(f"{self.berry} Berry Unlock")
             world.berry_rule_cache[self.berry] = DependencyCachedRule(rule).resolve(world)
         return world.berry_rule_cache[self.berry]
 
