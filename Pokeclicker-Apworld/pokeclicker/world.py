@@ -36,7 +36,7 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
     """
     rule_caching_enabled = True
 
-    debug = False
+    debug = True
 
     # The docstring should contain a description of the game, to be displayed on the WebHost.
 
@@ -183,6 +183,11 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             "no_vitamins",
             # "slow_evs",
             "real_evolution",
+
+            "shiny_sanity",
+            "shiny_pokemon_require_hatchery",
+            "shiny_pokemon_require_shiny_charm",
+            "shinies_with_normal_pokemon",
         )
         slot_data["pirate_treasure_map_dungeon"] = self.pirate_treasure_map_dungeon
         slot_data["enigma_berries"] = self.enigma_berries
@@ -192,12 +197,12 @@ class PokeclickerWorld(CachedRuleBuilderWorld):  # Instead of World
             'hoopa_day': 2,
             'easter': 0,
             'golden_week': 0,
-            'flying_pikachu': 2,
-            'mewtwo_strikes_back': 13,
-            'pirates_life': 5,
-            'halloween': 5,
-            'lets_go': 2,
-            'christmas': 9,
+            'flying_pikachu': 4,
+            'mewtwo_strikes_back': 24,
+            'pirates_life': 8,
+            'halloween': 10,
+            'lets_go': 4,
+            'christmas': 14,
         }
         return slot_data
 

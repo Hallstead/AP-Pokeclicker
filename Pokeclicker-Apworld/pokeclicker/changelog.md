@@ -1,5 +1,6 @@
 # v0.2.4
 ## Added Features
+- Added ShinySanity
 
 
 ## Updates

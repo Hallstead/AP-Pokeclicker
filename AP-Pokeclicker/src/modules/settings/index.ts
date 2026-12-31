@@ -39,6 +39,7 @@ import areaStatus from '../enums/AreaStatus';
 import ObtainedKeyItemRequirement from '../requirements/ObtainedKeyItemRequirement';
 import KeyItemType from '../enums/KeyItemType';
 import MultiSelectSetting from './MultiSelectSetting';
+import CustomRequirement from '../requirements/CustomRequirement';
 
 export default Settings;
 
@@ -416,17 +417,25 @@ Settings.add(new Setting<string>('pokedexCaughtFilter', 'Caught Status',
     [
         new SettingOption('All', 'all'),
         new SettingOption('Uncaught', 'uncaught'),
+        new SettingOption('Unreceived', 'unreceived', new CustomRequirement(
+            ko.pureComputed(() => (window as any).APFlags.dexsanity === true),
+            true, '',
+        )),
         new SettingOption('Caught', 'caught'),
-        new SettingOption('Unreceived', 'unreceived'), /*, new CustomRequirement(
+        new SettingOption('Received', 'received', new CustomRequirement(
             ko.pureComputed(() => (window as any).APFlags.dexsanity === true),
             true, '',
-        )),*/
-        new SettingOption('Received', 'received'), /*, new CustomRequirement(
-            ko.pureComputed(() => (window as any).APFlags.dexsanity === true),
-            true, '',
-        )),*/
+        )),
         new SettingOption('Caught Not Shiny', 'caught-not-shiny'),
+        new SettingOption('Received Not Shiny', 'received-not-shiny', new CustomRequirement(
+            ko.pureComputed(() => (window as any).APFlags.dexsanity === true && (window as any).APFlags.options.shiny_sanity === 1),
+            true, '',
+        )),
         new SettingOption('Caught Shiny', 'caught-shiny'),
+        new SettingOption('Received Shiny', 'received-shiny', new CustomRequirement(
+            ko.pureComputed(() => (window as any).APFlags.dexsanity === true && (window as any).APFlags.options.shiny_sanity === 1),
+            true, '',
+        )),
         new SettingOption('Caught Not Shadow', 'caught-not-shadow', new QuestLineStartedRequirement('Shadows in the Desert')),
         new SettingOption('Caught Shadow', 'caught-shadow', new QuestLineStartedRequirement('Shadows in the Desert')),
         new SettingOption('Caught Purified', 'caught-purified', new QuestLineStartedRequirement('Shadows in the Desert')),

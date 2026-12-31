@@ -7,3 +7,4 @@ Pokeclicker-Apworld/pokeclicker/test/__pycache__/*
 helper_tools/*.txt
 helper_tools/__pycache__/*
 open_folders.bat
+helper_tools/gen_locations_items.py

@@ -57,8 +57,17 @@ class Party implements Feature, TmpPartyType {
     }
 
     // Whether a Pokémon has been received (visible party) by ID
-    alreadyReceived(id: number): boolean {
-        return this._caughtPokemon().some(p => p.id === id && p.received);
+    alreadyReceived(id: number, shiny = false, shadow = false, purified = false): boolean {
+        //return this._caughtPokemon().some(p => p.id === id && p.received);
+        const entry = this._caughtPokemon().find(p => p.id === id);
+        if (!entry || !entry.received) {
+            return false;
+        }
+        // if ((window as any)?.APFlags?.dexsanity === true && !entry.received) return false;
+        const shinyOkay = (!shiny || entry.shiny);
+        const shadowOkay = (!shadow || (entry.shadow > GameConstants.ShadowStatus.None));
+        const purifiedOkay = (!purified || (entry.shadow == GameConstants.ShadowStatus.Purified));
+        return shinyOkay && shadowOkay && purifiedOkay;
     }
 
     gainPokemonByName(name: PokemonNameType, shiny?: boolean, suppressNotification?: boolean, gender?: GameConstants.BattlePokemonGender, shadow?: GameConstants.ShadowStatus) {
@@ -73,51 +82,40 @@ class Party implements Feature, TmpPartyType {
         shadow: GameConstants.ShadowStatus = GameConstants.ShadowStatus.None
     ) {
         const isShadow = shadow === GameConstants.ShadowStatus.Shadow;
-        // Capture pre-increment stats to determine first capture
-        const prevCaptured = +(App.game.statistics.pokemonCaptured[id]?.() ?? 0);
         const allLocations = (window as any)?.APFlags?.allLocations;
-        let apID = id;
-        if (apID % 1 !== 0) {
-            apID = apID * 100 + 3000;
-        }
-        apID += 2000;
-        const recieved = !allLocations.includes(apID);
-        // if (dexsanity && id % 1 !== 0 && !(window as any)?.APFlags?.options.include_alt_pokemon) {
-        //     dexsanity = false; // Disable Dexsanity for alt forms and seasonal event pokemon
-        // } else if (dexsanity && id === 54.01) {
-        //     dexsanity = false; // Disable Dexsanity for this specific Pokémon (id 54.01)
-        // } else if (dexsanity && id >= 252) {
-        //     dexsanity = false; // Disable Dexsanity for Pokémon with ID greater than 251
-        // }
+        const normalLocation = Number.isInteger(id) ? id + 2000 : Math.round(id * 100) + 5000;
+        const shinyLocation = Math.round(id * 100) + 120000;
+        const normalLocationEnabled = allLocations.includes(normalLocation);
+        const shinyLocationEnabled = allLocations.includes(shinyLocation);
 
         PokemonHelper.incrementPokemonStatistics(id, GameConstants.PokemonStatisticsType.Captured, shiny, gender, shadow);
 
-        const newCatch = !this.alreadyCaughtPokemon(id); //prevCaptured === 0;
+        const newCatch = !this.alreadyCaughtPokemon(id);
         const newShiny = shiny && !this._caughtPokemon().some(p => p.id === id && p.shiny);
         const newShadow = isShadow && !this._caughtPokemon().some(p => p.id === id && p.shadow > GameConstants.ShadowStatus.None);
 
         const existing = this._caughtPokemon().find(p => p.id === id);
         if (existing) {
-            // Update existing entry (handles receive-before-catch and prior entries)
             existing.caught = true;
-            if (newShiny) {
+            if (newShiny && !shinyLocationEnabled) {
                 existing.shiny = true;
             }
             if (newShadow) {
                 existing.shadow = GameConstants.ShadowStatus.Shadow;
             }
         } else {
-            // Create a new party entry
-            const created = PokemonFactory.generatePartyPokemon(id, shiny, gender, shadow);
-            created.received = recieved;
+            const created = PokemonFactory.generatePartyPokemon(id, shiny && !shinyLocationEnabled, gender, shadow);
+            created.received = !normalLocationEnabled;
             created.caught = true;
             this._caughtPokemon.push(created);
             this._caughtPokemon.sort((a, b) => a.id - b.id);
         }
 
-        // Send location check on first capture under Dexsanity (applies to evolutions and normal captures)
-        if (!recieved) {
-            (window as any).sendLocationCheck(id, true);
+        if (normalLocationEnabled) {
+            (window as any).sendLocationCheck(normalLocation);
+        }
+        if (shiny && shinyLocationEnabled) {
+            (window as any).sendLocationCheck(shinyLocation);
         }
 
         // Resolve name info without assuming partyPokemon exists
@@ -176,10 +174,21 @@ class Party implements Feature, TmpPartyType {
         gender: GameConstants.BattlePokemonGender = PokemonFactory.generateGenderById(id),
         shadow: GameConstants.ShadowStatus = GameConstants.ShadowStatus.None
     ) {
-        const dexsanity = (window as any)?.APFlags?.dexsanity === true;
+        const isShadow = shadow === GameConstants.ShadowStatus.Shadow;
+
         const existing = this._caughtPokemon().find(p => p.id === id);
+        const newShiny = shiny && !this._caughtPokemon().some(p => p.id === id && p.shiny);
+        const newShadow = isShadow && !this._caughtPokemon().some(p => p.id === id && p.shadow > GameConstants.ShadowStatus.None);
+
+        const dexsanity = (window as any)?.APFlags?.dexsanity === true;
         if (existing) {
             existing.received = true;
+            if (newShiny) {
+                existing.shiny = true;
+            }
+            if (newShadow) {
+                existing.shadow = GameConstants.ShadowStatus.Shadow;
+            }
             return;
         }
         const created = PokemonFactory.generatePartyPokemon(id, shiny, gender, shadow);

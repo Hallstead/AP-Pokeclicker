@@ -15,9 +15,10 @@ class EvolutionHandler {
         if (PokemonHelper.calcNativeRegion(evolvedPokemon) > player.highestRegion()) {
             return false;
         }
-        const shiny = PokemonFactory.generateShiny(GameConstants.SHINY_CHANCE_STONE);
-
         const newPokemon = !App.game.party.alreadyCaughtPokemonByName(evolvedPokemon);
+        const inheritedShiny = newPokemon && App.game.challenges.list.realEvolutions.active()
+            && App.game.party.getPokemonByName(data.basePokemon)?.shiny;
+        const shiny = PokemonFactory.generateShiny(GameConstants.SHINY_CHANCE_STONE) || !!inheritedShiny;
         if (newPokemon || shiny || notification) {
             // Notify the player if they haven't already caught the evolution, or notifications are forced
             Notifier.notify({
@@ -52,7 +53,6 @@ class EvolutionHandler {
             evolvedPartyPokemon.level = basePartyPokemon.level;
             evolvedPartyPokemon.effortPoints = basePartyPokemon.effortPoints;
             evolvedPartyPokemon.pokerus = basePartyPokemon.pokerus;
-            evolvedPartyPokemon.shiny = evolvedPartyPokemon.shiny || basePartyPokemon.shiny;
             evolvedPartyPokemon.attackBonusAmount = bonusAttack;
             evolvedPartyPokemon.vitaminsUsed = basePartyPokemon.vitaminsUsed;
             evolvedPartyPokemon.nickname = basePartyPokemon.nickname;

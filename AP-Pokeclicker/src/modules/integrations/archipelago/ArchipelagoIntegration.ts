@@ -342,6 +342,10 @@ class ArchipelagoIntegrationModule {
             no_vitamins: boolean,
             // slow_evs: boolean,
             real_evolution: boolean,
+            shiny_sanity: boolean,
+            shiny_pokemon_require_hatchery: boolean,
+            shiny_pokemon_require_shiny_charm: boolean,
+            shinies_with_normal_pokemon: boolean,
             pirate_treasure_map_dungeon: string,
             enigma_berries?: string[];
             event_location_counts: Record<string, number>
@@ -398,6 +402,10 @@ class ArchipelagoIntegrationModule {
             no_vitamins: false,
             // slow_evs: false,
             real_evolution: false,
+            shiny_sanity: false,
+            shiny_pokemon_require_hatchery: true,
+            shiny_pokemon_require_shiny_charm: true,
+            shinies_with_normal_pokemon: false,
             pirate_treasure_map_dungeon: 'Viridian Forest',
             event_location_counts: {},
         };
@@ -577,7 +585,6 @@ class ArchipelagoIntegrationModule {
                 // Mirror explicit boolean for easy access
                 if (typeof options.dexsanity !== 'undefined') {
                     w.APFlags.set('dexsanity', !!options.dexsanity);
-                    //App.game.challenges.list.requireCompletePokedex.active(!!options.dexsanity);
                 }
                 if (typeof options.include_seasonal_events !== 'undefined') {
                     w.APFlags.set('includeSeasonalEvents', !!options.include_seasonal_events);
@@ -799,6 +806,7 @@ class ArchipelagoIntegrationModule {
         const discordCodeOffset = 112101; // 112101 - 112108
         const questlineOffset = 112201;
         const berryOffset = 114001;
+        const shinyPokemonOffset = 120001;
         const fillerOffset = 1000001;
 
         for (let i: number = 0; i < items.length; i++) {
@@ -999,12 +1007,18 @@ class ArchipelagoIntegrationModule {
                 setFlag(`questline${id}`, true);
                 if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'the', 'keyItems/AP_logo.png');
-            } else if (item.id >= berryOffset && item.id < fillerOffset - 1) {
+            } else if (item.id >= berryOffset && item.id < shinyPokemonOffset) {
                 // Berries
                 let id = item.id - berryOffset;
                 App.game.farming.unlockBerry(id as BerryType);
                 if (alreadyApplied) continue;
                 this.displayItemReceived(item, 'a', `items/berry/${BerryType[id]}.png`);
+            } else if (item.id >= shinyPokemonOffset && item.id < fillerOffset - 1) {
+                // Shiny Pokemon
+                let id = (item.id - shinyPokemonOffset + 1) / 100;
+                App.game.party.receivePokemonById(id, true);
+                if (alreadyApplied) continue;
+                this.displayItemReceived(item, '', 'shinypokemon/' + id + '.png');
             } else {
                 // Filler
                 if (alreadyApplied) continue;

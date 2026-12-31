@@ -27,8 +27,14 @@ def is_category_enabled(world: World, category_name: str) -> Optional[bool]:
     if category_name == "Pokemon":
         return world.options.dexsanity.value >= 2
     
-    if category_name == "Alt Pokemon":
+    if category_name == "Shiny Base Pokemon":
+        return bool(world.options.shiny_sanity)
+
+    if category_name in ["Alt Pokemon", "Shiny Alt Pokemon"]:
         return bool(world.options.include_alt_pokemon)
+
+    if category_name in ["Shiny Pokemon", "Shiny Pokemon Locations"]:
+        return bool(world.options.shiny_sanity) and bool(world.options.dexsanity.value >= 2)
     
     if category_name == "Seasonal Events":
         return bool(world.options.include_seasonal_events)

@@ -92,6 +92,9 @@ class PokedexHelper {
             const alreadyCaughtShadow = App.game.party.alreadyCaughtPokemon(pokemon.id, false, true);
             const alreadyCaughtPurified = App.game.party.alreadyCaughtPokemon(pokemon.id, false, true, true);
             const alreadyReceived = App.game.party.alreadyReceived(pokemon.id);
+            const alreadyReceivedShiny = App.game.party.alreadyReceived(pokemon.id, true);
+            const alreadyReceivedShadow = App.game.party.alreadyReceived(pokemon.id, false, true);
+            const alreadyReceivedPurified = App.game.party.alreadyReceived(pokemon.id, false, true, true);
             const caughtStatus = Settings.getSetting('pokedexCaughtFilter').observableValue();
             const dexsanity = (window as any)?.APFlags?.dexsanity === true;
             const allowReceivedAll = dexsanity && caughtStatus === 'all' && alreadyReceived;
@@ -175,8 +178,18 @@ class PokedexHelper {
                 return false;
             }
 
+            // Only received not shiny
+            if (caughtStatus == 'received-not-shiny' && (!alreadyReceived || alreadyReceivedShiny)) {
+                return false;
+            }
+
             // Only caught shiny
             if (caughtStatus == 'caught-shiny' && !alreadyCaughtShiny) {
+                return false;
+            }
+
+            // Only received shiny
+            if (caughtStatus == 'received-shiny' && !alreadyReceivedShiny) {
                 return false;
             }
 

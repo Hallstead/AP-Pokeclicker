@@ -757,6 +757,38 @@ class RealEvolution(Toggle):
     display_name = "Real Evolution"
     default = False
 
+class ShinySanity(Toggle):
+    """
+    Adds Shiny Pokémon as separate location and checks.
+    This requires Dexsanity to be enabled.
+    """
+    display_name = "Shiny Sanity"
+    default = False
+
+class ShinyPokemonRequireHatchery(Toggle):
+    """
+    Requires Shiny Pokémon to be hatched from the Hatchery.
+    """
+    display_name = "Shiny Pokémon Require Hatchery"
+    default = True
+
+class ShinyPokemonRequireShinyCharm(Toggle):
+    """
+    Requires the Shiny Charm to obtain Shiny Pokémon.
+    """
+    display_name = "Shiny Pokémon Require Shiny Charm"
+    default = True
+
+class ShiniesWithNormalPokemon(Toggle):
+    """
+    Are Shinies counted as normal Pokémon for randomization?
+    This mostly only affects when Dexsanity is set to Shuffled instead of Off or Full.
+    If this is enabled, Shiny Pokémon are included in the same selection pool as normal Pokémon, when preassigning them to locations.
+    Otherwise, they will still follow the same randomization rules as dexsanity, but only among shiny locations.
+    This does nothing if Dexsanity is set to Off or Full.
+    """
+    display_name = "Are Shinies counted as normal Pokémon for randomization?"
+    default = False
 
 # We must now define a dataclass inheriting from PerGameCommonOptions that we put all our options in.
 # This is in the format "option_name_in_snake_case: OptionClassName".
@@ -838,6 +870,11 @@ class PokeclickerOptions(PerGameCommonOptions):
     # slow_evs: SlowEVs
     real_evolution: RealEvolution
 
+    shiny_sanity: ShinySanity
+    shiny_pokemon_require_hatchery: ShinyPokemonRequireHatchery
+    shiny_pokemon_require_shiny_charm: ShinyPokemonRequireShinyCharm
+    shinies_with_normal_pokemon: ShiniesWithNormalPokemon
+
 
 # If we want to group our options by similar type, we can do so as well. This looks nice on the website.
 option_groups = [
@@ -851,7 +888,7 @@ option_groups = [
     ),
     OptionGroup(
         "Dexsanity Options",
-        [Dexsanity, IncludeAltPokemon],
+        [Dexsanity, IncludeAltPokemon, ShinySanity, ShinyPokemonRequireHatchery, ShinyPokemonRequireShinyCharm, ShiniesWithNormalPokemon],
     ),
     OptionGroup(
         "Oak Item Level Sanity Options",

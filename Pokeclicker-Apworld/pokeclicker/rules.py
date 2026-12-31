@@ -132,7 +132,7 @@ class AttackRule(Rule["PokeclickerWorld"], game="Pokeclicker"):
                 # Approximation: distribute the game's total 1125% achievement bonus
                 # evenly across 130 badges. Actual achievement rewards vary.
                 achievement_bonus = 0.10
-                num_shiny = int(state.has("Shiny-Charmer Code", player))
+                num_shiny = state.count_group("Shiny Pokemon", player) or int(state.has("Shiny-Charmer Code", player))
                 num_resistant = 0
                 num_purified = 0
 
@@ -376,6 +376,7 @@ def make_pokemon_rule(
     name,
     allow_breed=True,
     allow_wandering=True,
+    allow_evolution=True,
 ):
     # Import here to avoid the rules <-> pokemon_data module import cycle.
     from .pokemon_data import POKEMON_RULES
@@ -401,29 +402,14 @@ def make_pokemon_rule(
         add_or(route_rules(routes))
 
     # Dungeons
-    for dungeon in pokemon.get("dungeons", ()):
-        rule = DUNGEON_RULES.get(dungeon, {}).get('entry', None)
-        if rule is not None:
-            add_or(rule)
-    for dungeon, attack in pokemon.get("dungeon boss", ()):
-        dungeon_data = DUNGEON_RULES.get(dungeon, {})
-        rule = dungeon_data.get('access', None)
-        if rule is not None:
-            rule = rule & dungeon_attack_needed(
-                dungeon_data['minion_attack'],
-                attack,
-                True,
-                dungeon_data['region']
-            )
-            add_or(rule)
-    for dungeon in pokemon.get("dungeon chest", ()):
-        rule = DUNGEON_RULES.get(dungeon, {}).get('entry', None)
-        if rule is not None:
-            add_or(rule)
+    dungeon_rule = dungeon_rules(pokemon, DUNGEON_RULES)
+    if dungeon_rule is not None:
+        add_or(dungeon_rule)
 
     # Evolution
-    for data_dict in pokemon.get("evolution", []):
-        add_or((Has(region) if region is not None else True_()) & evolution_rule(data_dict))
+    if allow_evolution:
+        for data_dict in pokemon.get("evolution", []):
+            add_or((Has(region) if region is not None else True_()) & evolution_rule(data_dict))
 
     # Safari Zones
     for region in pokemon.get("safari zone", ()):
@@ -518,6 +504,35 @@ def make_pokemon_rule(
 
     return access_rule if access_rule is not None else False_()
 
+def make_shiny_pokemon_rule(name):
+    def rule_for_world(world):
+        if world.options.shiny_pokemon_require_hatchery.value:
+            return (
+                (Has(name) | Has(f"Shiny {name}"))
+                & HasGroup("Badges", 8)
+                & Has("Mystery Egg")
+                & (True_() if not world.options.shiny_pokemon_require_shiny_charm.value else Has("Shiny Charm"))
+            )
+
+        rule = make_pokemon_rule(name, allow_evolution=False)
+
+        if world.options.real_evolution.value:
+            from .pokemon_data import POKEMON_RULES
+
+            pokemon = POKEMON_RULES[name]
+            region = pokemon.get("native_region")
+
+            for evolution in pokemon.get("evolution", []):
+                prev = evolution.get("prev")
+                shiny_evolution = {**evolution, "prev": f"{prev}"}
+                region_rule = Has(region) if region is not None else True_()
+                rule |= region_rule & evolution_rule(shiny_evolution, base_allowed=False)
+
+        return rule & (True_() if not world.options.shiny_pokemon_require_shiny_charm.value else Has("Shiny Charm"))
+
+
+    return WorldOptionRule(rule_for_world)
+
 def make_multi_pokemon_rule(names, allow_breed=True, allow_wandering=False):
     access_rule = None
     for name in names:
@@ -563,7 +578,41 @@ def route_rules(routes: dict):
 
     return access_rule
 
-def evolution_rule(evolution_data: dict):
+def dungeon_rules(pokemon, DUNGEON_RULES):
+    dungeons = pokemon.get("dungeons", ())
+    dungeon_bosses = pokemon.get("dungeon boss", ())
+    dungeon_chests = pokemon.get("dungeon chest", ())
+    access_rule = None
+
+    def add_or(rule_part):
+        nonlocal access_rule
+        if rule_part is None:
+            return
+        access_rule = rule_part if access_rule is None else (access_rule | rule_part)
+
+    for dungeon in dungeons:
+        rule = DUNGEON_RULES.get(dungeon, {}).get('entry', None)
+        if rule is not None:
+            add_or(rule)
+    for dungeon, attack in dungeon_bosses:
+        dungeon_data = DUNGEON_RULES.get(dungeon, {})
+        rule = dungeon_data.get('access', None)
+        if rule is not None:
+            rule = rule & dungeon_attack_needed(
+                dungeon_data['minion_attack'],
+                attack,
+                True,
+                dungeon_data['region']
+            )
+            add_or(rule)
+    for dungeon in dungeon_chests:
+        rule = DUNGEON_RULES.get(dungeon, {}).get('entry', None)
+        if rule is not None:
+            add_or(rule)
+
+    return access_rule
+
+def evolution_rule(evolution_data: dict, base_allowed = True):
     if not evolution_data:
         return False_()
 
@@ -584,7 +633,7 @@ def evolution_rule(evolution_data: dict):
     evolution_rule = None
             
     if prev is not None:
-        add_and(Has(prev))
+        add_and((Has(prev) | Has(f"Shiny {prev}")) if base_allowed else Has(f"Shiny {prev}"))
     if level is not None:
         if level <= 0:
             badge_count = 0
@@ -939,38 +988,38 @@ kanto_roamer = Has("Kanto Elite Champion Badge") & fuchsia_city
 
 # Johto
 johto = Has("Johto")
-johto_route_29 = Has("Johto")
-johto_route_30 = johto & johto_route_29
+johto_route_29 = johto
+johto_route_30 = johto_route_29
 silver1 = johto_route_30 & has_attack(176000, "Johto")
-johto_route_31 = johto & silver1
+johto_route_31 = silver1
 johto_route_32 = johto & Has("Zephyr Badge")
-ruins_of_alph = johto & johto_route_32
+ruins_of_alph = johto_route_32
 ruins_of_alph_entry = ruins_of_alph & dungeon_attack_needed(60600, 0, False, "Johto")
 ruins_of_alph_clear = ruins_of_alph & dungeon_attack_needed(60600, 0, True, "Johto")
-union_cave = johto & johto_route_32
+union_cave = johto_route_32
 union_cave_entry = union_cave & dungeon_attack_needed(63600, 0, False, "Johto")
 union_cave_clear = union_cave & dungeon_attack_needed(63600, 0, True, "Johto")
-johto_route_33 = johto & union_cave_clear
+johto_route_33 = union_cave_clear
 silver2 = johto_route_33 & has_attack(679348, "Johto")
-ilex_forest = johto & Has("Hive Badge") & silver2
+ilex_forest = Has("Hive Badge") & silver2
 ilex_forest_entry = ilex_forest & dungeon_attack_needed(82200, 0, False, "Johto")
 ilex_forest_clear = ilex_forest & dungeon_attack_needed(82200, 0, True, "Johto")
-johto_route_34 = johto & ilex_forest_clear
-goldenrod_city = johto & johto_route_34
-johto_route_35 = johto & johto_route_34
+johto_route_34 = ilex_forest_clear
+goldenrod_city = johto_route_34
+johto_route_35 = johto_route_34
 sudowoodo = johto_route_31 & Has("Plain Badge") & has_attack(540000, "Johto")
-johto_route_36 = johto & (johto_route_35 | sudowoodo)
-johto_route_37 = johto & johto_route_36 & sudowoodo
-johto_route_38 = johto & johto_route_37
-johto_route_39 = johto & johto_route_38
-johto_route_40 = johto & Has("Fog Badge") & johto_route_39
-johto_route_41 = johto & johto_route_40
-mt_mortar = johto & johto_route_37
+johto_route_36 = (johto_route_35 | sudowoodo)
+johto_route_37 = johto_route_36 & sudowoodo
+johto_route_38 = johto_route_37
+johto_route_39 = johto_route_38
+johto_route_40 = Has("Fog Badge") & johto_route_39
+johto_route_41 = johto_route_40
+mt_mortar = johto_route_37
 mt_mortar_entry = mt_mortar & dungeon_attack_needed(104100, 0, False, "Johto")
 mt_mortar_clear = mt_mortar & dungeon_attack_needed(104100, 0, True, "Johto")
-johto_route_42 = johto & (Has("Fog Badge") | mt_mortar_clear)
-johto_route_43 = johto & johto_route_42
-ecruteak_city = johto & johto_route_37
+johto_route_42 = (johto & Has("Fog Badge")) | mt_mortar_clear
+johto_route_43 = johto_route_42
+ecruteak_city = johto_route_37
 started_team_rocket_again = ecruteak_city & Has("Plain Badge") & has_attack(517000, "Johto")
 red_gyarados = started_team_rocket_again & johto_route_43 & has_attack(1100000, "Johto")
 team_rockets_hideout = johto & red_gyarados
@@ -1352,10 +1401,10 @@ def all_plots_unlocked():
 can_get_normal_gems = Has("Gem Case")
 can_get_fire_gems = Has("Gem Case") & (pokemon_mansion_entry | CanReachLocation("Blaine") | kanto_route_8)
 can_get_water_gems = Has("Gem Case") & (cerulean_city | CanReachLocation("Misty") | ((Has("Super Rod") | has_seasonal_events) & kanto_route_22))
-can_get_electric_gems = Has("Gem Case") & ((vermilion_city & Has("Cascade Badge")) | power_plant_entry | CanReachLocation("Lt. Surge"))
+can_get_electric_gems = Has("Gem Case") & (power_plant_entry | CanReachLocation("Lt. Surge"))
 can_get_grass_gems = Has("Gem Case") & (kanto_route_24 | CanReachLocation("Erika"))
 can_get_ice_gems = Has("Gem Case") & (seafoam_islands_entry | ice_path_entry | CanReachLocation("Pryce") | CanReachLocation("Lorelei"))
-can_get_fighting_gems = Has("Gem Case") & (fighting_dojo | CanReachLocation("Chuck"))
+can_get_fighting_gems = Has("Gem Case") & (CanReachLocation("Bruno") | CanReachLocation("Chuck"))
 can_get_poison_gems = Has("Gem Case") & (viridian_forest_entry | CanReachLocation("Koga"))
 can_get_ground_gems = Has("Gem Case") & (digletts_cave_entry | CanReachLocation("Giovanni"))
 can_get_flying_gems = Has("Gem Case") & (kanto_route_1 | CanReachLocation("Falkner"))
